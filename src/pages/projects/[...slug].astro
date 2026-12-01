@@ -1,6 +1,5 @@
 ---
 import { getCollection, render } from "astro:content";
-import OsintFeatures from "../../components/OsintFeatures.astro";
 import OsintHero from "../../components/OsintHero.astro";
 import OsintTabs from "../../components/OsintTabs.astro";
 import WorkedExample from "../../components/WorkedExample.astro";
@@ -28,7 +27,6 @@ const { Content } = await render(entry);
       <OsintHero />
       <OsintTabs />
       <WorkedExample />
-      <OsintFeatures />
       <details class="cs">
         <summary>Read the case study</summary>
         <div class="prose">
