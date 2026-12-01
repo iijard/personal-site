@@ -83,9 +83,6 @@
   background: var(--surface);
 }
 @media (max-width: 40rem) {
-  .use {
-    grid-template-columns: repeat(2, 1fr);
-  }
   .oh-stats {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -304,4 +301,34 @@ html[data-theme="light"] .osp {
 }
 .cs h2 {
   display: none;
+}
+.xc-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.xc-kinds label {
+  display: block;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.xc-kinds label:has(input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.xc-kinds label:has(input:focus-visible) {
+  outline: 2px solid var(--ring);
+}
+.tl .at-tier {
+  margin-left: 0.25rem;
+}
+@media (max-width: 40rem) {
+  .use {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
