@@ -285,11 +285,11 @@ html[data-theme="light"] .osp {
   font: 0.8125rem var(--font-mono);
 }
 .cs {
-  margin-top: var(--space-6);
-  border-top: 1px solid var(--border);
-}
-.cs h2 {
-  display: none;
+  margin: var(--space-5) 0;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 .cs summary {
   padding: var(--space-4) 0;
@@ -301,4 +301,7 @@ html[data-theme="light"] .osp {
 .osp .at-row .pm-head {
   justify-content: flex-start;
   gap: var(--space-2);
+}
+.cs h2 {
+  display: none;
 }
