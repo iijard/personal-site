@@ -1,0 +1,107 @@
+---
+import raw from "../../../data/osint-pivot-map.json";
+import Page from "../../../layouts/Page.astro";
+import type { PivotData } from "../../../lib/pivot-map.ts";
+import "../../../styles/osint.css";
+
+const { nodes, edges } = raw as PivotData;
+const byId = new Map(nodes.map((n) => [n.id, n]));
+// Ship and aircraft tracking is not something a person checks about themselves.
+const kinds = nodes.filter((n) => n.id !== "craft");
+const groups = kinds.map((n, i) => ({
+  n,
+  rank: String(i + 1).padStart(2, "0"),
+  rows: edges.filter((e) => e.from === n.id),
+}));
+const tierName = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+---
+
+<Page
+  title="Exposure checklist"
+  description="Tick what you hold and see what someone could reach from it, and the tools they would use. Nothing you tick leaves the page."
+>
+  <div class="osp" data-xc>
+    <p class="label">OSINT Field Guide</p>
+    <h1>Exposure checklist</h1>
+    <p class="oh-lead">
+      Tick the things about you or your organisation that are public. Below, each one lists what
+      someone could pivot to from it, and the tools they would reach for. Look at it yourself
+      first.
+    </p>
+    <aside class="oh-note">
+      <p class="label">Use it on yourself</p>
+      <p>
+        Check your own details, or an organisation you have written permission to check. Nothing
+        you tick is sent anywhere or stored: the page only shows or hides sections. It does not
+        look anything up for you.
+      </p>
+    </aside>
+
+    <div class="xc-form" role="group" aria-label="What do you hold?">
+      <p class="label" id="xc-hold">What someone could start from</p>
+      <ul class="xc-kinds" aria-labelledby="xc-hold">
+        {
+          groups.map(({ n }) => (
+            <li>
+              <label>
+                <input type="checkbox" class="sr-only" value={n.id} />
+                {n.short}
+              </label>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="at-count">Tick some kinds to narrow the list. With none ticked, every kind shows.</p>
+    </div>
+
+    {
+      groups.map(({ n, rank, rows }) => (
+        <section class="at-group" data-k={n.id} aria-labelledby={`xc-${n.id}`}>
+          <h3 id={`xc-${n.id}`}>
+            <span class="at-rank">{rank}</span>
+            If someone has {n.label.toLowerCase()}
+          </h3>
+          <ul class="rows">
+            {rows.map((e) => (
+              <li class="pm-card at-row">
+                <div class="at-top">
+                  <span class="at-chip">leads to {byId.get(e.to)?.short ?? e.to}</span>
+                </div>
+                <p class="at-sum">{e.label}</p>
+                {e.note && <p class="pm-note">{e.note}</p>}
+                <ul class="tl" aria-label="Tools they would use">
+                  {e.tools.map((t) => (
+                    <li>
+                      <a href={t.url} target="_blank" rel="noopener">
+                        {t.name}
+                      </a>{" "}
+                      <span class={`at-tier at-${t.tier}`}>{tierName(t.tier)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <h2>What to do with the list</h2>
+    <ol class="use">
+      <li><b>Look.</b><span>Run each tool on your own details, from a clean browser profile.</span></li>
+      <li><b>Capture.</b><span>Screenshot every finding and note the time.</span></li>
+      <li><b>Reduce.</b><span>Delete, lock down or opt out of what you do not want found.</span></li>
+      <li><b>Repeat.</b><span>Check again after a change, and every few months.</span></li>
+    </ol>
+    <p>
+      The command-line tool in the
+      <a href="https://github.com/iijarrett/osint-field-guide">repository</a> is meant to run these
+      checks on your own machine. See the <a href="/projects/osint-field-guide/">guide's page</a>
+      for the full map.
+    </p>
+  </div>
+</Page>
+
+<script>
+  import "../../../scripts/exposure.ts";
+</script>

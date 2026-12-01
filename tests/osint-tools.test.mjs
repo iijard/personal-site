@@ -280,3 +280,13 @@ test("the page loads one script entry for all three behaviours, so the state is 
 test("the pivot map data and its test still name no gated tier", () => {
   assert.ok(!/gated/i.test(pivotText));
 });
+
+test("the exposure checklist is plain HTML first, makes no requests and is in the sitemap", () => {
+  const page = read("../src/pages/projects/osint-field-guide/exposure-checklist.astro");
+  const script = read("../src/scripts/exposure.ts");
+  assert.match(page, /osint-pivot-map\.json/);
+  assert.match(page, /Use it on yourself/);
+  assert.doesNotMatch(page, /\son[a-z]+=/, "no inline event handlers");
+  assert.doesNotMatch(script, /fetch\(|XMLHttpRequest|sendBeacon|innerHTML|localStorage/);
+  assert.match(read("../src/pages/sitemap.xml.ts"), /exposure-checklist/);
+});

@@ -1,7 +1,14 @@
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
 
-const staticPaths = ["/", "/projects/", "/writeups/", "/about/", "/security/"];
+const staticPaths = [
+  "/",
+  "/projects/",
+  "/writeups/",
+  "/about/",
+  "/security/",
+  "/projects/osint-field-guide/exposure-checklist/",
+];
 
 export const GET: APIRoute = async ({ site }) => {
   if (!site) {
