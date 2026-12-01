@@ -20,6 +20,10 @@ const stats = [
   <ul class="oh-stats" aria-label="The guide in numbers">
     {stats.map((s) => <li><b>{s.n}</b><span>{s.l}</span></li>)}
   </ul>
+  <p class="oh-proof">
+    Public repository. The Validate check passes on every change. A tool-health check runs every
+    week; its first report found 11 problems and{" "}<a href={`${REPO}/issues/1`}>all were triaged and closed</a>.
+  </p>
   <div class="oh-actions">
     <a class="btn oh-primary" href={REPO} target="_blank" rel="noopener">Open the repository<span class="sr-only"> (opens in a new tab)</span></a>
     <a class="btn" href={`${REPO}/blob/main/docs/METHODOLOGY.md`} target="_blank" rel="noopener">Read the methodology<span class="sr-only"> (opens in a new tab)</span></a>

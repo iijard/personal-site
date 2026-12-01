@@ -1,6 +1,5 @@
 ---
 import { getCollection, render } from "astro:content";
-import OsintFeatures from "../../components/OsintFeatures.astro";
 import OsintHero from "../../components/OsintHero.astro";
 import OsintTabs from "../../components/OsintTabs.astro";
 import WorkedExample from "../../components/WorkedExample.astro";
@@ -26,15 +25,14 @@ const { Content } = await render(entry);
       </p>
       <h1>{entry.data.title}</h1>
       <OsintHero />
-      <OsintTabs />
-      <WorkedExample />
-      <OsintFeatures />
-      <details class="cs">
-        <summary>Read the case study</summary>
+      <details class="cs" open>
+        <summary>Case study: how it was built</summary>
         <div class="prose">
           <CaseStudy />
         </div>
       </details>
+      <OsintTabs />
+      <WorkedExample />
       <p><a href="/projects/">All projects</a></p>
     </div>
   ) : (

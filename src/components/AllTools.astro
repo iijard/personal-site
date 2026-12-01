@@ -87,7 +87,13 @@ const groups = sections.map((s) => ({
             <li class="pm-card at-row" id={`tool-${t.id}`} data-sec={t.section} data-tier={t.tier} data-cost={v.cost} data-text={v.text}>
               <div class="at-top">
                 <h4 class="at-name"><a href={`#tool-${t.id}`}>{v.name}</a></h4>
-                {v.detail && <span class="at-kind">{v.detail}</span>}
+                {v.detail && (
+                  <span class="at-kind">
+                    {v.detail.split(" · ").map((c) => (
+                      <span class={c === "free" ? "at-chip at-free" : "at-chip"}>{c}</span>
+                    ))}
+                  </span>
+                )}
                 <span class={`at-tier at-${v.tier}`}>{tierName(v.tier)}</span>
               </div>
               {v.summary && <p class="at-sum">{v.summary}</p>}
