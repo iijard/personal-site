@@ -10,9 +10,10 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>&copy; {year} JD<a class="rabbit" href="/matrix/" aria-label="Follow the white rabbit (hidden page)"></a></p>
+    <p>&copy; {year} JD</p>
     <a href="mailto:hello@jarrettd.com">hello@jarrettd.com</a>
     {game && <div class="arcade"></div>}
   </div>
   {game && <div class="waterfall" aria-hidden="true"></div>}
+  {game && <a class="rabbit" href="/matrix/" aria-label="Follow the white rabbit (hidden page)"></a>}
 </footer>

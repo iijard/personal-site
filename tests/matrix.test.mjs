@@ -137,16 +137,26 @@ test("the egg page's script reuses the footer rain and makes no network calls", 
     [...rain.matchAll(/location\.\w+\(([^)]*)\)/g)].map((m) => m[1]),
     ['"/"'],
   );
-  // Reduced motion, like the Motion switch, leaves one still frame.
-  assert.match(rain, /ambient: mode\.fades/);
+  // Like the other effects, it follows the Motion switch alone: reduced motion does not stop it.
+  assert.doesNotMatch(
+    rain.slice(rain.indexOf("function initRain")).split("\n}")[0],
+    /fades|reduced/i,
+  );
 });
 
-test("the shared footer holds a real link to the egg page, labelled and visible on focus", () => {
+test("the home footer hides a real link in the strip's bottom left corner, labelled and focusable", () => {
   const link = footer.match(/<a class="rabbit"[^>]*>/)?.[0] ?? "";
   assert.match(link, /href="\/matrix\/"/);
   assert.match(link, /aria-label="Follow the white rabbit \(hidden page\)"/);
-  assert.doesNotMatch(footer, /\{game && [^}]*rabbit/, "it is on every page, not only home");
-  assert.match(css, /\.rabbit:focus-visible[^{]*\{\s*opacity: 1;/);
+  assert.match(
+    footer,
+    /class="waterfall"[^\n]*\n\s*\{game && <a class="rabbit"/,
+    "right after the strip",
+  );
+  const looks = [...css.matchAll(/\.rabbit[^{}]*\{([^}]*)\}/g)].map((rule) => rule[1]).join("");
+  assert.doesNotMatch(looks, /background|border|color|opacity|content/, "nothing is drawn");
+  assert.match(looks, /cursor: default/);
+  assert.doesNotMatch(looks, /outline(-style)?: *(none|0)/, "tabbing to it still shows the ring");
   for (const layout of ["Base"]) {
     assert.match(read(`../src/layouts/${layout}.astro`), /<Footer game=\{home\} \/>/);
   }
