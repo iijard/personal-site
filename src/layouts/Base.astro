@@ -1,6 +1,7 @@
 ---
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import SiteScript from "../components/SiteScript.astro";
 import "../styles/global.css";
 
 interface Props {
@@ -50,8 +51,6 @@ const fullTitle = home ? title : `${title} | JD`;
       <slot />
     </main>
     <Footer game={home} />
-    <script>
-      import "../scripts/interactive.ts";
-    </script>
+    <SiteScript />
   </body>
 </html>

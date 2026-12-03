@@ -1,0 +1,9 @@
+---
+// The one page script. It lives in its own component so the layout and the standalone rain page
+// load the same built file: two separate script tags would make the bundler split it in two, and
+// built scripts may not import each other.
+---
+
+<script>
+  import "../scripts/interactive.ts";
+</script>

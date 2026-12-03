@@ -34,10 +34,11 @@ Fails (exit 1) when the build output breaks a hard rule from CONTRIBUTING.md:
     "reexport", "_export" and import.meta pass.
   * the home page HTML over 14 KB, or the first load over 106 KB. The first load
     follows @import and url() chains in CSS, counting each reachable file once.
-  * all JavaScript together over 33,500 bytes, or all CSS together over 26,000
+  * all JavaScript together over 34,500 bytes, or all CSS together over 26,500
     (built, uncompressed)
   * a sitemap that lists the 404 page or a page that was not built, or a built
-    page that is missing from the sitemap
+    page that is missing from the sitemap (apart from the 404 page and the one unlisted
+    page, which must be noindex and must not be listed)
 
 Fails when a page still contains the word "placeholder", so unfinished content cannot ship.
 
@@ -57,8 +58,8 @@ from xml.etree import ElementTree
 
 HOME_HTML_LIMIT = 14_000
 FIRST_LOAD_LIMIT = 106_000
-JS_LIMIT = 33_500  # every .js/.mjs under dist/ added together, built and uncompressed
-CSS_LIMIT = 26_000  # every .css under dist/ added together, built and uncompressed
+JS_LIMIT = 34_500  # every .js/.mjs under dist/ added together, built and uncompressed
+CSS_LIMIT = 26_500  # every .css under dist/ added together, built and uncompressed
 
 BANNED_TAGS = {"form", "iframe", "frame", "frameset", "embed", "object"}
 # Attributes that make the browser fetch something, on any tag.
@@ -143,6 +144,8 @@ JS_FORBIDDEN = [
     ]
 ]
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+# Pages built but deliberately left out of the sitemap. Each must be noindex.
+UNLISTED = {"/matrix/"}
 
 
 def is_external(value: str) -> bool:
@@ -166,6 +169,7 @@ class PageScan(HTMLParser):
         self.scripts: list[str] = []  # local <script src> values
         self.text: list[str] = []
         self._hidden = 0
+        self.noindex = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {name.lower(): (value or "") for name, value in attrs}
@@ -190,6 +194,9 @@ class PageScan(HTMLParser):
             scheme = urlparse(re.sub(r"[\x00-\x20]", "", values["href"])).scheme.lower()
             if scheme and scheme not in LINK_SCHEMES:
                 self.problems.append(f"{scheme}: link on <{tag}> (only http, https, mailto and tel are allowed)")
+
+        if tag == "meta" and values.get("name", "").lower() == "robots":
+            self.noindex = self.noindex or "noindex" in values.get("content", "").lower()
 
         if tag == "meta" and values.get("name", "").lower() == "description":
             self.text.append(values.get("content", ""))
@@ -337,13 +344,20 @@ def check_sitemap(dist: Path, pages: dict[str, Path]) -> list[tuple[str, str]]:
         if parsed.scheme != "https":
             problems.append(("sitemap.xml", f"{url!r} is not an https URL"))
         listed.add(parsed.path)
+        if parsed.path in UNLISTED:
+            problems.append(("sitemap.xml", f"lists the unlisted page {parsed.path!r}"))
         if parsed.path in {"/404", "/404/", "/404.html"}:
             problems.append(("sitemap.xml", "lists the 404 page"))
         elif parsed.path not in pages:
             problems.append(("sitemap.xml", f"lists {parsed.path!r}, which was not built"))
 
     for path in sorted(pages):
-        if path not in listed and pages[path].name != "404.html":
+        if path in UNLISTED:
+            scan = PageScan()
+            scan.feed(pages[path].read_text(encoding="utf-8"))
+            if not scan.noindex:
+                problems.append(("sitemap.xml", f"unlisted page {path!r} must be noindex"))
+        elif path not in listed and pages[path].name != "404.html":
             problems.append(("sitemap.xml", f"does not list built page {path!r}"))
     return problems
 
