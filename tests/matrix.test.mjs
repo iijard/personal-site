@@ -3,6 +3,8 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
+import { glowAt, glyphAt, levelAt, RAMP, rainStreaks, streaks } from "../src/lib/waterfall.ts";
+import { initRain } from "../src/scripts/arcade.ts";
 import { initEgg } from "../src/scripts/egg.ts";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
@@ -165,4 +167,92 @@ test("humans.txt carries the clue", () => {
     read("../public/humans.txt").replaceAll("\r", ""),
     "Wake up. Follow the white rabbit: /matrix/\n",
   );
+});
+
+/** The rain page in a fake browser: the page element, its back link and the rain's mount (absent). */
+function rainPage() {
+  const on = new Map();
+  const classes = new Set();
+  const shows = [];
+  const link = {
+    animate: (frames, ms) => {
+      const show = { frames, ms, cancelled: false, cancel: () => (show.cancelled = true) };
+      shows.push(show);
+      return show;
+    },
+  };
+  const page = {
+    classList: { add: (name) => classes.add(name) },
+    querySelector: (selector) => (selector === ".rain-back" ? link : null),
+    addEventListener: (name, fn) => on.set(name, fn),
+  };
+  return { page, on, classes, shows };
+}
+
+test("the way back shows on arrival, then again whenever the pointer moves", (t) => {
+  const saved = Object.getOwnPropertyDescriptor(globalThis, "addEventListener");
+  globalThis.addEventListener = () => {};
+  t.after(() =>
+    Object.defineProperty(
+      globalThis,
+      "addEventListener",
+      saved ?? { value: undefined, configurable: true, writable: true },
+    ),
+  );
+  const { page, on, classes, shows } = rainPage();
+  initRain(page, () => {});
+  assert.deepEqual([...classes], ["hush"]);
+  assert.equal(shows.length, 1, "shown once on arrival");
+  assert.equal(shows[0].frames.at(-1).opacity, 0, "and it fades away");
+  on.get("pointermove")();
+  assert.equal(shows.length, 2);
+  assert.ok(shows[0].cancelled, "only one fade runs at a time");
+  assert.ok(!shows[1].cancelled);
+});
+
+test("the way back is hidden only once the script runs, and shows on hover and focus", () => {
+  assert.match(css, /\.rain-page\.hush \.rain-back \{\s*opacity: 0;/);
+  assert.match(
+    css,
+    /\.rain-page\.hush \.rain-back:hover,\s*\.rain-page\.hush \.rain-back:focus-visible \{\s*opacity: 1;/,
+  );
+  assert.doesNotMatch(
+    css,
+    /\n\.rain-back \{[^}]*opacity: 0/,
+    "without JavaScript it stays visible",
+  );
+});
+
+test("the rain page's symbols are the site's own, and each cell flickers between them", () => {
+  const seen = new Set();
+  for (let t = 0; t < 20; t += 0.25) seen.add(glyphAt(3, 7, t));
+  assert.ok(seen.size > 3, "one cell changes over time");
+  for (const glyph of seen) assert.ok(glyph !== " " && RAMP.includes(glyph), glyph);
+});
+
+test("a stream has one bright head and a trail that only gets fainter behind it", () => {
+  const column = [{ speed: 1, tail: 10, period: 100, phase: 20 }];
+  assert.equal(glowAt(column, 20, 0), 1);
+  assert.equal(glowAt(column, 21, 0), 0, "nothing ahead of the head");
+  assert.equal(glowAt(column, 10, 0), 0, "nothing past the tail");
+  const trail = [19, 18, 17, 16, 15, 14, 13, 12, 11].map((row) => glowAt(column, row, 0));
+  for (const [i, glow] of trail.entries())
+    assert.ok(glow > 0 && glow < (trail[i - 1] ?? 1), `${i}`);
+});
+
+test("the rain page is far fuller than the footer strip, which keeps its own look", () => {
+  const rows = 60;
+  const filled = (make, at) => {
+    let n = 0;
+    for (let col = 0; col < 80; col++) {
+      const column = make(col, rows);
+      for (let row = 0; row < rows; row++) if (at(column, row, 6)) n++;
+    }
+    return n / (80 * rows);
+  };
+  const full = filled(rainStreaks, glowAt);
+  assert.ok(full > 0.3 && full < 0.7, `${full}`);
+  assert.ok(full > 2 * filled(streaks, levelAt));
+  assert.match(rain, /initWaterfall\([\s\S]*?\},\s*true,?\s*\);/);
+  assert.match(arcade, /initWaterfall\(env\);/, "the footer strip is still the plain one");
 });

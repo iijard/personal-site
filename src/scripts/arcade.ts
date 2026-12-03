@@ -64,15 +64,28 @@ export function initArcade(env: ArcadeEnv): void {
 }
 
 /**
- * The unlisted rain page: the footer strip, filling the screen. Here reduced motion, like the
+ * The unlisted rain page: the strip's code and symbols filling the screen, film style. Here reduced motion, like the
  * Motion switch, leaves one still frame. Escape, or a click anywhere that is not a link, goes home.
+ * The way back hides itself: it shows on arrival, fades out, and returns while the pointer moves.
  */
 export function initRain(page: HTMLElement, subscribe: ArcadeEnv["subscribe"]): void {
-  initWaterfall({
-    footer: page,
-    isOn: () => true, // the strip only listens to subscribe
-    subscribe: (listener) => subscribe((mode) => listener({ ...mode, ambient: mode.fades })),
-  });
+  initWaterfall(
+    {
+      footer: page,
+      isOn: () => true, // the strip only listens to subscribe
+      subscribe: (listener) => subscribe((mode) => listener({ ...mode, ambient: mode.fades })),
+    },
+    true,
+  );
+  const back = page.querySelector<HTMLElement>(".rain-back");
+  let fade: Animation | undefined;
+  const peek = (): void => {
+    fade?.cancel();
+    fade = back?.animate([{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], 2500);
+  };
+  page.classList.add("hush"); // only now, so the link stays put if this script never runs
+  page.addEventListener("pointermove", peek);
+  peek();
   const leave = (): void => location.assign("/");
   page.addEventListener("click", (event) => {
     if (!(event.target as Element).closest("a")) leave();

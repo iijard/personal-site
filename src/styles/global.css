@@ -505,6 +505,17 @@ html.js .site-footer:not([data-still]) .waterfall:empty {
   font-size: 0.875rem;
 }
 
+/* Hidden once the script is running (it fades the link in while the pointer moves). Hovering its
+   corner or tabbing to it shows it too. */
+.rain-page.hush .rain-back {
+  opacity: 0;
+}
+
+.rain-page.hush .rain-back:hover,
+.rain-page.hush .rain-back:focus-visible {
+  opacity: 1;
+}
+
 /* They arrive with a short fade, not a pop (and not at all with Motion off). */
 html:not(.no-fx) :is(.arcade, .waterfall) canvas {
   animation: arrive 0.5s ease-out;

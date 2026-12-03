@@ -10,14 +10,26 @@
  * it into the chunk (check:dist refuses a chunk that imports anything).
  */
 
-import { ALPHA, levelAt, PITCH, RAMP, type Streak, streaks } from "../lib/waterfall.ts";
+import {
+  ALPHA,
+  BIG_PITCH,
+  glowAt,
+  glyphAt,
+  levelAt,
+  PITCH,
+  RAMP,
+  rainStreaks,
+  type Streak,
+  streaks,
+} from "../lib/waterfall.ts";
 import type { ArcadeEnv } from "./lazy.ts";
 
 const FPS = 30;
 const STILL = 6; // seconds into the pattern that the still frame shows
 const MAX_DT = 0.1; // a returning tab does not jump
 
-export function initWaterfall(env: ArcadeEnv): void {
+export function initWaterfall(env: ArcadeEnv, full = false): void {
+  const pitch = full ? BIG_PITCH : PITCH; // full: the rain page's film-like look
   const mount = env.footer.querySelector<HTMLElement>(".waterfall");
   if (!mount || mount.firstChild) return;
   const canvas = document.createElement("canvas");
@@ -30,6 +42,7 @@ export function initWaterfall(env: ArcadeEnv): void {
   const root = document.documentElement;
   const font = getComputedStyle(canvas).fontFamily || "monospace";
   let tint = "";
+  let lead = ""; // the head of a stream on the rain page
   let cols: Streak[][] = [];
   let rows = 0;
   let t = STILL;
@@ -43,23 +56,32 @@ export function initWaterfall(env: ArcadeEnv): void {
     const style = getComputedStyle(root);
     tint =
       style.getPropertyValue("--accent-text").trim() || style.getPropertyValue("--accent").trim();
+    lead = style.getPropertyValue("--text").trim();
   };
 
   const draw = (): void => {
     const w = canvas.clientWidth;
-    gfx.clearRect(0, 0, w, rows * PITCH);
+    gfx.clearRect(0, 0, w, rows * pitch);
     gfx.fillStyle = tint;
-    gfx.font = `12px ${font}`;
+    gfx.font = `${full ? 15 : 12}px ${font}`;
     gfx.textAlign = "center";
     gfx.textBaseline = "middle";
     let shown = -1;
     cols.forEach((column, c) => {
       for (let r = 0; r < rows; r++) {
+        if (full) {
+          const glow = glowAt(column, r, t);
+          if (!glow) continue;
+          gfx.fillStyle = glow === 1 ? lead : tint;
+          gfx.globalAlpha = glow;
+          gfx.fillText(glyphAt(c, r, t), c * pitch + pitch / 2, r * pitch + pitch / 2);
+          continue;
+        }
         const level = levelAt(column, r, t);
         if (!level) continue;
         if (level !== shown) gfx.globalAlpha = ALPHA[level] ?? 0;
         shown = level;
-        gfx.fillText(RAMP.charAt(level), c * PITCH + PITCH / 2, r * PITCH + PITCH / 2);
+        gfx.fillText(RAMP.charAt(level), c * pitch + pitch / 2, r * pitch + pitch / 2);
       }
     });
     gfx.globalAlpha = 1;
@@ -73,8 +95,9 @@ export function initWaterfall(env: ArcadeEnv): void {
     canvas.width = w * s;
     canvas.height = h * s;
     gfx.setTransform(s, 0, 0, s, 0, 0);
-    rows = Math.ceil(h / PITCH);
-    cols = Array.from({ length: Math.ceil(w / PITCH) }, (_, c) => streaks(c, rows));
+    rows = Math.ceil(h / pitch);
+    const make = full ? rainStreaks : streaks;
+    cols = Array.from({ length: Math.ceil(w / pitch) }, (_, c) => make(c, rows));
     draw();
   };
 

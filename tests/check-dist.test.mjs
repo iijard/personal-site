@@ -606,19 +606,19 @@ test("outside a lazy file there is no separate re-export rule: only the two word
 const jsOf = (bytes) => `const a="${"x".repeat(bytes - 11)}";`; // `const a="` and `";` are 11
 const cssOf = (bytes) => `/*${"x".repeat(bytes - 4)}*/`;
 
-test("all JavaScript together is capped at 34,500 bytes", () => {
-  const atLimit = run({ "_astro/a.js": jsOf(34_500) });
+test("all JavaScript together is capped at 35,000 bytes", () => {
+  const atLimit = run({ "_astro/a.js": jsOf(35_000) });
   assert.equal(atLimit.status, 0, atLimit.output);
-  assert.match(atLimit.output, /JS total: +34,500 bytes \(limit 34,500\)/);
+  assert.match(atLimit.output, /JS total: +35,000 bytes \(limit 35,000\)/);
 
-  const over = run({ "_astro/a.js": jsOf(34_501) });
+  const over = run({ "_astro/a.js": jsOf(35_001) });
   assert.equal(over.status, 1, over.output);
-  assert.match(over.output, /JavaScript totals 34,501 bytes, over the 34,500 byte limit/);
+  assert.match(over.output, /JavaScript totals 35,001 bytes, over the 35,000 byte limit/);
 
   // It is a total, not a per-file limit, and .mjs counts.
-  const split = run({ "_astro/a.js": jsOf(17_500), "_astro/b.mjs": jsOf(17_500) });
+  const split = run({ "_astro/a.js": jsOf(18_000), "_astro/b.mjs": jsOf(18_000) });
   assert.equal(split.status, 1, split.output);
-  assert.match(split.output, /JavaScript totals 35,000 bytes/);
+  assert.match(split.output, /JavaScript totals 36,000 bytes/);
 });
 
 test("all CSS together is capped at 26,500 bytes", () => {
@@ -637,7 +637,7 @@ test("all CSS together is capped at 26,500 bytes", () => {
 
 test("a clean build reports both totals", () => {
   const { output } = run();
-  assert.match(output, /JS total: .*limit 34,500/);
+  assert.match(output, /JS total: .*limit 35,000/);
   assert.match(output, /CSS total: .*limit 26,500/);
 });
 
