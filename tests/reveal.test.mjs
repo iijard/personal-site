@@ -82,12 +82,15 @@ test("the reveal is pure CSS: no script touches it", () => {
   }
 });
 
-test("the footer is the copyright line, the email, the game and the strip: no wordmark, no other link", () => {
+test("the footer is the copyright line, the email, the game and the strip: no wordmark, no other visible link", () => {
   assert.ok(!/wordmark/.test(footer) && !/wordmark/.test(css), "the wordmark is still there");
   assert.deepEqual(
     footer.match(/<a\b[^>]*>/g),
-    ['<a href="mailto:hello@jarrettd.com">'],
-    "the email is the footer's only link",
+    [
+      '<a class="rabbit" href="/matrix/" aria-label="Follow the white rabbit (hidden page)">',
+      '<a href="mailto:hello@jarrettd.com">',
+    ],
+    "the email is the footer's only visible link; the other is the hidden one",
   );
   assert.match(footer, /&copy; \{year\} JD/);
   assert.match(footer, /\{game && <div class="arcade"><\/div>\}/);

@@ -1,0 +1,30 @@
+---
+// The unlisted rain page. No header or footer, nothing in the navigation or the sitemap leads
+// here, and search engines are asked to stay out. interactive.ts sees .rain-page and mounts the
+// footer's falling symbols in it, filling the screen. bar-on tells it there is no bar to hide.
+import SiteScript from "../components/SiteScript.astro";
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="en" class="bar-on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wake up | JD</title>
+    <meta name="description" content="Wake up." />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#16161e" />
+    <script is:inline src="/theme-init.js"></script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="rain-page">
+      <h1 class="sr-only">Wake up</h1>
+      <div class="waterfall" aria-hidden="true"></div>
+      <a class="rain-back" href="/">back to site</a>
+    </main>
+    <SiteScript />
+  </body>
+</html>

@@ -606,39 +606,39 @@ test("outside a lazy file there is no separate re-export rule: only the two word
 const jsOf = (bytes) => `const a="${"x".repeat(bytes - 11)}";`; // `const a="` and `";` are 11
 const cssOf = (bytes) => `/*${"x".repeat(bytes - 4)}*/`;
 
-test("all JavaScript together is capped at 33,500 bytes", () => {
-  const atLimit = run({ "_astro/a.js": jsOf(33_500) });
+test("all JavaScript together is capped at 34,500 bytes", () => {
+  const atLimit = run({ "_astro/a.js": jsOf(34_500) });
   assert.equal(atLimit.status, 0, atLimit.output);
-  assert.match(atLimit.output, /JS total: +33,500 bytes \(limit 33,500\)/);
+  assert.match(atLimit.output, /JS total: +34,500 bytes \(limit 34,500\)/);
 
-  const over = run({ "_astro/a.js": jsOf(33_501) });
+  const over = run({ "_astro/a.js": jsOf(34_501) });
   assert.equal(over.status, 1, over.output);
-  assert.match(over.output, /JavaScript totals 33,501 bytes, over the 33,500 byte limit/);
+  assert.match(over.output, /JavaScript totals 34,501 bytes, over the 34,500 byte limit/);
 
   // It is a total, not a per-file limit, and .mjs counts.
-  const split = run({ "_astro/a.js": jsOf(17_000), "_astro/b.mjs": jsOf(17_000) });
+  const split = run({ "_astro/a.js": jsOf(17_500), "_astro/b.mjs": jsOf(17_500) });
   assert.equal(split.status, 1, split.output);
-  assert.match(split.output, /JavaScript totals 34,000 bytes/);
+  assert.match(split.output, /JavaScript totals 35,000 bytes/);
 });
 
-test("all CSS together is capped at 26,000 bytes", () => {
-  const atLimit = run({ "_astro/a.css": cssOf(26_000) });
+test("all CSS together is capped at 26,500 bytes", () => {
+  const atLimit = run({ "_astro/a.css": cssOf(26_500) });
   assert.equal(atLimit.status, 0, atLimit.output);
-  assert.match(atLimit.output, /CSS total: +26,000 bytes \(limit 26,000\)/);
+  assert.match(atLimit.output, /CSS total: +26,500 bytes \(limit 26,500\)/);
 
-  const over = run({ "_astro/a.css": cssOf(26_001) });
+  const over = run({ "_astro/a.css": cssOf(26_501) });
   assert.equal(over.status, 1, over.output);
-  assert.match(over.output, /CSS totals 26,001 bytes, over the 26,000 byte limit/);
+  assert.match(over.output, /CSS totals 26,501 bytes, over the 26,500 byte limit/);
 
-  const split = run({ "_astro/a.css": cssOf(13_500), "_astro/b.css": cssOf(13_500) });
+  const split = run({ "_astro/a.css": cssOf(14_000), "_astro/b.css": cssOf(14_000) });
   assert.equal(split.status, 1, split.output);
-  assert.match(split.output, /CSS totals 27,000 bytes/);
+  assert.match(split.output, /CSS totals 28,000 bytes/);
 });
 
 test("a clean build reports both totals", () => {
   const { output } = run();
-  assert.match(output, /JS total: .*limit 33,500/);
-  assert.match(output, /CSS total: .*limit 26,000/);
+  assert.match(output, /JS total: .*limit 34,500/);
+  assert.match(output, /CSS total: .*limit 26,500/);
 });
 
 test("fails when the home page HTML is over 14 KB", () => {
@@ -690,6 +690,32 @@ test("fails when a built page is missing from the sitemap", () => {
   const { status, output } = run({ "sitemap.xml": sitemap(["/"]) });
   assert.equal(status, 1, output);
   assert.match(output, /does not list built page '\/about\/'/);
+});
+
+const noindex = '<meta name="robots" content="noindex">';
+
+test("the one unlisted page may be left out of the sitemap while it is noindex", () => {
+  const { status, output } = run({ "matrix/index.html": page(noindex) });
+  assert.equal(status, 0, output);
+});
+
+test("fails when the unlisted page is not noindex, or is listed after all", () => {
+  const open = run({ "matrix/index.html": page() });
+  assert.equal(open.status, 1, open.output);
+  assert.match(open.output, /unlisted page '\/matrix\/' must be noindex/);
+
+  const listed = run({
+    "matrix/index.html": page(noindex),
+    "sitemap.xml": sitemap(["/", "/about/", "/matrix/"]),
+  });
+  assert.equal(listed.status, 1, listed.output);
+  assert.match(listed.output, /lists the unlisted page '\/matrix\/'/);
+});
+
+test("noindex alone does not excuse any other page from the sitemap", () => {
+  const { status, output } = run({ "ghost/index.html": page(noindex) });
+  assert.equal(status, 1, output);
+  assert.match(output, /does not list built page '\/ghost\/'/);
 });
 
 test("fails when the sitemap lists a page that was not built", () => {

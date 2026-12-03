@@ -72,7 +72,7 @@ const threats = [
     answer: "SPF, DKIM and a DMARC policy of reject are published for the domain.",
   },
 ];
-const REPO = "https://github.com/iijarrett/personal-site";
+const REPO = "https://github.com/iijard/personal-site";
 ---
 
 <Page title="Security" description="How this site is built and secured.">
@@ -87,7 +87,7 @@ const REPO = "https://github.com/iijarrett/personal-site";
       <p class="label">Hardening</p>
       <h2 id="layers-title">Four rules, and how to check them.</h2>
       <p>
-        In a clone of <a href="https://github.com/iijarrett/personal-site">the repository</a>, build
+        In a clone of <a href="https://github.com/iijard/personal-site">the repository</a>, build
         the site, then run the command beside each rule.
       </p>
       <p>
@@ -156,9 +156,9 @@ const REPO = "https://github.com/iijarrett/personal-site";
     too:
   </p>
   <p>
-    <code>gh attestation verify site-dist.tar.gz --repo iijarrett/personal-site</code><br />
+    <code>gh attestation verify site-dist.tar.gz --repo iijard/personal-site</code><br />
     <code
-      >gh attestation verify site-dist.tar.gz --repo iijarrett/personal-site --predicate-type
+      >gh attestation verify site-dist.tar.gz --repo iijard/personal-site --predicate-type
       https://cyclonedx.org/bom</code
     >
   </p>
@@ -175,7 +175,7 @@ const REPO = "https://github.com/iijarrett/personal-site";
   </ul>
   <p>
     The repository also runs <a href={`${REPO}/actions/workflows/codeql.yml`} target="_blank" rel="noopener">CodeQL<span class="sr-only"> (opens in a new tab)</span></a>
-    and the <a href="https://scorecard.dev/viewer/?uri=github.com/iijarrett/personal-site" target="_blank" rel="noopener">OpenSSF Scorecard<span class="sr-only"> (opens in a new tab)</span></a>
+    and the <a href="https://scorecard.dev/viewer/?uri=github.com/iijard/personal-site" target="_blank" rel="noopener">OpenSSF Scorecard<span class="sr-only"> (opens in a new tab)</span></a>
     on a schedule. To report a problem, see <a href="/.well-known/security.txt">security.txt</a>.
   </p>
 

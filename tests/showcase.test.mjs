@@ -46,11 +46,11 @@ test("every command on the page runs something the repository has", () => {
     ["npm run build", () => typeof pkg.scripts.build === "string"],
     ["public/_headers", () => existsSync(new URL("../public/_headers", import.meta.url))],
     [
-      "gh attestation verify site-dist.tar.gz --repo iijarrett/personal-site",
+      "gh attestation verify site-dist.tar.gz --repo iijard/personal-site",
       () => /gh attestation verify site-dist\.tar\.gz --repo/.test(release),
     ],
     [
-      "gh attestation verify site-dist.tar.gz --repo iijarrett/personal-site --predicate-type https://cyclonedx.org/bom",
+      "gh attestation verify site-dist.tar.gz --repo iijard/personal-site --predicate-type https://cyclonedx.org/bom",
       () => /--predicate-type https:\/\/cyclonedx\.org\/bom/.test(release),
     ],
   ];
@@ -210,11 +210,11 @@ test("the page does not promise what is not built yet, nor an automatic gate", (
 test("the links the page adds go to the public repository, the repository's own scans and three public scanners", () => {
   const hrefs = [...page.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   const allowed = [
-    "https://github.com/iijarrett/personal-site",
+    "https://github.com/iijard/personal-site",
     "https://securityheaders.com/?q=jarrettd.com&followRedirects=on",
     "https://developer.mozilla.org/en-US/observatory/analyze?host=jarrettd.com",
     "https://www.ssllabs.com/ssltest/analyze.html?d=jarrettd.com",
-    "https://scorecard.dev/viewer/?uri=github.com/iijarrett/personal-site",
+    "https://scorecard.dev/viewer/?uri=github.com/iijard/personal-site",
     "/.well-known/security.txt",
   ];
   for (const href of hrefs)

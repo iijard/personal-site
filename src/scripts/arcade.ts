@@ -63,6 +63,25 @@ export function initArcade(env: ArcadeEnv): void {
   initWaterfall(env);
 }
 
+/**
+ * The unlisted rain page: the footer strip, filling the screen. Here reduced motion, like the
+ * Motion switch, leaves one still frame. Escape, or a click anywhere that is not a link, goes home.
+ */
+export function initRain(page: HTMLElement, subscribe: ArcadeEnv["subscribe"]): void {
+  initWaterfall({
+    footer: page,
+    isOn: () => true, // the strip only listens to subscribe
+    subscribe: (listener) => subscribe((mode) => listener({ ...mode, ambient: mode.fades })),
+  });
+  const leave = (): void => location.assign("/");
+  page.addEventListener("click", (event) => {
+    if (!(event.target as Element).closest("a")) leave();
+  });
+  addEventListener("keydown", (event) => {
+    if (event.key === "Escape") leave();
+  });
+}
+
 function initGame(env: ArcadeEnv): void {
   const mount = env.footer.querySelector<HTMLElement>(".arcade");
   const canvas = document.createElement("canvas");

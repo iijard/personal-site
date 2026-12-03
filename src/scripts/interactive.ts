@@ -5,6 +5,7 @@
  */
 
 import { initBar } from "./bar.ts";
+import { initEgg } from "./egg.ts";
 import { initHero } from "./hero.ts";
 import { initLazy } from "./lazy.ts";
 import { initMotion, isMotionOn, setMotionOn, subscribe } from "./motion-state.ts";
@@ -16,4 +17,13 @@ initMotion();
 if (!document.documentElement.classList.contains("bar-on")) initBar();
 initSettings({ isOn: isMotionOn, set: setMotionOn });
 initHero(subscribe);
-initLazy(() => import("./arcade.ts"), { isOn: isMotionOn, subscribe });
+const arcade = () => import("./arcade.ts");
+initLazy(arcade, { isOn: isMotionOn, subscribe });
+initEgg();
+// The unlisted rain page is nothing but the rain, so there it loads at once. If it cannot, the
+// page keeps its way back.
+const rain = document.querySelector<HTMLElement>(".rain-page");
+if (rain)
+  arcade()
+    .then((chunk) => chunk.initRain(rain, subscribe))
+    .catch(() => {});

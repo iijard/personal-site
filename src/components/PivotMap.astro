@@ -5,7 +5,7 @@ import { heading, moreLabel, type PivotData, plural, ring, targets } from "../li
 const data = raw as PivotData;
 const { nodes, edges, toolCount } = data;
 const byId = new Map(nodes.map((n) => [n.id, n]));
-const GUIDE = "https://github.com/iijarrett/osint-field-guide/blob/main/docs/";
+const GUIDE = "https://github.com/iijard/osint-field-guide/blob/main/docs/";
 
 // The radial map: every node on a circle, a faint curve for each pair that has a pivot.
 const pos = ring(nodes.length, 280, 280, 178);
