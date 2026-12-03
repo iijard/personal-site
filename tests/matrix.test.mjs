@@ -240,7 +240,7 @@ test("a stream has one bright head and a trail that only gets fainter behind it"
     assert.ok(glow > 0 && glow < (trail[i - 1] ?? 1), `${i}`);
 });
 
-test("the rain page is far fuller than the footer strip, which keeps its own look", () => {
+test("the rain page is fuller than the footer strip but still calm; the strip keeps its look", () => {
   const rows = 60;
   const filled = (make, at) => {
     let n = 0;
@@ -251,8 +251,9 @@ test("the rain page is far fuller than the footer strip, which keeps its own loo
     return n / (80 * rows);
   };
   const full = filled(rainStreaks, glowAt);
-  assert.ok(full > 0.3 && full < 0.7, `${full}`);
-  assert.ok(full > 2 * filled(streaks, levelAt));
+  assert.ok(full > 0.15 && full < 0.35, `${full}`);
+  assert.ok(full > 1.5 * filled(streaks, levelAt));
+  for (const s of rainStreaks(5, rows)) assert.ok(s.speed >= 4 && s.speed <= 12);
   assert.match(rain, /initWaterfall\([\s\S]*?\},\s*true,?\s*\);/);
   assert.match(arcade, /initWaterfall\(env\);/, "the footer strip is still the plain one");
 });

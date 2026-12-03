@@ -77,16 +77,13 @@ export function levelAt(column: readonly Streak[], row: number, t: number): numb
 /* The full-screen rain page uses the same symbols in the film's manner: many long, quick streams,
    a bright head on each, and symbols that flicker in place while the light runs down them. */
 
-/** Width and height of one cell on the rain page, in CSS px. */
-export const BIG_PITCH = 16;
-
-/** The streams of one column of the rain page: faster, longer and closer than the strip's. */
+/** The streams of one column of the rain page: a little quicker, longer and closer than the strip's. */
 export function rainStreaks(col: number, rows: number): Streak[] {
-  return [0, 1, 2].map((k) => {
-    const seed = (col * 3 + k) * 7 + 3;
-    const tail = 8 + Math.floor(hash(seed + 1) * 18); // 8 to 25
-    const period = rows + tail + Math.floor(hash(seed + 2) * rows);
-    return { speed: 6 + hash(seed) * 14, tail, period, phase: hash(seed + 3) * period };
+  return [0, 1].map((k) => {
+    const seed = (col * 2 + k) * 7 + 3;
+    const tail = 6 + Math.floor(hash(seed + 1) * 11); // 6 to 16
+    const period = rows + tail + 8 + Math.floor(hash(seed + 2) * rows * 0.6);
+    return { speed: 4 + hash(seed) * 8, tail, period, phase: hash(seed + 3) * period };
   });
 }
 
@@ -96,7 +93,7 @@ export function glowAt(column: readonly Streak[], row: number, t: number): numbe
   for (const s of column) {
     const behind = Math.floor((t * s.speed + s.phase) % s.period) - row;
     if (behind < 0 || behind >= s.tail) continue;
-    const glow = behind ? 0.85 * (1 - behind / s.tail) + 0.05 : 1;
+    const glow = behind ? 0.75 * (1 - behind / s.tail) + 0.05 : 1;
     if (glow > best) best = glow;
   }
   return best;
@@ -105,7 +102,7 @@ export function glowAt(column: readonly Streak[], row: number, t: number): numbe
 /** The symbol in a cell: any of the ramp's but the space, changing at the cell's own pace. */
 export function glyphAt(col: number, row: number, t: number): string {
   const cell = col * 4096 + row;
-  const turn = Math.floor(t * (0.3 + hash(cell) * 3) + hash(cell + 1));
+  const turn = Math.floor(t * (0.2 + hash(cell) * 1.5) + hash(cell + 1));
   return RAMP.charAt(1 + Math.floor(hash(cell * 31 + turn) * TOP));
 }
 

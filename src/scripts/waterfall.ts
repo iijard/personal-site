@@ -12,7 +12,6 @@
 
 import {
   ALPHA,
-  BIG_PITCH,
   glowAt,
   glyphAt,
   levelAt,
@@ -29,7 +28,7 @@ const STILL = 6; // seconds into the pattern that the still frame shows
 const MAX_DT = 0.1; // a returning tab does not jump
 
 export function initWaterfall(env: ArcadeEnv, full = false): void {
-  const pitch = full ? BIG_PITCH : PITCH; // full: the rain page's film-like look
+  // full: the rain page's film-like look
   const mount = env.footer.querySelector<HTMLElement>(".waterfall");
   if (!mount || mount.firstChild) return;
   const canvas = document.createElement("canvas");
@@ -61,9 +60,9 @@ export function initWaterfall(env: ArcadeEnv, full = false): void {
 
   const draw = (): void => {
     const w = canvas.clientWidth;
-    gfx.clearRect(0, 0, w, rows * pitch);
+    gfx.clearRect(0, 0, w, rows * PITCH);
     gfx.fillStyle = tint;
-    gfx.font = `${full ? 15 : 12}px ${font}`;
+    gfx.font = `12px ${font}`;
     gfx.textAlign = "center";
     gfx.textBaseline = "middle";
     let shown = -1;
@@ -74,14 +73,14 @@ export function initWaterfall(env: ArcadeEnv, full = false): void {
           if (!glow) continue;
           gfx.fillStyle = glow === 1 ? lead : tint;
           gfx.globalAlpha = glow;
-          gfx.fillText(glyphAt(c, r, t), c * pitch + pitch / 2, r * pitch + pitch / 2);
+          gfx.fillText(glyphAt(c, r, t), c * PITCH + PITCH / 2, r * PITCH + PITCH / 2);
           continue;
         }
         const level = levelAt(column, r, t);
         if (!level) continue;
         if (level !== shown) gfx.globalAlpha = ALPHA[level] ?? 0;
         shown = level;
-        gfx.fillText(RAMP.charAt(level), c * pitch + pitch / 2, r * pitch + pitch / 2);
+        gfx.fillText(RAMP.charAt(level), c * PITCH + PITCH / 2, r * PITCH + PITCH / 2);
       }
     });
     gfx.globalAlpha = 1;
@@ -95,9 +94,9 @@ export function initWaterfall(env: ArcadeEnv, full = false): void {
     canvas.width = w * s;
     canvas.height = h * s;
     gfx.setTransform(s, 0, 0, s, 0, 0);
-    rows = Math.ceil(h / pitch);
+    rows = Math.ceil(h / PITCH);
     const make = full ? rainStreaks : streaks;
-    cols = Array.from({ length: Math.ceil(w / pitch) }, (_, c) => make(c, rows));
+    cols = Array.from({ length: Math.ceil(w / PITCH) }, (_, c) => make(c, rows));
     draw();
   };
 
