@@ -64,17 +64,13 @@ export function initArcade(env: ArcadeEnv): void {
 }
 
 /**
- * The unlisted rain page: the footer strip's rain, filling the screen. Here reduced motion, like the
- * Motion switch, leaves one still frame. Only the back link and Escape leave. The two controls hide
+ * The unlisted rain page: the footer strip's rain, filling the screen. Like the other effects it
+ * follows the Motion switch, not reduced motion. Only the back link and Escape leave. The two controls hide
  * themselves: they show on arrival, fade out, and return when the pointer moves or the screen is
  * tapped. The full-screen button appears only where the browser can do it (an iPhone cannot).
  */
 export function initRain(page: HTMLElement, subscribe: ArcadeEnv["subscribe"]): void {
-  initWaterfall({
-    footer: page,
-    isOn: () => true, // the strip only listens to subscribe
-    subscribe: (listener) => subscribe((mode) => listener({ ...mode, ambient: mode.fades })),
-  });
+  initWaterfall({ footer: page, isOn: () => true, subscribe }); // the strip only listens to subscribe
   const tools = page.querySelector<HTMLElement>(".rain-tools");
   let fade: Animation | undefined;
   const peek = (): void => {

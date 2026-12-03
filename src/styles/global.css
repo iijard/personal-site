@@ -462,21 +462,24 @@ html.js .site-footer:not([data-still]) .waterfall:empty {
   mask-image: linear-gradient(to bottom, transparent, #000 70%);
 }
 
-/* The hidden way to the rain page: a faint dot after the copyright line, in a target big enough
-   to hit, with no text of its own (its name is on the link). It brightens when found. */
+/* The hidden way to the rain page: the bottom left corner of the strip. Nothing is drawn and the
+   pointer does not change; tabbing to it still draws the focus ring, inside the page edge. It is
+   there only while the strip holds its room. Positioned, so it sits over the masked canvas. */
 .rabbit {
-  display: inline-block;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-left: var(--space-1);
-  vertical-align: bottom;
-  background: radial-gradient(circle, var(--muted) 1.5px, transparent 2px);
-  opacity: 0.4;
+  display: none;
 }
 
-.rabbit:hover,
+html.js .site-footer:not([data-still]) .rabbit {
+  position: relative;
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: -2.75rem;
+  cursor: default;
+}
+
 .rabbit:focus-visible {
-  opacity: 1;
+  outline-offset: -2px;
 }
 
 /* The rain page: the strip above, filling the screen, with two quiet controls in the corner. */

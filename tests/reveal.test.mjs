@@ -87,8 +87,8 @@ test("the footer is the copyright line, the email, the game and the strip: no wo
   assert.deepEqual(
     footer.match(/<a\b[^>]*>/g),
     [
-      '<a class="rabbit" href="/matrix/" aria-label="Follow the white rabbit (hidden page)">',
       '<a href="mailto:hello@jarrettd.com">',
+      '<a class="rabbit" href="/matrix/" aria-label="Follow the white rabbit (hidden page)">',
     ],
     "the email is the footer's only visible link; the other is the hidden one",
   );
