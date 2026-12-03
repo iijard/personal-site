@@ -227,7 +227,11 @@ test("the rain page's symbols are the site's own, and each cell flickers between
   const seen = new Set();
   for (let t = 0; t < 20; t += 0.25) seen.add(glyphAt(3, 7, t));
   assert.ok(seen.size > 3, "one cell changes over time");
-  for (const glyph of seen) assert.ok(glyph !== " " && RAMP.includes(glyph), glyph);
+  // The ramp without its space, with a 9 where the 8 is.
+  const all = new Set();
+  for (let row = 0; row < 500; row++) all.add(glyphAt(1, row, 0));
+  assert.deepEqual([...all].sort(), [...RAMP.slice(1).replace("8", "9")].sort());
+  for (const glyph of seen) assert.ok(all.has(glyph), glyph);
 });
 
 test("a stream has one bright head and a trail that only gets fainter behind it", () => {

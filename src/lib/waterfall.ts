@@ -99,11 +99,14 @@ export function glowAt(column: readonly Streak[], row: number, t: number): numbe
   return best;
 }
 
-/** The symbol in a cell: any of the ramp's but the space, changing at the cell's own pace. */
+/** The rain page's symbols: the ramp's, without the space and with a 9 where the 8 is. */
+const GLYPHS = RAMP.slice(1).replace("8", "9");
+
+/** The symbol in a cell, changing at the cell's own pace. */
 export function glyphAt(col: number, row: number, t: number): string {
   const cell = col * 4096 + row;
   const turn = Math.floor(t * (0.2 + hash(cell) * 1.5) + hash(cell + 1));
-  return RAMP.charAt(1 + Math.floor(hash(cell * 31 + turn) * TOP));
+  return GLYPHS.charAt(Math.floor(hash(cell * 31 + turn) * TOP));
 }
 
 /** Opacity for each ramp level: the thin symbols stay faint so the field never competes with text. */
