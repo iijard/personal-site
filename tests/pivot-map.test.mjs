@@ -15,10 +15,10 @@ test("every pivot starts and ends at a known type, and every tool has a tier and
     assert.ok(e.label && e.tools.length > 0, e.label);
     for (const t of e.tools) {
       assert.ok(t.tier === "start" || t.tier === "deeper", t.id);
-      assert.match(t.url, /^https:\/\/github\.com\/iijarrett\/osint-field-guide\//, t.id);
+      assert.match(t.url, /^https:\/\/github\.com\/iijard\/osint-field-guide\//, t.id);
     }
   }
-  for (const n of data.nodes) assert.match(n.guide, /^https:\/\/github\.com\/iijarrett\//, n.id);
+  for (const n of data.nodes) assert.match(n.guide, /^https:\/\/github\.com\/iijard\//, n.id);
 });
 
 test("the data names no gated tier", () => {

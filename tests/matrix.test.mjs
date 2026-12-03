@@ -112,9 +112,9 @@ test("the page script starts the egg routes on every page", () => {
 test("the egg page is noindex, has no inline handlers, styles or scripts, and has a way back", () => {
   assert.match(page, /<meta name="robots" content="noindex"/);
   assert.doesNotMatch(page, HANDLER);
-  assert.doesNotMatch(page, /\sstyle=|<style/);
+  assert.doesNotMatch(page, /\sstyle=|<style/i);
   // The layout loads the very same component, so the build keeps the page script one file.
-  assert.doesNotMatch(page, /<script>/);
+  assert.doesNotMatch(page, /<script\s*>/i);
   assert.match(page, /<SiteScript \/>/);
   assert.match(read("../src/layouts/Base.astro"), /<SiteScript \/>/);
   assert.match(

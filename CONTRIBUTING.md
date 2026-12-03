@@ -93,7 +93,7 @@ One-time setup, done in the dashboards and not stored in the repo:
 
 ## OSINT pivot map data
 
-The pivot map on `/projects/osint-field-guide/` is built from `src/data/osint-pivot-map.json`, a vendored copy of `docs/pivot-map.json` in the public OSINT Field Guide repository (github.com/iijarrett/osint-field-guide). The site never fetches it at runtime, so the Content Security Policy stays closed, and the counts on the page are read from the file.
+The pivot map on `/projects/osint-field-guide/` is built from `src/data/osint-pivot-map.json`, a vendored copy of `docs/pivot-map.json` in the public OSINT Field Guide repository (github.com/iijard/osint-field-guide). The site never fetches it at runtime, so the Content Security Policy stays closed, and the counts on the page are read from the file.
 
 To refresh it when the guide changes:
 

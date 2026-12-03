@@ -4,85 +4,85 @@
       "id": "username",
       "label": "A username",
       "short": "Username",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/01-username.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/01-username.md"
     },
     {
       "id": "email",
       "label": "An email address",
       "short": "Email",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/02-email.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/02-email.md"
     },
     {
       "id": "phone",
       "label": "A phone number",
       "short": "Phone",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/03-phone.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/03-phone.md"
     },
     {
       "id": "name",
       "label": "A real name",
       "short": "Name",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/04-real-name.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/04-real-name.md"
     },
     {
       "id": "domain",
       "label": "A domain",
       "short": "Domain",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md"
     },
     {
       "id": "ip",
       "label": "An IP address",
       "short": "IP",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md"
     },
     {
       "id": "org",
       "label": "A company or organization",
       "short": "Organization",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/06-organization.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/06-organization.md"
     },
     {
       "id": "image",
       "label": "A photo or video",
       "short": "Photo / video",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/07-photo-video.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/07-photo-video.md"
     },
     {
       "id": "account",
       "label": "A social account or post",
       "short": "Account",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/08-social.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/08-social.md"
     },
     {
       "id": "exposure",
       "label": "An exposure (breach, leak, open bucket)",
       "short": "Exposure",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/09-breach-credentials.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/09-breach-credentials.md"
     },
     {
       "id": "repo",
       "label": "A code repository or app",
       "short": "Code",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/10-code-and-apps.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/10-code-and-apps.md"
     },
     {
       "id": "wallet",
       "label": "A wallet address or token",
       "short": "Wallet",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/11-wallets-tokens.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/11-wallets-tokens.md"
     },
     {
       "id": "craft",
       "label": "A ship or an aircraft",
       "short": "Ship / aircraft",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/12-tracking.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/12-tracking.md"
     },
     {
       "id": "location",
       "label": "A place",
       "short": "Place",
-      "guide": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/12-tracking.md"
+      "guide": "https://github.com/iijard/osint-field-guide/blob/main/docs/12-tracking.md"
     }
   ],
   "edges": [
@@ -95,19 +95,19 @@
           "id": "maigret",
           "name": "Maigret",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/01-username.md#maigret"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/01-username.md#maigret"
         },
         {
           "id": "sherlock",
           "name": "Sherlock",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/01-username.md#sherlock"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/01-username.md#sherlock"
         },
         {
           "id": "blackbird",
           "name": "Blackbird",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/01-username.md#blackbird"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/01-username.md#blackbird"
         }
       ],
       "note": "A hit is a lead, not an identity. Many people share a handle."
@@ -121,13 +121,13 @@
           "id": "platform-search",
           "name": "Native platform search, used hard",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/08-social.md#platform-search"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/08-social.md#platform-search"
         },
         {
           "id": "fediverse-bluesky",
           "name": "Mastodon, the Fediverse & Bluesky",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/08-social.md#fediverse-bluesky"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/08-social.md#fediverse-bluesky"
         }
       ]
     },
@@ -140,7 +140,7 @@
           "id": "social-archives",
           "name": "Deleted posts & social archives",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/08-social.md#social-archives"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/08-social.md#social-archives"
         }
       ]
     },
@@ -153,7 +153,7 @@
           "id": "handle-pivot",
           "name": "Manual handle pivoting",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/01-username.md#handle-pivot"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/01-username.md#handle-pivot"
         }
       ]
     },
@@ -166,7 +166,7 @@
           "id": "reverse-image",
           "name": "Reverse image search — all four engines",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/07-photo-video.md#reverse-image"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/07-photo-video.md#reverse-image"
         }
       ]
     },
@@ -179,13 +179,13 @@
           "id": "github-dorking",
           "name": "GitHub code search & dorking",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/10-code-and-apps.md#github-dorking"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/10-code-and-apps.md#github-dorking"
         },
         {
           "id": "code-search-engines",
           "name": "grep.app, Sourcegraph, GitLab & Searchcode",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/10-code-and-apps.md#code-search-engines"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/10-code-and-apps.md#code-search-engines"
         }
       ]
     },
@@ -198,13 +198,13 @@
           "id": "holehe",
           "name": "holehe",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/02-email.md#holehe"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/02-email.md#holehe"
         },
         {
           "id": "epieos",
           "name": "Epieos",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/02-email.md#epieos"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/02-email.md#epieos"
         }
       ],
       "note": "Holehe is stale; trust its hits, not its misses."
@@ -218,7 +218,7 @@
           "id": "ghunt",
           "name": "GHunt",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/02-email.md#ghunt"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/02-email.md#ghunt"
         }
       ]
     },
@@ -231,7 +231,7 @@
           "id": "blackbird",
           "name": "Blackbird",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/01-username.md#blackbird"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/01-username.md#blackbird"
         }
       ]
     },
@@ -244,7 +244,7 @@
           "id": "hibp",
           "name": "Have I Been Pwned",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/09-breach-credentials.md#hibp"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/09-breach-credentials.md#hibp"
         }
       ]
     },
@@ -257,7 +257,7 @@
           "id": "whois-rdap",
           "name": "WHOIS / RDAP & DNS history",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#whois-rdap"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#whois-rdap"
         }
       ]
     },
@@ -270,7 +270,7 @@
           "id": "email-headers",
           "name": "Reading the headers, not just the address",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/02-email.md#email-headers"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/02-email.md#email-headers"
         }
       ]
     },
@@ -283,7 +283,7 @@
           "id": "search-operators",
           "name": "Search operators, used properly",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/04-real-name.md#search-operators"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/04-real-name.md#search-operators"
         }
       ]
     },
@@ -296,13 +296,13 @@
           "id": "epieos",
           "name": "Epieos",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/02-email.md#epieos"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/02-email.md#epieos"
         },
         {
           "id": "messaging-presence",
           "name": "Messaging-app presence check",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/03-phone.md#messaging-presence"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/03-phone.md#messaging-presence"
         }
       ]
     },
@@ -315,7 +315,7 @@
           "id": "phoneinfoga",
           "name": "PhoneInfoga",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/03-phone.md#phoneinfoga"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/03-phone.md#phoneinfoga"
         }
       ]
     },
@@ -328,7 +328,7 @@
           "id": "search-operators",
           "name": "Search operators, used properly",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/04-real-name.md#search-operators"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/04-real-name.md#search-operators"
         }
       ]
     },
@@ -341,13 +341,13 @@
           "id": "platform-search",
           "name": "Native platform search, used hard",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/08-social.md#platform-search"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/08-social.md#platform-search"
         },
         {
           "id": "search-operators",
           "name": "Search operators, used properly",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/04-real-name.md#search-operators"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/04-real-name.md#search-operators"
         }
       ]
     },
@@ -360,13 +360,13 @@
           "id": "opencorporates",
           "name": "OpenCorporates & national registries",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/06-organization.md#opencorporates"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/06-organization.md#opencorporates"
         },
         {
           "id": "edgar-aleph",
           "name": "SEC EDGAR & OCCRP Aleph",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/06-organization.md#edgar-aleph"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/06-organization.md#edgar-aleph"
         }
       ]
     },
@@ -379,7 +379,7 @@
           "id": "sanctions-ownership",
           "name": "OpenSanctions, ICIJ Offshore Leaks & Open Ownership",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/06-organization.md#sanctions-ownership"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/06-organization.md#sanctions-ownership"
         }
       ]
     },
@@ -392,7 +392,7 @@
           "id": "public-records",
           "name": "Court, property & voter records",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/04-real-name.md#public-records"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/04-real-name.md#public-records"
         }
       ]
     },
@@ -405,7 +405,7 @@
           "id": "genealogy",
           "name": "Obituaries & genealogy sources",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/04-real-name.md#genealogy"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/04-real-name.md#genealogy"
         }
       ]
     },
@@ -418,7 +418,7 @@
           "id": "crtsh",
           "name": "Certificate transparency logs",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#crtsh"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#crtsh"
         }
       ]
     },
@@ -431,19 +431,19 @@
           "id": "projectdiscovery",
           "name": "subfinder + httpx",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#projectdiscovery"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#projectdiscovery"
         },
         {
           "id": "amass",
           "name": "OWASP Amass",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#amass"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#amass"
         },
         {
           "id": "dns-browser",
           "name": "DNSDumpster, Robtex & DNSViz",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#dns-browser"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#dns-browser"
         }
       ]
     },
@@ -456,7 +456,7 @@
           "id": "tracker-ids",
           "name": "Shared tracker & analytics IDs",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/06-organization.md#tracker-ids"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/06-organization.md#tracker-ids"
         }
       ]
     },
@@ -469,7 +469,7 @@
           "id": "wayback",
           "name": "Wayback Machine & archive.today",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#wayback"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#wayback"
         }
       ]
     },
@@ -482,13 +482,13 @@
           "id": "dns-browser",
           "name": "DNSDumpster, Robtex & DNSViz",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#dns-browser"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#dns-browser"
         },
         {
           "id": "urlscan-osint",
           "name": "urlscan.io",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#urlscan-osint"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#urlscan-osint"
         }
       ]
     },
@@ -501,7 +501,7 @@
           "id": "whois-rdap",
           "name": "WHOIS / RDAP & DNS history",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#whois-rdap"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#whois-rdap"
         }
       ]
     },
@@ -514,7 +514,7 @@
           "id": "tech-stack",
           "name": "Tech-stack fingerprinting & job postings",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/06-organization.md#tech-stack"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/06-organization.md#tech-stack"
         }
       ]
     },
@@ -527,13 +527,13 @@
           "id": "hunterio",
           "name": "Hunter.io & email-format guessing",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/02-email.md#hunterio"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/02-email.md#hunterio"
         },
         {
           "id": "theharvester",
           "name": "theHarvester",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/06-organization.md#theharvester"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/06-organization.md#theharvester"
         }
       ]
     },
@@ -546,7 +546,7 @@
           "id": "theharvester",
           "name": "theHarvester",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/06-organization.md#theharvester"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/06-organization.md#theharvester"
         }
       ]
     },
@@ -559,13 +559,13 @@
           "id": "leakix",
           "name": "LeakIX",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#leakix"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#leakix"
         },
         {
           "id": "bucket-search",
           "name": "GrayhatWarfare — exposed cloud storage",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#bucket-search"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#bucket-search"
         }
       ]
     },
@@ -578,7 +578,7 @@
           "id": "asn-bgp",
           "name": "ASN, BGP & netblock lookups",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#asn-bgp"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#asn-bgp"
         }
       ]
     },
@@ -591,13 +591,13 @@
           "id": "dns-browser",
           "name": "DNSDumpster, Robtex & DNSViz",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#dns-browser"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#dns-browser"
         },
         {
           "id": "urlscan-osint",
           "name": "urlscan.io",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#urlscan-osint"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#urlscan-osint"
         }
       ]
     },
@@ -610,7 +610,7 @@
           "id": "leakix",
           "name": "LeakIX",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#leakix"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#leakix"
         }
       ]
     },
@@ -623,7 +623,7 @@
           "id": "enrichment",
           "name": "Indicator enrichment — is this already known bad?",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#enrichment"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#enrichment"
         }
       ]
     },
@@ -636,13 +636,13 @@
           "id": "opencorporates",
           "name": "OpenCorporates & national registries",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/06-organization.md#opencorporates"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/06-organization.md#opencorporates"
         },
         {
           "id": "edgar-aleph",
           "name": "SEC EDGAR & OCCRP Aleph",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/06-organization.md#edgar-aleph"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/06-organization.md#edgar-aleph"
         }
       ]
     },
@@ -655,7 +655,7 @@
           "id": "sanctions-ownership",
           "name": "OpenSanctions, ICIJ Offshore Leaks & Open Ownership",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/06-organization.md#sanctions-ownership"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/06-organization.md#sanctions-ownership"
         }
       ]
     },
@@ -668,13 +668,13 @@
           "id": "leakix",
           "name": "LeakIX",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#leakix"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#leakix"
         },
         {
           "id": "bucket-search",
           "name": "GrayhatWarfare — exposed cloud storage",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/05-domain-ip-network.md#bucket-search"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/05-domain-ip-network.md#bucket-search"
         }
       ]
     },
@@ -687,7 +687,7 @@
           "id": "exif-osint",
           "name": "ExifTool — read the metadata first",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/07-photo-video.md#exif-osint"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/07-photo-video.md#exif-osint"
         }
       ]
     },
@@ -700,13 +700,13 @@
           "id": "geolocation",
           "name": "Geolocation — the chronolocation toolkit",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/07-photo-video.md#geolocation"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/07-photo-video.md#geolocation"
         },
         {
           "id": "change-detection",
           "name": "Reading imagery — date, resolution, shadows, clouds",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/12-tracking.md#change-detection"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/12-tracking.md#change-detection"
         }
       ]
     },
@@ -719,7 +719,7 @@
           "id": "reverse-image",
           "name": "Reverse image search — all four engines",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/07-photo-video.md#reverse-image"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/07-photo-video.md#reverse-image"
         }
       ]
     },
@@ -732,19 +732,19 @@
           "id": "c2pa",
           "name": "Check provenance first — Content Credentials (C2PA)",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/13-synthetic-media.md#c2pa"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/13-synthetic-media.md#c2pa"
         },
         {
           "id": "image-forensics",
           "name": "Image forensics — FotoForensics, Forensically & ExifTool",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/13-synthetic-media.md#image-forensics"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/13-synthetic-media.md#image-forensics"
         },
         {
           "id": "two-indicators",
           "name": "The two-indicator rule — context beats classifiers",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/13-synthetic-media.md#two-indicators"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/13-synthetic-media.md#two-indicators"
         }
       ],
       "note": "A missing Content Credentials manifest means unknown, not clean."
@@ -758,7 +758,7 @@
           "id": "invid",
           "name": "InVID / WeVerify — video verification",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/07-photo-video.md#invid"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/07-photo-video.md#invid"
         }
       ]
     },
@@ -771,7 +771,7 @@
           "id": "handle-pivot",
           "name": "Manual handle pivoting",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/01-username.md#handle-pivot"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/01-username.md#handle-pivot"
         }
       ]
     },
@@ -784,7 +784,7 @@
           "id": "reverse-image",
           "name": "Reverse image search — all four engines",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/07-photo-video.md#reverse-image"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/07-photo-video.md#reverse-image"
         }
       ]
     },
@@ -797,7 +797,7 @@
           "id": "social-archives",
           "name": "Deleted posts & social archives",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/08-social.md#social-archives"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/08-social.md#social-archives"
         }
       ]
     },
@@ -810,7 +810,7 @@
           "id": "telegram-discord",
           "name": "Telegram & Discord",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/08-social.md#telegram-discord"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/08-social.md#telegram-discord"
         }
       ]
     },
@@ -823,7 +823,7 @@
           "id": "bot-detection",
           "name": "Telling a real account from a fake one",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/08-social.md#bot-detection"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/08-social.md#bot-detection"
         }
       ]
     },
@@ -836,13 +836,13 @@
           "id": "secret-scanners",
           "name": "TruffleHog",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/10-code-and-apps.md#secret-scanners"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/10-code-and-apps.md#secret-scanners"
         },
         {
           "id": "github-dorking",
           "name": "GitHub code search & dorking",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/10-code-and-apps.md#github-dorking"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/10-code-and-apps.md#github-dorking"
         }
       ]
     },
@@ -855,7 +855,7 @@
           "id": "code-search-engines",
           "name": "grep.app, Sourcegraph, GitLab & Searchcode",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/10-code-and-apps.md#code-search-engines"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/10-code-and-apps.md#code-search-engines"
         }
       ]
     },
@@ -868,13 +868,13 @@
           "id": "block-explorers",
           "name": "Block explorers — read the ledger directly",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/11-wallets-tokens.md#block-explorers"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/11-wallets-tokens.md#block-explorers"
         },
         {
           "id": "chain-tracing",
           "name": "Visual tracing & address clustering",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/11-wallets-tokens.md#chain-tracing"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/11-wallets-tokens.md#chain-tracing"
         }
       ]
     },
@@ -887,7 +887,7 @@
           "id": "rugpull-checks",
           "name": "Token & rug-pull checks",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/11-wallets-tokens.md#rugpull-checks"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/11-wallets-tokens.md#rugpull-checks"
         }
       ]
     },
@@ -900,13 +900,13 @@
           "id": "air-tracking",
           "name": "Flightradar24, FlightAware & ADS-B Exchange",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/12-tracking.md#air-tracking"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/12-tracking.md#air-tracking"
         },
         {
           "id": "ship-tracking",
           "name": "MarineTraffic, VesselFinder, Equasis & Global Fishing Watch",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/12-tracking.md#ship-tracking"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/12-tracking.md#ship-tracking"
         }
       ]
     },
@@ -919,7 +919,7 @@
           "id": "ship-tracking",
           "name": "MarineTraffic, VesselFinder, Equasis & Global Fishing Watch",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/12-tracking.md#ship-tracking"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/12-tracking.md#ship-tracking"
         }
       ]
     },
@@ -932,13 +932,13 @@
           "id": "sat-free",
           "name": "Free satellite imagery — Copernicus, NASA Worldview & FIRMS, Google Earth Pro",
           "tier": "start",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/12-tracking.md#sat-free"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/12-tracking.md#sat-free"
         },
         {
           "id": "change-detection",
           "name": "Reading imagery — date, resolution, shadows, clouds",
           "tier": "deeper",
-          "url": "https://github.com/iijarrett/osint-field-guide/blob/main/docs/12-tracking.md#change-detection"
+          "url": "https://github.com/iijard/osint-field-guide/blob/main/docs/12-tracking.md#change-detection"
         }
       ]
     }

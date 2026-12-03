@@ -42,7 +42,7 @@ test("every tool has a known section and tier, a unique id and an https link int
     assert.ok(["start", "deeper", "gated"].includes(t.tier), `${t.id}: unknown tier`);
     assert.ok(!ids.has(t.id), `${t.id} repeats`);
     ids.add(t.id);
-    assert.match(t.url, /^https:\/\/github\.com\/iijarrett\/osint-field-guide\//, t.id);
+    assert.match(t.url, /^https:\/\/github\.com\/iijard\/osint-field-guide\//, t.id);
   }
 });
 
