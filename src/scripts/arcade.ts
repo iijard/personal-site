@@ -64,34 +64,39 @@ export function initArcade(env: ArcadeEnv): void {
 }
 
 /**
- * The unlisted rain page: the strip's code and symbols filling the screen, film style. Here reduced motion, like the
- * Motion switch, leaves one still frame. Escape, or a click anywhere that is not a link, goes home.
- * The way back hides itself: it shows on arrival, fades out, and returns while the pointer moves.
+ * The unlisted rain page: the footer strip's rain, filling the screen. Here reduced motion, like the
+ * Motion switch, leaves one still frame. Only the back link and Escape leave. The two controls hide
+ * themselves: they show on arrival, fade out, and return when the pointer moves or the screen is
+ * tapped. The full-screen button appears only where the browser can do it (an iPhone cannot).
  */
 export function initRain(page: HTMLElement, subscribe: ArcadeEnv["subscribe"]): void {
-  initWaterfall(
-    {
-      footer: page,
-      isOn: () => true, // the strip only listens to subscribe
-      subscribe: (listener) => subscribe((mode) => listener({ ...mode, ambient: mode.fades })),
-    },
-    true,
-  );
-  const back = page.querySelector<HTMLElement>(".rain-back");
+  initWaterfall({
+    footer: page,
+    isOn: () => true, // the strip only listens to subscribe
+    subscribe: (listener) => subscribe((mode) => listener({ ...mode, ambient: mode.fades })),
+  });
+  const tools = page.querySelector<HTMLElement>(".rain-tools");
   let fade: Animation | undefined;
   const peek = (): void => {
     fade?.cancel();
-    fade = back?.animate([{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], 2500);
+    fade = tools?.animate([{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], 2500);
   };
-  page.classList.add("hush"); // only now, so the link stays put if this script never runs
+  page.classList.add("hush"); // only now, so the controls stay put if this script never runs
   page.addEventListener("pointermove", peek);
+  page.addEventListener("pointerdown", peek);
   peek();
-  const leave = (): void => location.assign("/");
-  page.addEventListener("click", (event) => {
-    if (!(event.target as Element).closest("a")) leave();
-  });
+  const full = page.querySelector<HTMLButtonElement>(".rain-full");
+  if (full && document.fullscreenEnabled) {
+    full.hidden = false;
+    full.addEventListener("click", () => {
+      const turn = document.fullscreenElement
+        ? document.exitFullscreen()
+        : document.documentElement.requestFullscreen();
+      turn.catch(() => {}); // refused: the page stays as it is
+    });
+  }
   addEventListener("keydown", (event) => {
-    if (event.key === "Escape") leave();
+    if (event.key === "Escape") location.assign("/");
   });
 }
 

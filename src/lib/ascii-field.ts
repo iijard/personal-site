@@ -12,8 +12,8 @@
  * static frame. The canvas extends past it with negative and over-large columns.
  */
 
-export const RAMP = " .:-=+xX#8@";
-export const HEX = "0123456789ABCDEF";
+export const RAMP = " .:-=+xX#9@";
+export const HEX = "0123456799ABCDEF"; // hex digits, with a 9 where the 8 would be
 const LAST = RAMP.length - 1;
 
 /**
