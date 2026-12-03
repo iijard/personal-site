@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { RAMP as HERO_RAMP } from "../src/lib/ascii-field.ts";
-import { ALPHA, hash, levelAt, PITCH, RAMP, streaks, TOP } from "../src/lib/waterfall.ts";
+import { RAMP as HERO_RAMP, HEX } from "../src/lib/ascii-field.ts";
+import { SYMBOLS } from "../src/lib/portrait.ts";
+import { glowAt, glyphAt, hash, PITCH, RAMP, streaks, TOP } from "../src/lib/waterfall.ts";
 import { initWaterfall } from "../src/scripts/waterfall.ts";
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
@@ -29,91 +30,75 @@ test("the hash is deterministic, stays in [0, 1) and is spread out", () => {
   assert.ok(seen.size > 19990, "almost no collisions");
 });
 
-test("each column has two streaks with speed, tail, gap and phase in range, the same every time", () => {
-  for (let col = 0; col < 200; col++) {
-    const a = streaks(col, 9);
-    assert.deepEqual(a, streaks(col, 9));
-    assert.equal(a.length, 2);
-    for (const s of a) {
-      assert.ok(s.speed >= 3 && s.speed < 8, `speed ${s.speed}`);
-      assert.ok(Number.isInteger(s.tail) && s.tail >= 3 && s.tail <= 6, `tail ${s.tail}`);
-      const gap = s.period - 9 - s.tail;
-      assert.ok(Number.isInteger(gap) && gap >= 10 && gap <= 33, `gap ${gap}`);
-      assert.ok(s.phase >= 0 && s.phase < s.period);
+test("each column has two streams with speed, tail, gap and phase in range, the same every time", () => {
+  for (const rows of [9, 70]) {
+    const span = Math.max(rows, 48);
+    for (let col = 0; col < 200; col++) {
+      const a = streaks(col, rows);
+      assert.deepEqual(a, streaks(col, rows));
+      assert.equal(a.length, 2);
+      for (const s of a) {
+        assert.ok(s.speed >= 4 && s.speed < 12, `speed ${s.speed}`);
+        assert.ok(Number.isInteger(s.tail) && s.tail >= 6 && s.tail <= 16, `tail ${s.tail}`);
+        const gap = s.period - span - s.tail;
+        assert.ok(Number.isInteger(gap) && gap >= 8 && gap < 8 + span * 0.6, `gap ${gap}`);
+        assert.ok(s.phase >= 0 && s.phase < s.period);
+      }
     }
   }
   const speeds = new Set(Array.from({ length: 50 }, (_, c) => streaks(c, 9)[0].speed));
   assert.ok(speeds.size > 40, "columns do not move in step");
 });
 
-test("a streak is densest at its head and thins out behind it; nothing is ahead of it", () => {
-  const one = [{ speed: 1, tail: 4, period: 20, phase: 0 }];
-  const at = (row, t) => levelAt(one, row, t);
-  // at t = 5 the head is row 5
-  assert.deepEqual(
-    [5, 4, 3, 2, 1, 0].map((r) => at(r, 5)),
-    [10, 6, 3, 1, 0, 0],
-  );
-  assert.equal(at(6, 5), 0);
-  assert.equal(at(9, 5), 0);
-  for (let tail = 3; tail <= 6; tail++) {
-    const s = [{ speed: 1, tail, period: 40, phase: 0 }];
-    const levels = Array.from({ length: tail }, (_, d) => levelAt(s, 20 - d, 20));
-    assert.equal(levels[0], TOP);
-    for (let i = 1; i < levels.length; i++)
-      assert.ok(levels[i] <= levels[i - 1], `tail ${tail}: ${levels}`);
-    assert.ok(levels.at(-1) >= 1, "the last cell of a tail is still drawn");
-    assert.equal(levelAt(s, 20 - tail, 20), 0);
-  }
+test("a stream has one bright head and a trail that only gets fainter behind it", () => {
+  const column = [{ speed: 1, tail: 10, period: 100, phase: 20 }];
+  assert.equal(glowAt(column, 20, 0), 1);
+  assert.equal(glowAt(column, 21, 0), 0, "nothing ahead of the head");
+  assert.equal(glowAt(column, 10, 0), 0, "nothing past the tail");
+  const trail = [19, 18, 17, 16, 15, 14, 13, 12, 11].map((row) => glowAt(column, row, 0));
+  for (const [i, glow] of trail.entries())
+    assert.ok(glow > 0 && glow < (trail[i - 1] ?? 1), `${i}`);
 });
 
-test("a streak moves a whole row at a time and starts again after its gap", () => {
+test("a stream moves a whole row at a time and starts again after its gap", () => {
   const one = [{ speed: 2, tail: 3, period: 12, phase: 0 }];
   const head = (t) => {
-    for (let r = 0; r < 12; r++) if (levelAt(one, r, t) === TOP) return r;
+    for (let r = 0; r < 12; r++) if (glowAt(one, r, t) === 1) return r;
     return -1;
   };
-  assert.equal(head(0), 0);
-  assert.equal(head(0.49), 0);
-  assert.equal(head(0.5), 1);
-  assert.equal(head(0.99), 1);
-  assert.equal(head(1), 2);
-  assert.equal(head(5.5), 11);
-  assert.equal(head(6), 0, "period 12 rows at 2 rows a second: back at the top after 6 s");
-  assert.equal(head(12.25), 0);
+  assert.deepEqual([0, 0.49, 0.5, 0.99, 1, 5.5, 6, 12.25].map(head), [0, 0, 1, 1, 2, 11, 0, 0]);
 });
 
-test("a whole strip stays in range and is never empty or crowded, wide or narrow, at every time", () => {
-  // The narrow grid is a 320 px phone: few columns, so the share swings more.
+test("the symbols are the ramp's, without its space, and each cell flickers between them", () => {
+  const seen = new Set();
+  for (let t = 0; t < 20; t += 0.25) seen.add(glyphAt(3, 7, t));
+  assert.ok(seen.size > 3, "one cell changes over time");
+  const all = new Set();
+  for (let row = 0; row < 500; row++) all.add(glyphAt(1, row, 0));
+  assert.deepEqual([...all].sort(), [...RAMP.slice(1)].sort());
+});
+
+test("the strip and the full page are equally calm: never empty or crowded, wide or narrow", () => {
   for (const [cols, rows, floor, ceiling] of [
-    [92, 9, 0.04, 0.4],
-    [23, 9, 0.03, 0.5],
+    [92, 9, 0.08, 0.45],
+    [23, 9, 0.03, 0.65],
+    [92, 52, 0.12, 0.4],
   ]) {
     const grid = Array.from({ length: cols }, (_, c) => streaks(c, rows));
-    for (let t = 0; t < 600; t += 0.53) {
+    for (let t = 0; t < 120; t += 0.53) {
       let lit = 0;
-      for (const column of grid) {
-        for (let r = 0; r < rows; r++) {
-          const level = levelAt(column, r, t);
-          assert.ok(Number.isInteger(level) && level >= 0 && level <= TOP, `level ${level}`);
-          if (level) lit++;
-        }
-      }
+      for (const column of grid) for (let r = 0; r < rows; r++) if (glowAt(column, r, t)) lit++;
       const share = lit / (cols * rows);
       assert.ok(
         share > floor && share < ceiling,
-        `${cols} columns, t=${t.toFixed(2)}: ${(share * 100).toFixed(1)}% lit`,
+        `${cols}x${rows}, t=${t.toFixed(2)}: ${(share * 100).toFixed(1)}% lit`,
       );
     }
   }
 });
 
-test("opacity rises with density, level 0 is invisible, and the densest stays under full", () => {
-  assert.equal(ALPHA.length, RAMP.length);
-  assert.equal(ALPHA[0], 0);
-  for (let i = 2; i < ALPHA.length; i++) assert.ok(ALPHA[i] > ALPHA[i - 1], `level ${i}`);
-  assert.ok(ALPHA[1] >= 0.1 && ALPHA[1] < 0.2);
-  assert.ok(ALPHA.at(-1) <= 0.95);
+test("no effect on the site shows an 8", () => {
+  for (const symbols of [RAMP, HERO_RAMP, HEX, SYMBOLS]) assert.ok(!symbols.includes("8"), symbols);
 });
 
 // ---- a fake browser: just what the strip touches ----------------------------------------
@@ -194,7 +179,7 @@ function install(
   const state = {
     clock: 1000,
     hidden,
-    vars: { "--accent": "#aa00ff", "--accent-text": "", "--muted": "#888888" },
+    vars: { "--accent": "#aa00ff", "--accent-text": "", "--text": "#eeeeee" },
   };
   const win = new Map();
   const doc = new Map();
@@ -470,18 +455,18 @@ test("a long stall does not make it jump: one step is at most a tenth of a secon
   assert.ok(long.a.draws() - long.before < 6);
 });
 
-test("symbols come only from the ramp, at its opacities, in the theme's accent", (t) => {
+test("symbols come only from the ramp: bright heads in the text colour, trails in the accent", (t) => {
   const a = install(t);
   a.see(true);
   a.run(1);
   const drawn = a.text();
   assert.ok(drawn.length > 10);
-  const alphas = new Set(ALPHA);
   for (const [, ch, , , colour, alpha] of drawn) {
     assert.ok(RAMP.includes(ch) && ch !== " ", `symbol ${JSON.stringify(ch)}`);
-    assert.equal(colour, "#aa00ff");
-    assert.ok(alphas.has(alpha), `alpha ${alpha}`);
+    assert.equal(colour, alpha === 1 ? "#eeeeee" : "#aa00ff");
+    assert.ok(alpha > 0 && alpha <= 1, `alpha ${alpha}`);
   }
+  assert.ok(drawn.some((c) => c[5] === 1) && drawn.some((c) => c[5] < 1));
   assert.equal(a.canvas.ctx.globalAlpha, 1, "left at full opacity");
 });
 
@@ -490,7 +475,7 @@ test("a theme change redraws in the text accent where the theme has one", (t) =>
   a.state.vars["--accent-text"] = "#7433d0";
   a.observers.mo.cb();
   assert.ok(a.text().length > 0);
-  assert.ok(a.text().every((c) => c[4] === "#7433d0"));
+  assert.ok(a.text().every((c) => c[4] === (c[5] === 1 ? "#eeeeee" : "#7433d0")));
 });
 
 test("each page-level listener is added once", (t) => {

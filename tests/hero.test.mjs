@@ -39,7 +39,7 @@ async function startHero(t, options = {}, initial = mode()) {
   return { dom, host };
 }
 
-const hexOf = (draw) => draw.filter((glyph) => /[A-F0-79]/.test(glyph.text));
+const hexOf = (draw) => draw.filter((glyph) => /[A-F0-7]/.test(glyph.text));
 const keyOf = (glyph) => `${glyph.text}@${glyph.x.toFixed(2)},${glyph.y.toFixed(2)}`;
 /** Whether a glyph sits within the static frame's 100 columns. */
 const inFrame = (dom) => {

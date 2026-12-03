@@ -23,7 +23,12 @@ import "../styles/global.css";
     <main class="rain-page">
       <h1 class="sr-only">Wake up</h1>
       <div class="waterfall" aria-hidden="true"></div>
-      <a class="rain-back" href="/">back to site</a>
+      <div class="rain-tools">
+        <a class="rain-back" href="/" aria-label="back to site">back</a>
+        <button class="rain-full" type="button" aria-label="Full screen" hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" /></svg>
+        </button>
+      </div>
     </main>
     <SiteScript />
   </body>

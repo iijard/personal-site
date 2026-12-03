@@ -8,7 +8,7 @@
 /** Cell levels, from empty to full. The art in portrait-art.ts is written with these characters. */
 export const RAMP = " .,:;-~=+*xX#%&@";
 /** The symbols the field is made of. */
-export const SYMBOLS = ".:-=+xX#018@:";
+export const SYMBOLS = ".:-=+xX#019@:";
 
 export const RESOLVE_START = 0.1; // seconds before the first cell locks in
 export const RESOLVE_SPAN = 2.6; // the spread of lock-in times across the picture

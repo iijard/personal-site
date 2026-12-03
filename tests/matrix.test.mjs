@@ -3,7 +3,6 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { glowAt, glyphAt, levelAt, RAMP, rainStreaks, streaks } from "../src/lib/waterfall.ts";
 import { initRain } from "../src/scripts/arcade.ts";
 import { initEgg } from "../src/scripts/egg.ts";
 
@@ -123,7 +122,8 @@ test("the egg page is noindex, has no inline handlers, styles or scripts, and ha
     read("../src/components/SiteScript.astro"),
     /import "\.\.\/scripts\/interactive\.ts";/,
   );
-  assert.match(page, /<a class="rain-back" href="\/">back to site<\/a>/);
+  assert.match(page, /<a class="rain-back" href="\/" aria-label="back to site">back<\/a>/);
+  assert.match(page, /<button class="rain-full" type="button" aria-label="Full screen" hidden>/);
   assert.match(page, /<div class="waterfall" aria-hidden="true"><\/div>/);
   assert.doesNotMatch(page, /<(Header|Footer|Base|Page)\b/);
 });
@@ -169,95 +169,89 @@ test("humans.txt carries the clue", () => {
   );
 });
 
-/** The rain page in a fake browser: the page element, its back link and the rain's mount (absent). */
-function rainPage() {
+/** The rain page in a fake browser: the page, its controls, and no mount for the rain itself. */
+function rainPage(t, { canFill = true, filled = false } = {}) {
+  const saved = new Map();
+  const set = (name, value) => {
+    saved.set(name, Object.getOwnPropertyDescriptor(globalThis, name));
+    Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
+  };
+  t.after(() => {
+    for (const [name, descriptor] of saved) {
+      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+      else delete globalThis[name];
+    }
+  });
   const on = new Map();
+  const keys = new Map();
+  const went = [];
+  const asked = [];
   const classes = new Set();
   const shows = [];
-  const link = {
-    animate: (frames, ms) => {
-      const show = { frames, ms, cancelled: false, cancel: () => (show.cancelled = true) };
+  const tools = {
+    animate: (frames) => {
+      const show = { frames, cancelled: false, cancel: () => (show.cancelled = true) };
       shows.push(show);
       return show;
     },
   };
+  const button = { hidden: true, addEventListener: (name, fn) => on.set(`button:${name}`, fn) };
   const page = {
     classList: { add: (name) => classes.add(name) },
-    querySelector: (selector) => (selector === ".rain-back" ? link : null),
+    querySelector: (selector) => ({ ".rain-tools": tools, ".rain-full": button })[selector] ?? null,
     addEventListener: (name, fn) => on.set(name, fn),
   };
-  return { page, on, classes, shows };
+  set("addEventListener", (name, fn) => keys.set(name, fn));
+  set("location", { assign: (to) => went.push(to) });
+  set("document", {
+    fullscreenEnabled: canFill,
+    fullscreenElement: filled ? {} : null,
+    exitFullscreen: () => (asked.push("exit"), Promise.resolve()),
+    documentElement: { requestFullscreen: () => (asked.push("enter"), Promise.reject()) },
+  });
+  initRain(page, () => {});
+  return { on, keys, went, asked, classes, shows, button };
 }
 
-test("the way back shows on arrival, then again whenever the pointer moves", (t) => {
-  const saved = Object.getOwnPropertyDescriptor(globalThis, "addEventListener");
-  globalThis.addEventListener = () => {};
-  t.after(() =>
-    Object.defineProperty(
-      globalThis,
-      "addEventListener",
-      saved ?? { value: undefined, configurable: true, writable: true },
-    ),
-  );
-  const { page, on, classes, shows } = rainPage();
-  initRain(page, () => {});
-  assert.deepEqual([...classes], ["hush"]);
-  assert.equal(shows.length, 1, "shown once on arrival");
-  assert.equal(shows[0].frames.at(-1).opacity, 0, "and it fades away");
-  on.get("pointermove")();
-  assert.equal(shows.length, 2);
-  assert.ok(shows[0].cancelled, "only one fade runs at a time");
-  assert.ok(!shows[1].cancelled);
+test("only Escape leaves: a click or a tap on the rain does not", (t) => {
+  const a = rainPage(t);
+  assert.ok(!a.on.has("click") && !a.on.has("touchstart"));
+  a.on.get("pointerdown")();
+  a.keys.get("keydown")({ key: "a" });
+  assert.deepEqual(a.went, []);
+  a.keys.get("keydown")({ key: "Escape" });
+  assert.deepEqual(a.went, ["/"]);
 });
 
-test("the way back is hidden only once the script runs, and shows on hover and focus", () => {
-  assert.match(css, /\.rain-page\.hush \.rain-back \{\s*opacity: 0;/);
-  assert.match(
-    css,
-    /\.rain-page\.hush \.rain-back:hover,\s*\.rain-page\.hush \.rain-back:focus-visible \{\s*opacity: 1;/,
-  );
+test("the controls show on arrival, then again on a move or a tap", (t) => {
+  const a = rainPage(t);
+  assert.deepEqual([...a.classes], ["hush"]);
+  assert.equal(a.shows.length, 1, "shown once on arrival");
+  assert.equal(a.shows[0].frames.at(-1).opacity, 0, "and they fade away");
+  a.on.get("pointermove")();
+  a.on.get("pointerdown")();
+  assert.equal(a.shows.length, 3);
+  assert.ok(a.shows[1].cancelled && !a.shows[2].cancelled, "only one fade runs at a time");
+});
+
+test("the full-screen button appears only where it works, and toggles", async (t) => {
+  const none = rainPage(t, { canFill: false });
+  assert.ok(none.button.hidden);
+  const off = rainPage(t);
+  assert.equal(off.button.hidden, false);
+  off.on.get("button:click")(); // refused by this fake: swallowed
+  assert.deepEqual(off.asked, ["enter"]);
+  const on = rainPage(t, { filled: true });
+  on.on.get("button:click")();
+  assert.deepEqual(on.asked, ["exit"]);
+});
+
+test("the controls are hidden only once the script runs, and show on hover and focus", () => {
+  assert.match(css, /\.rain-page\.hush \.rain-tools \{\s*opacity: 0;/);
+  assert.match(css, /\.rain-page\.hush \.rain-tools:has\(:focus-visible\) \{\s*opacity: 1;/);
   assert.doesNotMatch(
     css,
-    /\n\.rain-back \{[^}]*opacity: 0/,
-    "without JavaScript it stays visible",
+    /\n\.rain-tools \{[^}]*opacity: 0/,
+    "without JavaScript they stay visible",
   );
-});
-
-test("the rain page's symbols are the site's own, and each cell flickers between them", () => {
-  const seen = new Set();
-  for (let t = 0; t < 20; t += 0.25) seen.add(glyphAt(3, 7, t));
-  assert.ok(seen.size > 3, "one cell changes over time");
-  // The ramp without its space, with a 9 where the 8 is.
-  const all = new Set();
-  for (let row = 0; row < 500; row++) all.add(glyphAt(1, row, 0));
-  assert.deepEqual([...all].sort(), [...RAMP.slice(1).replace("8", "9")].sort());
-  for (const glyph of seen) assert.ok(all.has(glyph), glyph);
-});
-
-test("a stream has one bright head and a trail that only gets fainter behind it", () => {
-  const column = [{ speed: 1, tail: 10, period: 100, phase: 20 }];
-  assert.equal(glowAt(column, 20, 0), 1);
-  assert.equal(glowAt(column, 21, 0), 0, "nothing ahead of the head");
-  assert.equal(glowAt(column, 10, 0), 0, "nothing past the tail");
-  const trail = [19, 18, 17, 16, 15, 14, 13, 12, 11].map((row) => glowAt(column, row, 0));
-  for (const [i, glow] of trail.entries())
-    assert.ok(glow > 0 && glow < (trail[i - 1] ?? 1), `${i}`);
-});
-
-test("the rain page is fuller than the footer strip but still calm; the strip keeps its look", () => {
-  const rows = 60;
-  const filled = (make, at) => {
-    let n = 0;
-    for (let col = 0; col < 80; col++) {
-      const column = make(col, rows);
-      for (let row = 0; row < rows; row++) if (at(column, row, 6)) n++;
-    }
-    return n / (80 * rows);
-  };
-  const full = filled(rainStreaks, glowAt);
-  assert.ok(full > 0.15 && full < 0.35, `${full}`);
-  assert.ok(full > 1.5 * filled(streaks, levelAt));
-  for (const s of rainStreaks(5, rows)) assert.ok(s.speed >= 4 && s.speed <= 12);
-  assert.match(rain, /initWaterfall\([\s\S]*?\},\s*true,?\s*\);/);
-  assert.match(arcade, /initWaterfall\(env\);/, "the footer strip is still the plain one");
 });

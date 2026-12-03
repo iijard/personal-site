@@ -1,9 +1,9 @@
 /**
- * The rules of the footer waterfall: which symbol sits in which cell at a given moment. Pure and
- * deterministic, with no DOM, clock or randomness (a fixed integer hash stands in for it), so a
- * frame can be replayed and tested. The strip is a field of thin streaks. Each column carries two,
- * every one with its own speed, length and gap, and a streak is densest at its head and thins out
- * behind it through the same density ramp the hero uses.
+ * The rules of the falling symbols, in the footer strip and on the full-screen rain page: which
+ * symbol sits in which cell at a given moment, and how lit it is. Pure and deterministic, with no
+ * DOM, clock or randomness (a fixed integer hash stands in for it), so a frame can be replayed and
+ * tested. Each column carries two streams, every one with its own speed, length and gap, with a
+ * bright head and a trail that fades behind it, while the symbols flicker in place.
  *
  * Only ../scripts/waterfall.ts may import this file: the lazy chunk cannot share code with the page
  * script, so the bundler has to fold it into the chunk (check:dist refuses a chunk that imports).
@@ -12,24 +12,26 @@
  */
 
 /** The hero's density ramp, thinnest to densest. Index 0 is a space and is never drawn. */
-export const RAMP = " .:-=+xX#8@";
+export const RAMP = " .:-=+xX#9@";
 export const TOP = RAMP.length - 1;
 
 /** Width and height of one cell, in CSS px. */
 export const PITCH = 14;
 
+/** Streams are spaced as if the field were at least this many rows high, so the short strip is no
+    busier than the full page. */
+const MIN_SPAN = 48;
+
 export interface Streak {
   /** Rows per second. */
   speed: number;
-  /** Cells from the head back to the thinnest symbol. */
+  /** Cells from the head back to the faintest symbol. */
   tail: number;
-  /** Rows between one pass of this streak and the next: the screen, the tail and a gap. */
+  /** Rows between one pass of this stream and the next: the field, the tail and a gap. */
   period: number;
-  /** Where in its pass the streak starts, in rows. */
+  /** Where in its pass the stream starts, in rows. */
   phase: number;
 }
-
-const STREAKS = 2;
 
 /** A 32-bit integer mix, then scaled to [0, 1). The same input always gives the same number. */
 export function hash(n: number): number {
@@ -40,49 +42,13 @@ export function hash(n: number): number {
   return (h >>> 0) / 4294967296;
 }
 
-/** The streaks of one column on a strip `rows` high. */
+/** The streams of one column on a field `rows` high. */
 export function streaks(col: number, rows: number): Streak[] {
-  const out: Streak[] = [];
-  for (let k = 0; k < STREAKS; k++) {
-    const seed = (col * STREAKS + k) * 5 + 1;
-    const tail = 3 + Math.floor(hash(seed + 1) * 4); // 3 to 6
-    const gap = 10 + Math.floor(hash(seed + 2) * 24); // 10 to 33: mostly empty sky, like rain
-    const period = rows + tail + gap;
-    out.push({
-      speed: 3 + hash(seed) * 5, // 3 to 8 rows a second
-      tail,
-      period,
-      phase: hash(seed + 3) * period,
-    });
-  }
-  return out;
-}
-
-/**
- * The ramp level (0 to 10) of one cell at time `t` seconds. A streak moves a whole row at a time,
- * like a terminal. The head is level 10, and each step back is thinner until the tail is gone.
- */
-export function levelAt(column: readonly Streak[], row: number, t: number): number {
-  let best = 0;
-  for (const s of column) {
-    const head = Math.floor((t * s.speed + s.phase) % s.period);
-    const behind = head - row;
-    if (behind < 0 || behind >= s.tail) continue;
-    const level = Math.round(TOP * (1 - behind / s.tail) ** 1.6);
-    if (level > best) best = level;
-  }
-  return best;
-}
-
-/* The full-screen rain page uses the same symbols in the film's manner: many long, quick streams,
-   a bright head on each, and symbols that flicker in place while the light runs down them. */
-
-/** The streams of one column of the rain page: a little quicker, longer and closer than the strip's. */
-export function rainStreaks(col: number, rows: number): Streak[] {
+  const span = Math.max(rows, MIN_SPAN);
   return [0, 1].map((k) => {
     const seed = (col * 2 + k) * 7 + 3;
     const tail = 6 + Math.floor(hash(seed + 1) * 11); // 6 to 16
-    const period = rows + tail + 8 + Math.floor(hash(seed + 2) * rows * 0.6);
+    const period = span + tail + 8 + Math.floor(hash(seed + 2) * span * 0.6);
     return { speed: 4 + hash(seed) * 8, tail, period, phase: hash(seed + 3) * period };
   });
 }
@@ -99,17 +65,9 @@ export function glowAt(column: readonly Streak[], row: number, t: number): numbe
   return best;
 }
 
-/** The rain page's symbols: the ramp's, without the space and with a 9 where the 8 is. */
-const GLYPHS = RAMP.slice(1).replace("8", "9");
-
-/** The symbol in a cell, changing at the cell's own pace. */
+/** The symbol in a cell: any of the ramp's but the space, changing at the cell's own pace. */
 export function glyphAt(col: number, row: number, t: number): string {
   const cell = col * 4096 + row;
   const turn = Math.floor(t * (0.2 + hash(cell) * 1.5) + hash(cell + 1));
-  return GLYPHS.charAt(Math.floor(hash(cell * 31 + turn) * TOP));
+  return RAMP.charAt(1 + Math.floor(hash(cell * 31 + turn) * TOP));
 }
-
-/** Opacity for each ramp level: the thin symbols stay faint so the field never competes with text. */
-export const ALPHA: readonly number[] = Array.from({ length: RAMP.length }, (_, i) =>
-  i === 0 ? 0 : Math.round((0.1 + 0.8 * (i / TOP) ** 1.5) * 100) / 100,
-);
