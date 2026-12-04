@@ -13,8 +13,8 @@ exceptions until they protect very little. This site started with none and keeps
 ## The policy
 
 - `default-src 'none'` denies everything that is not named below.
-- `script-src`, `style-src`, `img-src`, `font-src` and `connect-src` are each `'self'`: the
-  site's own origin and nothing else.
+- `script-src`, `style-src`, `img-src`, `font-src`, `connect-src` and `manifest-src` are each
+  `'self'`: the site's own origin and nothing else.
 - `base-uri 'none'`, `form-action 'none'` and `frame-ancestors 'none'` stop base-tag tricks,
   form posts to other sites and framing.
 - `upgrade-insecure-requests` and `require-trusted-types-for 'script'` upgrade plain links and

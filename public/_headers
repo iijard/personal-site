@@ -8,7 +8,7 @@
 # nothing else. If a change seems to need an exception, stop and ask (see CONTRIBUTING.md).
 
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -27,6 +27,9 @@
 
 # Unhashed files that change when the site does: always check with the server first.
 /theme-init.js
+  Cache-Control: no-cache
+
+/site.webmanifest
   Cache-Control: no-cache
 
 /.well-known/security.txt
