@@ -42,14 +42,15 @@ test("the web app manifest names the site, its own window and icons that are the
   }
 });
 
-test("both page heads link the manifest, the policy lets only this site supply it, and it revalidates", () => {
-  for (const file of ["../src/layouts/Base.astro", "../src/pages/matrix.astro"]) {
-    assert.match(
-      read(file).toString(),
-      /<link rel="manifest" href="\/site\.webmanifest" \/>/,
-      file,
-    );
-  }
+test("only the home page links the manifest, so every other page is saved at its own address", () => {
+  // A manifest's start address wins over the page a visitor adds from.
+  const base = read("../src/layouts/Base.astro").toString();
+  assert.match(base, /\{home && <link rel="manifest" href="\/site\.webmanifest" \/>\}/);
+  assert.equal(base.match(/rel="manifest"/g).length, 1);
+  assert.doesNotMatch(read("../src/pages/matrix.astro").toString(), /manifest/);
+});
+
+test("the policy lets only this site supply the manifest, and it revalidates", () => {
   const headers = read("../public/_headers").toString().replaceAll("\r", "");
   assert.match(headers, /; manifest-src 'self';/);
   assert.match(headers, /\n\/site\.webmanifest\n {2}Cache-Control: no-cache\n/);
