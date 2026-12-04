@@ -127,7 +127,7 @@ const art = (kind: string, a: typeof FACE | typeof COVER) => ({
 
   /* The face is a whole head, taller than wide, drawn straight onto the page. */
   .profile-photo {
-    margin-top: -2.5rem;
+    margin: -2.5rem 0 -1.25rem;
   }
 
   .profile-photo .portrait {
@@ -149,10 +149,10 @@ const art = (kind: string, a: typeof FACE | typeof COVER) => ({
     font-size: 1rem;
   }
 
-  /* Phone: five icons in a row, the detail lines hidden. */
+  /* Phone: the icons share one row, the detail lines hidden. */
   .contact {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
     gap: var(--space-2);
     margin: 0;
     padding: 0;
@@ -247,7 +247,7 @@ const art = (kind: string, a: typeof FACE | typeof COVER) => ({
 
     .profile-photo {
       width: 15rem;
-      margin-top: -4.5rem;
+      margin: -4.5rem 0 0;
     }
 
     .contact {
