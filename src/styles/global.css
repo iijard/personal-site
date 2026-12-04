@@ -497,16 +497,19 @@ html.js .site-footer:not([data-still]) .rabbit {
   mask-image: none;
 }
 
+/* The box in the bottom left corner is the hot spot: bigger than what it holds, and not drawn. */
 .rain-tools {
   position: absolute;
-  bottom: var(--space-3);
-  left: var(--space-3);
+  bottom: 0;
+  left: 0;
   display: flex;
-  align-items: center;
-  background: var(--bg);
-  border-radius: var(--radius);
+  align-items: flex-end;
+  width: 9rem;
+  height: 6rem;
+  padding: var(--space-3);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .rain-back,
@@ -516,13 +519,13 @@ html.js .site-footer:not([data-still]) .rabbit {
   min-width: 2rem;
   height: 2rem;
   padding: 0 var(--space-2);
+  background: var(--bg);
   color: var(--muted);
-  opacity: 0.6;
+  opacity: 0.45;
 }
 
 .rain-full {
   border: 0;
-  background: none;
   cursor: pointer;
 }
 
@@ -531,34 +534,43 @@ html.js .site-footer:not([data-still]) .rabbit {
 }
 
 .rain-full svg {
-  width: 0.75rem;
-  height: 0.75rem;
+  width: 0.6875rem;
+  height: 0.6875rem;
   fill: none;
   stroke: currentcolor;
   stroke-width: 1.5;
 }
 
-.rain-back:hover,
-.rain-back:focus-visible,
-.rain-full:hover,
-.rain-full:focus-visible {
-  opacity: 1;
+/* Out of sight once the script is running, until the corner is tapped (.peek), hovered or tabbed
+   into. */
+.rain-page.hush .rain-tools > * {
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* Hidden once the script is running (it fades them in on a move or a tap). Hovering the corner or
-   tabbing into it shows them too. */
-.rain-page.hush .rain-tools {
-  opacity: 0;
+.rain-page.hush .rain-tools.peek > * {
+  opacity: 0.45;
+  pointer-events: auto;
 }
 
 @media (hover: hover) {
-  .rain-page.hush .rain-tools:hover {
-    opacity: 1;
+  .rain-page.hush .rain-tools:hover > * {
+    opacity: 0.45;
+    pointer-events: auto;
+  }
+
+  .rain-page.hush .rain-tools > :hover {
+    opacity: 0.85;
   }
 }
 
-.rain-page.hush .rain-tools:has(:focus-visible) {
-  opacity: 1;
+.rain-page.hush .rain-tools:has(:focus-visible) > * {
+  opacity: 0.85;
+  pointer-events: auto;
+}
+
+html:not(.no-fx) .rain-tools > * {
+  transition: opacity 0.4s ease;
 }
 
 /* They arrive with a short fade, not a pop (and not at all with Motion off). */

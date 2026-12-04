@@ -197,12 +197,20 @@ function rainPage(t, { canFill = true, filled = false } = {}) {
   const went = [];
   const asked = [];
   const classes = new Set();
-  const shows = [];
+  const corner = new Set();
+  const waits = [];
   const tools = {
-    animate: (frames) => {
-      const show = { frames, cancelled: false, cancel: () => (show.cancelled = true) };
-      shows.push(show);
-      return show;
+    classList: { add: (name) => corner.add(name), remove: (name) => corner.delete(name) },
+    addEventListener: (name, fn) => on.set(`corner:${name}`, fn),
+    animate: (_frames, ms) => {
+      const wait = {
+        ms,
+        cancelled: false,
+        cancel: () => (wait.cancelled = true),
+        addEventListener: (_name, fn) => (wait.finish = fn),
+      };
+      waits.push(wait);
+      return wait;
     },
   };
   const button = { hidden: true, addEventListener: (name, fn) => on.set(`button:${name}`, fn) };
@@ -220,28 +228,30 @@ function rainPage(t, { canFill = true, filled = false } = {}) {
     documentElement: { requestFullscreen: () => (asked.push("enter"), Promise.reject()) },
   });
   initRain(page, () => {});
-  return { on, keys, went, asked, classes, shows, button };
+  return { on, keys, went, asked, classes, corner, waits, button };
 }
 
 test("only Escape leaves: a click or a tap on the rain does not", (t) => {
   const a = rainPage(t);
   assert.ok(!a.on.has("click") && !a.on.has("touchstart"));
-  a.on.get("pointerdown")();
   a.keys.get("keydown")({ key: "a" });
   assert.deepEqual(a.went, []);
   a.keys.get("keydown")({ key: "Escape" });
   assert.deepEqual(a.went, ["/"]);
 });
 
-test("the controls show on arrival, then again on a move or a tap", (t) => {
+test("the controls stay hidden until the corner is tapped, then hide again", (t) => {
   const a = rainPage(t);
   assert.deepEqual([...a.classes], ["hush"]);
-  assert.equal(a.shows.length, 1, "shown once on arrival");
-  assert.equal(a.shows[0].frames.at(-1).opacity, 0, "and they fade away");
-  a.on.get("pointermove")();
-  a.on.get("pointerdown")();
-  assert.equal(a.shows.length, 3);
-  assert.ok(a.shows[1].cancelled && !a.shows[2].cancelled, "only one fade runs at a time");
+  assert.deepEqual([...a.corner], [], "not shown on arrival");
+  assert.ok(!a.on.has("pointermove") && !a.on.has("pointerdown"), "nor by the rest of the page");
+  a.on.get("corner:click")();
+  assert.deepEqual([...a.corner], ["peek"]);
+  a.on.get("corner:click")();
+  assert.ok(a.waits[0].cancelled && !a.waits[1].cancelled, "a second tap starts the wait again");
+  assert.equal(a.waits[1].ms, 3000);
+  a.waits[1].finish();
+  assert.deepEqual([...a.corner], []);
 });
 
 test("the full-screen button appears only where it works, and toggles", async (t) => {
@@ -256,12 +266,18 @@ test("the full-screen button appears only where it works, and toggles", async (t
   assert.deepEqual(on.asked, ["exit"]);
 });
 
-test("the controls are hidden only once the script runs, and show on hover and focus", () => {
-  assert.match(css, /\.rain-page\.hush \.rain-tools \{\s*opacity: 0;/);
-  assert.match(css, /\.rain-page\.hush \.rain-tools:has\(:focus-visible\) \{\s*opacity: 1;/);
+test("hidden controls take no press, and only exist as hidden once the script runs", () => {
+  assert.match(css, /\.rain-page\.hush \.rain-tools > \* \{\s*opacity: 0;\s*pointer-events: none;/);
+  for (const shown of [
+    /\.rain-tools\.peek > \*/,
+    /\.rain-tools:hover > \*/,
+    /:has\(:focus-visible\) > \*/,
+  ]) {
+    assert.match(css, new RegExp(`${shown.source} \\{[^}]*pointer-events: auto;`));
+  }
   assert.doesNotMatch(
     css,
-    /\n\.rain-tools \{[^}]*opacity: 0/,
+    /\n\.rain-tools[^{]*\{[^}]*(opacity: 0;|pointer-events: none)/,
     "without JavaScript they stay visible",
   );
 });

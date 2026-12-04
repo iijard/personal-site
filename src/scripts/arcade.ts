@@ -65,22 +65,23 @@ export function initArcade(env: ArcadeEnv): void {
 
 /**
  * The unlisted rain page: the footer strip's rain, filling the screen. Like the other effects it
- * follows the Motion switch, not reduced motion. Only the back link and Escape leave. The two controls hide
- * themselves: they show on arrival, fade out, and return when the pointer moves or the screen is
- * tapped. The full-screen button appears only where the browser can do it (an iPhone cannot).
+ * follows the Motion switch, not reduced motion. Only the back link and Escape leave. The two
+ * controls stay out of sight until the bottom left corner is hovered, tapped or tabbed into. The
+ * full-screen button appears only where the browser can do it (an iPhone cannot).
  */
 export function initRain(page: HTMLElement, subscribe: ArcadeEnv["subscribe"]): void {
   initWaterfall({ footer: page, isOn: () => true, subscribe }); // the strip only listens to subscribe
   const tools = page.querySelector<HTMLElement>(".rain-tools");
-  let fade: Animation | undefined;
-  const peek = (): void => {
-    fade?.cancel();
-    fade = tools?.animate([{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], 2500);
-  };
+  let wait: Animation | undefined;
   page.classList.add("hush"); // only now, so the controls stay put if this script never runs
-  page.addEventListener("pointermove", peek);
-  page.addEventListener("pointerdown", peek);
-  peek();
+  // Hovering the corner is the stylesheet's job; a tap or click there shows them for a moment.
+  // Hidden, they take no press, so a first tap on the corner never leaves by accident.
+  tools?.addEventListener("click", () => {
+    wait?.cancel();
+    tools.classList.add("peek");
+    wait = tools.animate([], 3000); // nothing moves: it only counts the moment down
+    wait.addEventListener("finish", () => tools.classList.remove("peek"));
+  });
   const full = page.querySelector<HTMLButtonElement>(".rain-full");
   if (full && document.fullscreenEnabled) {
     full.hidden = false;
