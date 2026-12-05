@@ -70,12 +70,12 @@ Nothing here runs until the repo is on GitHub. Every workflow is in `.github/wor
 
 What runs:
 
-| Workflow        | When                   | What it does                                                                                                                                                                           |
-| --------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ci.yml`        | push to main, every PR | `npm run verify`, then Lighthouse on five pages (three runs each, the median judged) held to the budgets in `check_lighthouse.py`.                                                     |
-| `codeql.yml`    | push, PR, weekly       | CodeQL for the workflows, JavaScript/TypeScript and Python.                                                                                                                            |
-| `scorecard.yml` | push, weekly           | OpenSSF Scorecard, published for the badge in the README.                                                                                                                              |
-| `release.yml`   | push to main           | Builds and verifies, writes an SBOM (CycloneDX), signs the site tarball (build provenance and SBOM attestations), then deploys that tarball to Cloudflare and checks the live headers. |
+| Workflow        | When                   | What it does                                                                                                                                                                                                                                           |
+| --------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `ci.yml`        | push to main, every PR | `npm run verify`, then Lighthouse on five pages (three runs each, the median judged) held to the budgets in `check_lighthouse.py`.                                                                                                                     |
+| `codeql.yml`    | push, PR, weekly       | CodeQL for the workflows, JavaScript/TypeScript and Python.                                                                                                                                                                                            |
+| `scorecard.yml` | push, weekly           | OpenSSF Scorecard, published for the badge in the README.                                                                                                                                                                                              |
+| `release.yml`   | push to main           | Builds and verifies, writes an SBOM (CycloneDX), signs the site tarball (build provenance and SBOM attestations), then deploys that tarball to Cloudflare, checks the live headers, and publishes a GitHub Release with the tarball and SBOM attached. |
 
 Check the deployed site with `python scripts/check_headers.py --url https://jarrettd.com`. It requests the live pages and holds the headers it really sends to the same rules as `dist/_headers`. With only `--url` it does not need a build. Plain http is refused except for localhost.
 
@@ -91,6 +91,10 @@ One-time setup, done in the dashboards and not stored in the repo:
 2. In the repo's `production` environment, require a reviewer if you want to approve each deploy, and limit it to the `main` branch.
 3. A custom domain cannot be made on a name that already has a CNAME record. The apex must not have one. `www` needs a redirect rule to the apex plus a proxied DNS record.
 4. After the first deploy, `python scripts/check_headers.py --url https://jarrettd.com` must pass. The job runs it itself and retries for about two minutes.
+
+## Versions and releases
+
+The site is versioned `1.N.0`, where N is the number of commits on `main`. Every merge is squashed into one commit, so every merge ships one new version: the first one counted, v1.51.0, was commit 8973b40 on 2026-12-06. `release.yml` works the number out and publishes the GitHub Release itself, with the signed site tarball and the SBOM attached, after the deploy succeeds; nobody picks a number or tags by hand. The version lives only in the tag and the release, not in `package.json` (which stays `0.0.0`), so a merge never has to edit a file to bump it. `RELEASE-CHECK.md` records the version each run was done against. To see the current one: `git rev-list --count main`.
 
 ## OSINT pivot map data
 

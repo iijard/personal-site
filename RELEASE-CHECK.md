@@ -6,7 +6,7 @@ Kept per release. Copy of the run record from the Pre-Launch Review sheet. A tic
 
 ## Latest run
 
-- Version / commit: not recorded
+- Version / commit: v1.51.0 (8973b40, 51 commits on main on 2026-12-06); every later version is on the Releases page
 - Date: 2026-11-26 (template created)
 - Call: **not yet decided**
 
