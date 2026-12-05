@@ -6,6 +6,8 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
   devToolbar: { enabled: false },
+  // The default highlighter writes style attributes, which the CSP forbids.
+  markdown: { syntaxHighlight: false },
   build: { inlineStylesheets: "never" },
   vite: { build: { assetsInlineLimit: 0 } },
 });

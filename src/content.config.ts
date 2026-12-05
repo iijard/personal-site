@@ -28,4 +28,17 @@ const writeups = defineCollection({
   }),
 });
 
-export const collections = { projects, writeups };
+const guides = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/guides" }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    audience: z.string(),
+    step: z.number().int().min(1).max(4),
+    order: z.number().int(),
+    updated: z.coerce.date(),
+    sources: z.array(z.object({ title: z.string(), url: z.url() })).min(1),
+  }),
+});
+
+export const collections = { projects, writeups, guides };

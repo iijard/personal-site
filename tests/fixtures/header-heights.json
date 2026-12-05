@@ -1,5 +1,5 @@
 {
-  "about": "The real height of the header with the bar shown (html.js.bar-on), measured in headless Chrome 156 at each viewport width, at the default text size (100%, root 16px) and at 200% (the browser's default font size set to 32px, so rem-based media queries move too). Dark and light give the same heights. tests/header.test.mjs checks scroll-padding-top against these. Re-measure when the header's layout changes.",
+  "about": "The real height of the header with the bar shown (html.js.bar-on), measured in headless Chrome 158 at each viewport width, at the default text size (100%, root 16px) and at 200% (the browser's default font size set to 32px, so rem-based media queries move too). Dark and light give the same heights. tests/header.test.mjs checks scroll-padding-top against these. Re-measure when the header's layout changes.",
   "themesAgree": true,
   "rows": [
     {
@@ -13,8 +13,8 @@
       "text": "100%",
       "rootPx": 16,
       "width": 360,
-      "headerPx": 89.2,
-      "headerRem": 5.57
+      "headerPx": 121.4,
+      "headerRem": 7.59
     },
     {
       "text": "100%",
@@ -118,8 +118,8 @@
       "text": "200%",
       "rootPx": 32,
       "width": 320,
-      "headerPx": 303.2,
-      "headerRem": 9.47
+      "headerPx": 366.6,
+      "headerRem": 11.46
     },
     {
       "text": "200%",

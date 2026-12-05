@@ -92,6 +92,10 @@ One-time setup, done in the dashboards and not stored in the repo:
 3. A custom domain cannot be made on a name that already has a CNAME record. The apex must not have one. `www` needs a redirect rule to the apex plus a proxied DNS record.
 4. After the first deploy, `python scripts/check_headers.py --url https://jarrettd.com` must pass. The job runs it itself and retries for about two minutes.
 
+## Guides
+
+`/guides/` lists the guides in `src/content/guides/`, grouped by `step` and ordered by `order`; the step names are in `src/lib/guides.ts`. Each file needs `title`, `summary`, `audience`, `step`, `order`, `updated` and at least one entry in `sources`. Code blocks are not syntax highlighted, because highlighting writes `style` attributes. Guides are public: write them for any reader, with no names, machines, personal paths or course references (`tests/guides.test.mjs` fails on a Windows user path, and on any word listed one per line in `info/guides-banned.txt` inside the Git directory; that list is private, so it is never committed, and a checkout without it, such as CI, skips that check), claim only what a listed source or your own testing supports, and set `updated` when you recheck them.
+
 ## OSINT pivot map data
 
 The pivot map on `/projects/osint-field-guide/` is built from `src/data/osint-pivot-map.json`, a vendored copy of `docs/pivot-map.json` in the public OSINT Field Guide repository (github.com/iijard/osint-field-guide). The site never fetches it at runtime, so the Content Security Policy stays closed, and the counts on the page are read from the file.
