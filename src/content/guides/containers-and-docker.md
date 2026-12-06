@@ -69,28 +69,51 @@ sources:
 
 A program can run perfectly on one computer and fail on another because a library differs. A **container** packs the program with what it needs, so it behaves the same wherever containers run. **Docker** is a common tool for building and running them.
 
-Practise on a machine where nothing matters, such as a throwaway virtual machine or a Linux environment inside Windows (WSL). Everything here is about Linux containers. A container shares the host's kernel, so Docker on Windows and macOS runs a small Linux virtual machine behind the scenes.
+<div class="callout security">
+<p><b>Practise where nothing matters.</b> Use a throwaway virtual machine or a Linux environment inside Windows (WSL). Everything here is about Linux containers. A container shares the host's kernel, so Docker on Windows and macOS runs a small Linux virtual machine behind the scenes.</p>
+</div>
 
 If you only learn ten commands: `docker run`, `docker ps`, `docker logs`, `docker exec`, `docker stop`, `docker rm`, `docker images`, `docker inspect`, `docker compose up -d` and `docker compose down`.
 
 ## What a container is
 
-A **virtual machine** carries a whole operating system, kernel included, on virtual hardware. A **container** is an ordinary process on the host with a private view of the machine: its own process list, network, hostname and file system. There is no second kernel, so containers start quickly and images are usually much smaller than virtual machine disks. The price is that every container trusts the same host kernel.
+<div class="def">
+<b>Container</b>
+<p>A <b>virtual machine</b> carries a whole operating system, kernel included, on virtual hardware. A <b>container</b> is an ordinary process on the host with a private view of the machine: its own process list, network, hostname and file system. There is no second kernel, so containers start quickly and images are usually much smaller than virtual machine disks. The price is that every container trusts the same host kernel.</p>
+</div>
 
 Two Linux features do the work:
 
-- **Namespaces** control what a process can see: other processes, network interfaces, the file system tree, the hostname and user numbers.
-- **Control groups** (cgroups) control how much it can use. For example, `docker run --memory 256m` limits memory, and a process that goes over can be killed.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Feature, What it controls, How you see it">
+
+| Feature                  | What it controls                                                                                                  | How you see it                                                                        |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Namespaces               | What a process can see: other processes, network interfaces, the file system tree, the hostname and user numbers. | Inside a container, `ps` shows only that container's processes.                       |
+| Control groups (cgroups) | How much a process can use.                                                                                       | `docker run --memory 256m` limits memory, and a process that goes over can be killed. |
+
+</div>
 
 ## Words that get mixed up
 
-- **Image:** a read-only package of file system layers, a default command and some settings.
-- **Container:** a running or stopped instance of an image, with a thin writable layer on top.
-- **Tag:** a label on a version of an image, written `name:tag`, as in `nginx:1.27`.
-- **Registry:** a server that stores and serves images, such as Docker Hub or GitHub's container registry.
-- **Volume:** storage outside the container, so data survives when the container is deleted.
-- **Dockerfile:** a text file describing how to build an image.
-- **Compose file:** a text file describing how to run a set of containers.
+<div class="terms">
+<div><b>Image</b><span>A read-only package of file system layers, a default command and some settings.</span></div>
+<div><b>Container</b><span>A running or stopped instance of an image, with a thin writable layer on top.</span></div>
+<div><b>Tag</b><span>A label on a version of an image, written <code>name:tag</code>, as in <code>nginx:1.27</code>.</span></div>
+<div><b>Registry</b><span>A server that stores and serves images, such as Docker Hub or GitHub's container registry.</span></div>
+<div><b>Volume</b><span>Storage outside the container, so data survives when the container is deleted.</span></div>
+<div><b>Dockerfile</b><span>A text file describing how to build an image.</span></div>
+<div><b>Compose file</b><span>A text file describing how to run a set of containers.</span></div>
+</div>
+
+<figure>
+<div class="flow">
+<div><b>Dockerfile</b><span>The recipe: how to build an image.</span></div>
+<div><b>Image</b><span>The read-only result, stored in a registry or on your machine.</span></div>
+<div><b>Container</b><span>A running or stopped instance, with a thin writable layer.</span></div>
+<div><b>Volume</b><span>Storage outside the container, so data survives.</span></div>
+</div>
+<figcaption>How the pieces relate. Build makes an image, run makes a container, and a volume keeps what must last.</figcaption>
+</figure>
 
 An image is a stack of read-only layers. Containers made from the same image share them, and each adds only its own writable layer. Anything written there disappears when the container is removed. If you would be upset to lose it, put it in a volume or a bind mount.
 
@@ -125,12 +148,18 @@ docker logs web
 
 ## The life of a container
 
-- `docker create` makes the container, with no running process.
-- `docker start` runs it.
-- `docker stop` asks the process to exit and forces it after a short wait (10 seconds by default). The container, its files and its logs remain.
-- `docker start` again resumes with the same files.
-- `docker rm` deletes the container and its writable layer. Images and volumes stay.
-- `docker rmi` deletes an image.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Command, State afterwards, What still exists">
+
+| Command              | State afterwards                                                                     | What still exists                               |
+| -------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| `docker create`      | The container exists, with no running process.                                       | Everything, nothing running.                    |
+| `docker start`       | The process runs.                                                                    | The container and its writable layer.           |
+| `docker stop`        | The process is asked to exit, and forced after a short wait (10 seconds by default). | The container, its files and its logs.          |
+| `docker start` again | Resumes with the same files.                                                         | The same container.                             |
+| `docker rm`          | The container and its writable layer are deleted.                                    | Images and volumes.                             |
+| `docker rmi`         | An image is deleted.                                                                 | Containers made from other images, and volumes. |
+
+</div>
 
 ## Everyday commands
 
@@ -164,14 +193,30 @@ USER app
 CMD ["python", "app.py"]
 ```
 
-- `FROM` starts from an existing image. A `-slim` tag is much smaller than the full one.
-- `WORKDIR` sets the folder for the following steps.
-- The list of dependencies is copied and installed before the rest of the code, so the slow step is reused until that list changes.
-- `COPY . .` copies your code, which changes often.
-- `useradd` and `USER` make the program run as an ordinary user, not root.
-- `CMD` is the default command. The square-bracket form lets stop signals reach the program.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Line, What it does, Why it sits there">
 
-Docker reuses a layer when that step and everything before it are unchanged. Editing your code re-runs only the final steps. Changing the dependency list re-runs the install.
+| Line                                            | What it does                                                                      | Why it sits there                                                               |
+| ----------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `FROM`                                          | Starts from an existing image. A `-slim` tag is much smaller than the full one.   | Every build starts here.                                                        |
+| `WORKDIR`                                       | Sets the folder for the following steps.                                          | The following steps use it.                                                     |
+| `COPY requirements.txt .` and `RUN pip install` | Copies the dependency list and installs it.                                       | Before the rest of the code, so the slow step is reused until the list changes. |
+| `COPY . .`                                      | Copies your code.                                                                 | It changes often, so it comes late.                                             |
+| `useradd` and `USER`                            | Make the program run as an ordinary user, not root.                               | Limits what a break-in can do.                                                  |
+| `CMD`                                           | The default command. The square-bracket form lets stop signals reach the program. | The last line.                                                                  |
+
+</div>
+
+Docker reuses a layer when that step and everything before it are unchanged.
+
+<div class="tw" tabindex="0" role="region" aria-label="Table: What you changed, Steps that re-run">
+
+| What you changed    | Steps that re-run                       |
+| ------------------- | --------------------------------------- |
+| Nothing             | None. Every layer comes from the cache. |
+| Your code           | Only the final steps.                   |
+| The dependency list | The install, and everything after it.   |
+
+</div>
 
 ```
 docker build -t myapp:0.1 .
@@ -188,7 +233,9 @@ __pycache__
 *.log
 ```
 
-**Removing a file in a later step does not remove it from the earlier layer.** Never copy keys, passwords or `.env` files into an image. For larger programs, a multi-stage build compiles in one stage and copies only the result into a small final image.
+<div class="callout security">
+<p><b>Removing a file in a later step does not remove it from the earlier layer.</b> Never copy keys, passwords or <code>.env</code> files into an image. For larger programs, a multi-stage build compiles in one stage and copies only the result into a small final image.</p>
+</div>
 
 ## Compose: a whole stack in one file
 
@@ -217,22 +264,34 @@ services:
     restart: unless-stopped
 ```
 
-- `services` lists the containers. The service name is also its hostname on the stack's network.
-- `ports` publishes DNS over both protocols, and the web page on host port 8081.
-- `${PIHOLE_PASSWORD}` is read from the `.env` file, so the password stays out of the YAML.
-- `FTLCONF_dns_listeningMode` set to `ALL` is what the README recommends on Docker's default bridge network. It makes the resolver answer anything that reaches it, so never expose port 53 to the internet.
-- `volumes` is a bind mount: the folder next to the file appears inside the container, so settings survive a rebuild.
-- `cap_add` grants extra privileges. The README says `NET_ADMIN` is needed only for DHCP, `SYS_TIME` only for setting the host's clock and `SYS_NICE` is optional. Remove the ones you do not need.
-- `latest` suits a first try. Pin a version for anything you rely on.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Line, What it means">
+
+| Line                        | What it means                                                                                                                                                                           |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `services`                  | Lists the containers. The service name is also its hostname on the stack's network.                                                                                                     |
+| `ports`                     | Publishes DNS over both protocols, and the web page on host port 8081.                                                                                                                  |
+| `${PIHOLE_PASSWORD}`        | Is read from the `.env` file, so the password stays out of the YAML.                                                                                                                    |
+| `FTLCONF_dns_listeningMode` | Set to `ALL` is what the README recommends on Docker's default bridge network. It makes the resolver answer anything that reaches it, so never expose port 53 to the internet.          |
+| `volumes`                   | Is a bind mount: the folder next to the file appears inside the container, so settings survive a rebuild.                                                                               |
+| `cap_add`                   | Grants extra privileges. The README says `NET_ADMIN` is needed only for DHCP, `SYS_TIME` only for setting the host's clock and `SYS_NICE` is optional. Remove the ones you do not need. |
+| `latest`                    | Suits a first try. Pin a version for anything you rely on.                                                                                                                              |
+
+</div>
 
 What Compose does:
 
-- `docker compose up -d` creates and starts the stack. Run again, it recreates only the services whose settings or images changed.
-- `docker compose pull` downloads newer images. Nothing restarts until the next `up -d`.
-- `docker compose down` removes the containers and network. Volumes and mounted folders stay.
-- `docker compose down -v` also deletes the named volumes. That loses data.
-- `docker compose ps`, `logs`, `restart` and `exec` work on the stack's services.
-- `docker compose config` prints the file after merging `.env`. Run it first when a file will not start.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Command, What Compose does">
+
+| Command                                           | What Compose does                                                                                         |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `docker compose up -d`                            | Creates and starts the stack. Run again, it recreates only the services whose settings or images changed. |
+| `docker compose pull`                             | Downloads newer images. Nothing restarts until the next `up -d`.                                          |
+| `docker compose down`                             | Removes the containers and network. Volumes and mounted folders stay.                                     |
+| `docker compose down -v`                          | Also deletes the named volumes. That loses data.                                                          |
+| `docker compose ps`, `logs`, `restart` and `exec` | Work on the stack's services.                                                                             |
+| `docker compose config`                           | Prints the file after merging `.env`. Run it first when a file will not start.                            |
+
+</div>
 
 ### Two services that talk to each other
 
@@ -265,29 +324,51 @@ volumes:
 
 ## Storage
 
-- **Named volume:** stored in Docker's own area. Good for databases and anything you do not edit by hand.
-- **Bind mount:** a folder you choose. Good for configuration and large libraries. The user inside the container needs permission to use it.
-- **tmpfs:** memory only, gone when the container stops. Good for scratch space.
-- **Writable layer:** the default, deleted with the container. Keep nothing important there.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Kind, Use it for">
+
+| Kind           | Use it for                                                                                                                 |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Named volume   | Stored in Docker's own area. Good for databases and anything you do not edit by hand.                                      |
+| Bind mount     | A folder you choose. Good for configuration and large libraries. The user inside the container needs permission to use it. |
+| tmpfs          | Memory only, gone when the container stops. Good for scratch space.                                                        |
+| Writable layer | The default, deleted with the container. Keep nothing important there.                                                     |
+
+</div>
 
 ## Ports and networks
 
-- `-p 8080:80` is reachable by every device that can reach the host.
-- `-p 127.0.0.1:8080:80` is for the host itself. Docker releases older than 28.0.0 still allowed other machines on the same network segment to reach it.
-- `-p 192.0.2.10:8080:80` listens on one interface only. The address here is a documentation example.
-- `-p 53:53/udp` publishes UDP.
+<div class="tw" tabindex="0" role="region" aria-label="Table: You write, Who can reach it">
 
-**Published ports bypass `ufw`.** Docker diverts that traffic before `ufw` rules apply, so denying a port there does not protect it. Publish to the loopback address or one interface, and keep Docker up to date.
+| You write               | Who can reach it                                                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `-p 8080:80`            | Is reachable by every device that can reach the host.                                                                           |
+| `-p 127.0.0.1:8080:80`  | Is for the host itself. Docker releases older than 28.0.0 still allowed other machines on the same network segment to reach it. |
+| `-p 192.0.2.10:8080:80` | Listens on one interface only. The address here is a documentation example.                                                     |
+| `-p 53:53/udp`          | Publishes UDP.                                                                                                                  |
+
+</div>
+
+<div class="callout security">
+<p><b>Published ports bypass ufw.</b> Docker diverts that traffic before <code>ufw</code> rules apply, so denying a port there does not protect it. Publish to the loopback address or one interface, and keep Docker up to date.</p>
+</div>
 
 Networks:
 
-- **Default bridge:** private addresses with internet access, but containers cannot find each other by name.
-- **User-defined bridge:** the same, with name resolution. Compose creates one for each stack. Use this most of the time.
-- **host:** no network isolation, and `-p` is ignored. It works on Docker Engine for Linux, and in Docker Desktop 4.34 or later when switched on.
-- **none:** no network, useful for processing untrusted files.
-- **internal:** a bridge with no route to the internet.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Network, Behaviour">
 
-A common mistake: inside a container, `localhost` means that container. Use the service name to reach another service. To reach the host, use `host.docker.internal` on Docker Desktop, or on Linux add `extra_hosts: ["host.docker.internal:host-gateway"]`.
+| Network             | Behaviour                                                                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Default bridge      | Private addresses with internet access, but containers cannot find each other by name.                                                |
+| User-defined bridge | The same, with name resolution. Compose creates one for each stack. Use this most of the time.                                        |
+| host                | No network isolation, and `-p` is ignored. It works on Docker Engine for Linux, and in Docker Desktop 4.34 or later when switched on. |
+| none                | No network, useful for processing untrusted files.                                                                                    |
+| internal            | A bridge with no route to the internet.                                                                                               |
+
+</div>
+
+<div class="callout">
+<p><b>A common mistake.</b> inside a container, <code>localhost</code> means that container. Use the service name to reach another service. To reach the host, use <code>host.docker.internal</code> on Docker Desktop, or on Linux add <code>extra_hosts: ["host.docker.internal:host-gateway"]</code>.</p>
+</div>
 
 ## Looking after a stack
 
@@ -319,34 +400,52 @@ Container logs can grow without limit. Cap them for each service:
 
 Cleaning up:
 
-- `docker system df` shows what is using space.
-- `docker image prune` removes leftover image layers. `-a` removes every image no container uses.
-- `docker container prune` removes all stopped containers.
-- `docker volume prune` removes unused anonymous volumes. With `--all` it also removes unused named volumes, which can destroy data from a stack that is merely stopped and removed. Never run it as routine cleanup without looking first.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Command, What it does">
+
+| Command                  | What it does                                                                                                                                                                                                        |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `docker system df`       | Shows what is using space.                                                                                                                                                                                          |
+| `docker image prune`     | Removes leftover image layers. `-a` removes every image no container uses.                                                                                                                                          |
+| `docker container prune` | Removes all stopped containers.                                                                                                                                                                                     |
+| `docker volume prune`    | Removes unused anonymous volumes. With `--all` it also removes unused named volumes, which can destroy data from a stack that is merely stopped and removed. Never run it as routine cleanup without looking first. |
+
+</div>
 
 ## When it will not work
 
-- **Port already in use:** something else holds it. Find it with `sudo ss -tulpn` and change the host side.
-- **Container exits at once or keeps restarting:** read `docker logs`, then explore with `docker run -it --entrypoint sh IMAGE`.
-- **Permission denied on a mounted folder:** the folder's owner does not match the container's user.
-- **Cannot reach the database on `localhost`:** use the service name.
-- **Works on the host but not elsewhere:** the port is published only on loopback, or a firewall is in the way.
-- **`exec format error` or no matching manifest:** the image was built for another processor type.
-- **No space left:** check `docker system df`.
-- **Data vanished after recreating:** it was in the writable layer. `docker diff` helps you find it.
-- **A change did nothing:** run `docker compose up -d` so the container is recreated.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Symptom, Likely cause and first check">
+
+| Symptom                                     | Likely cause and first check                                                     |
+| ------------------------------------------- | -------------------------------------------------------------------------------- |
+| Port already in use                         | Something else holds it. Find it with `sudo ss -tulpn` and change the host side. |
+| Container exits at once or keeps restarting | Read `docker logs`, then explore with `docker run -it --entrypoint sh IMAGE`.    |
+| Permission denied on a mounted folder       | The folder's owner does not match the container's user.                          |
+| Cannot reach the database on `localhost`    | Use the service name.                                                            |
+| Works on the host but not elsewhere         | The port is published only on loopback, or a firewall is in the way.             |
+| `exec format error` or no matching manifest | The image was built for another processor type.                                  |
+| No space left                               | Check `docker system df`.                                                        |
+| Data vanished after recreating              | It was in the writable layer. `docker diff` helps you find it.                   |
+| A change did nothing                        | Run `docker compose up -d` so the container is recreated.                        |
+
+</div>
 
 ## Security
 
 Isolation is only as good as the settings.
 
-- **The `docker` group is effectively root.** Anyone who can control the daemon can mount the host's file system into a container. Treat membership like administrator rights.
-- **So is the Docker socket.** Mounting `/var/run/docker.sock` into a container hands it control of the host.
-- **Avoid `--privileged`.** Add only the single capability or device that is needed.
-- **Avoid sharing the host's network or process list** unless you must.
-- **Do not run as root inside.** Use `USER` in the Dockerfile or `user:` in Compose.
-- **Keep passwords out of `environment:`** where you can, because `docker inspect` shows them. Prefer file-based secrets where the image supports them.
-- **Choose images you can trace,** such as official or verified publisher images, with a pinned tag or digest.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Risk, What to do">
+
+| Risk                                             | What to do                                                                                                                       |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| The `docker` group is effectively root           | Anyone who can control the daemon can mount the host's file system into a container. Treat membership like administrator rights. |
+| So is the Docker socket                          | Mounting `/var/run/docker.sock` into a container hands it control of the host.                                                   |
+| Avoid `--privileged`                             | Add only the single capability or device that is needed.                                                                         |
+| Avoid sharing the host's network or process list | Unless you must.                                                                                                                 |
+| Do not run as root inside                        | Use `USER` in the Dockerfile or `user:` in Compose.                                                                              |
+| Keep passwords out of `environment:`             | Where you can, because `docker inspect` shows them. Prefer file-based secrets where the image supports them.                     |
+| Choose images you can trace,                     | Such as official or verified publisher images, with a pinned tag or digest.                                                      |
+
+</div>
 
 Many services run with far less than the defaults. Add these one at a time and read the logs after each:
 
@@ -378,20 +477,34 @@ Trivy itself suffered a supply-chain compromise in March 2026, so read its secur
 
 ## Where it runs
 
-- **Linux servers:** Docker Engine and the Compose plugin from Docker's repository, or your distribution's packages, which may be older.
-- **Raspberry Pi:** a 64-bit system and images built for `arm64`.
-- **Windows:** Docker Desktop with WSL 2, Docker Engine inside a WSL distribution, or Podman.
-- **macOS:** Docker Desktop, Colima or OrbStack.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Platform, What to install">
 
-**Licensing:** Docker Engine is open source. Docker Desktop is not. It is free for personal use, education, non-commercial open source and businesses with fewer than 250 employees and under $10 million in annual revenue. Others, including government bodies, need a paid subscription. Check OrbStack's terms before using it for work.
+| Platform      | What to install                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Linux servers | Docker Engine and the Compose plugin from Docker's repository, or your distribution's packages, which may be older. |
+| Raspberry Pi  | A 64-bit system and images built for `arm64`.                                                                       |
+| Windows       | Docker Desktop with WSL 2, Docker Engine inside a WSL distribution, or Podman.                                      |
+| macOS         | Docker Desktop, Colima or OrbStack.                                                                                 |
+
+</div>
+
+<div class="callout tip">
+<p><b>Licensing.</b> Docker Engine is open source. Docker Desktop is not. It is free for personal use, education, non-commercial open source and businesses with fewer than 250 employees and under $10 million in annual revenue. Others, including government bodies, need a paid subscription. Check OrbStack's terms before using it for work.</p>
+</div>
 
 Processor types matter. `uname -m` prints `x86_64` for `linux/amd64`, and `aarch64` or `arm64` for `linux/arm64`. Most official images include both. Forcing the other type with `--platform` relies on emulation and is slow.
 
 ## Docker, Podman and Kubernetes
 
-- **Docker Engine** uses a background daemon that runs as root by default. Most self-hosted projects document it.
-- **Podman** has no daemon, offers a very similar command line and is designed to run rootless.
-- **Kubernetes** schedules containers across many machines. One home server does not need it. K3s is a lighter way to learn.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Tool, What it is">
+
+| Tool          | What it is                                                                                                  |
+| ------------- | ----------------------------------------------------------------------------------------------------------- |
+| Docker Engine | Uses a background daemon that runs as root by default. Most self-hosted projects document it.               |
+| Podman        | Has no daemon, offers a very similar command line and is designed to run rootless.                          |
+| Kubernetes    | Schedules containers across many machines. One home server does not need it. K3s is a lighter way to learn. |
+
+</div>
 
 For a first home server, Docker Engine with Compose, set up carefully, is the easiest to follow. Rootless Docker or Podman give a safer worst case in exchange for some adjustments.
 
@@ -404,7 +517,11 @@ docker run -it --rm kalilinux/kali-rolling
 docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop
 ```
 
-OWASP Juice Shop is deliberately vulnerable. Never make it reachable from your network. A small lab with a target that is not published at all:
+<div class="callout security">
+<p><b>Juice Shop is deliberately vulnerable.</b> Never make it reachable from your network.</p>
+</div>
+
+A small lab with a target that is not published at all:
 
 ```
 docker network create lab
@@ -416,7 +533,9 @@ nmap -sV -p 3000 target
 curl -s http://target:3000 | head
 ```
 
-Test only systems you own or have permission to test.
+<div class="callout security">
+<p><b>Authorisation.</b> Test only systems you own or have permission to test.</p>
+</div>
 
 ## Practice ladder
 

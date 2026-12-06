@@ -61,7 +61,9 @@ sources:
 
 ---
 
-Use these techniques on your own equipment, on training images, or on media you have written authority to examine. Recovering data from someone else's device without authority is unlawful in many places. In professional work, the authorisation and the chain of custody matter as much as the finding.
+<div class="callout security">
+<p><b>Authority first.</b> Use these techniques on your own equipment, on training images, or on media you have written authority to examine. Recovering data from someone else's device without authority is unlawful in many places. In professional work, the authorisation and the chain of custody matter as much as the finding.</p>
+</div>
 
 ## Deleting removes the reference, not the data
 
@@ -73,13 +75,19 @@ Attackers delete files to cover their tracks too. MITRE ATT&CK lists this as Fil
 
 From least to most thorough:
 
-1. **Move to the Recycle Bin or Trash:** the file is only moved. Recovery is trivial.
-2. **Empty the bin:** the space is marked free. Recoverable until it is overwritten.
-3. **Quick format:** a new, empty file system is written on top. Old data is mostly untouched.
-4. **Delete a partition:** only the partition table entry goes. The contents can still be carved.
-5. **Full format** on Windows Vista and later: zeros are written over the volume. Ordinary software recovery will not bring it back from a hard disk.
-6. **Whole-disk overwrite:** every location the system can address is written. On flash storage, hidden copies may remain.
-7. **Device sanitise command or cryptographic erase:** the device removes the data or destroys the key that protects it.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Operation, What it does, Recoverable?">
+
+| Operation                                      | What it does                                                      | Recoverable?                                                        |
+| ---------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Move to the Recycle Bin or Trash               | The file is only moved.                                           | Trivially.                                                          |
+| Empty the bin                                  | The space is marked free.                                         | Until it is overwritten.                                            |
+| Quick format                                   | A new, empty file system is written on top.                       | Old data is mostly untouched.                                       |
+| Delete a partition                             | Only the partition table entry goes.                              | The contents can still be carved.                                   |
+| Full format (Windows Vista and later)          | Zeros are written over the volume.                                | Ordinary software recovery will not bring it back from a hard disk. |
+| Whole-disk overwrite                           | Every location the system can address is written.                 | On flash storage, hidden copies may remain.                         |
+| Device sanitise command or cryptographic erase | The device removes the data or destroys the key that protects it. | Not in practice, if done correctly.                                 |
+
+</div>
 
 ## How recovery works
 
@@ -87,12 +95,18 @@ From least to most thorough:
 
 **File carving.** When the metadata is gone, a tool scans the raw storage for byte patterns that mark known file types, often called magic numbers. Some common ones, in hexadecimal:
 
-- PDF starts `25 50 44 46`, which reads as `%PDF`
-- JPEG starts `FF D8 FF`
-- PNG starts `89 50 4E 47`
-- ZIP, and the Office formats built on it, starts `50 4B 03 04`
-- GZIP starts `1F 8B`
-- a GPT partition header starts `45 46 49 20 50 41 52 54`, which reads as `EFI PART`
+<div class="tw" tabindex="0" role="region" aria-label="Table: File type, Starts with (hex), Reads as">
+
+| File type                           | Starts with (hex)         | Reads as   |
+| ----------------------------------- | ------------------------- | ---------- |
+| PDF                                 | `25 50 44 46`             | `%PDF`     |
+| JPEG                                | `FF D8 FF`                |            |
+| PNG                                 | `89 50 4E 47`             | `.PNG`     |
+| ZIP, and Office formats built on it | `50 4B 03 04`             | `PK`       |
+| GZIP                                | `1F 8B`                   |            |
+| GPT partition header                | `45 46 49 20 50 41 52 54` | `EFI PART` |
+
+</div>
 
 Carving works with no file system at all. Its weak point is fragmented files, whose pieces are not next to each other.
 
@@ -100,45 +114,67 @@ Carving works with no file system at all. Its weak point is fragmented files, wh
 
 Beyond deleted files, an operating system records what happened. These traces often say more than the files themselves.
 
-- `.DS_Store` (macOS): names and layout of a folder's contents, which can outlive the files.
-- `._` files, `.Spotlight-V100`, `.Trashes` and `.fseventsd` (macOS): file attributes, search index, deleted items and file system event history.
-- `Thumbs.db` and the thumbnail cache (Windows): small copies of pictures, even after the pictures are deleted.
-- `$Recycle.Bin`, `$MFT` and the USN journal (NTFS): deleted-file records, the full file table and a log of changes.
-- `pagefile.sys`, `hiberfil.sys` and swap: fragments of memory, which can include passwords, keys and documents.
-- Volume Shadow Copies and APFS snapshots: earlier copies of files the user believes are gone.
-- EXIF and document metadata: location, device details, author, edit history and times, carried inside the file.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Artefact, What it reveals">
 
-You are a poor judge of what is sensitive on your own drive. A stick that holds "only photos" may also carry folder listings, thumbnails and location data.
+| Artefact                                                        | What it reveals                                                                    |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `.DS_Store` (macOS)                                             | Names and layout of a folder's contents, which can outlive the files.              |
+| `._` files, `.Spotlight-V100`, `.Trashes`, `.fseventsd` (macOS) | File attributes, search index, deleted items and file system event history.        |
+| `Thumbs.db` and the thumbnail cache (Windows)                   | Small copies of pictures, even after the pictures are deleted.                     |
+| `$Recycle.Bin`, `$MFT` and the USN journal (NTFS)               | Deleted-file records, the full file table and a log of changes.                    |
+| `pagefile.sys`, `hiberfil.sys` and swap                         | Fragments of memory, which can include passwords, keys and documents.              |
+| Volume Shadow Copies and APFS snapshots                         | Earlier copies of files the user believes are gone.                                |
+| EXIF and document metadata                                      | Location, device details, author, edit history and times, carried inside the file. |
+
+</div>
+
+<div class="callout tip">
+<p><b>You are a poor judge of what is sensitive.</b> A stick that holds &ldquo;only photos&rdquo; may also carry folder listings, thumbnails and location data.</p>
+</div>
 
 ## Hard disks and flash storage behave differently
 
-**Hard disks** keep each block in a fixed place, apart from a small number of remapped bad sectors. Writing over a block replaces what was there. NIST SP 800-88 Rev. 2 says several overwrite passes are not needed, and that overwriting typically hinders recovery even with advanced laboratory techniques. The old 35-pass Gutmann method was aimed at encoding schemes that modern drives do not use.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Hard disk, Flash storage (SSD, NVMe, USB stick, card, phone)">
 
-**Flash storage** (SSDs, NVMe drives, USB sticks, memory cards and phones) has no fixed mapping between a logical block and a physical cell. A controller decides where each write lands:
+|                            | Hard disk                                                                                                                                                             | Flash storage (SSD, NVMe, USB stick, card, phone)                                                                                                           |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Where a block lives        | In a fixed place, apart from a few remapped bad sectors.                                                                                                              | A controller decides where each write lands. There is no fixed mapping.                                                                                     |
+| Overwriting                | Replaces what was there. NIST SP 800-88 Rev. 2 says several passes are not needed. The old 35-pass Gutmann method targeted encoding schemes modern drives do not use. | Cannot be trusted to reach everything. Copies can survive where no ordinary command can read them.                                                          |
+| Hidden copies              | Few: only remapped bad sectors.                                                                                                                                       | Wear levelling leaves old cells as they were, and spare capacity the computer cannot address can hold copies. TRIM helps the drive but is not sanitisation. |
+| A reliable way to clean it | Overwrite, or a Purge command.                                                                                                                                        | The device's own sanitise command, or cryptographic erase.                                                                                                  |
 
-- **Wear levelling** spreads writes around, so new data often goes to a different cell and the old one is left as it was.
-- **Spare capacity** that the computer cannot address can hold copies of your data.
-- **TRIM** lets the system tell the drive which blocks are free. It helps the drive, but do not rely on it to sanitise anything.
-
-So overwriting flash cannot be trusted to reach everything. Copies can survive where no ordinary command can read them, although a laboratory that removes the memory chips may be able to.
+</div>
 
 ## Clear, Purge and Destroy
 
 NIST SP 800-88 Rev. 2, published in September 2025, replaces Rev. 1. Pick the level from how sensitive the data is and where the device is going.
 
-- **Clear:** logical techniques applied to all user-addressable storage, such as an overwrite. It protects against simple, non-invasive recovery. Suitable when a drive stays under your control.
-- **Purge:** makes recovery infeasible even with advanced laboratory techniques, while the device may still be reusable. Examples are the device's own sanitise commands for overwrite, block erase or cryptographic erase. NIST prefers Purge over Clear where it is possible, and points to the IEEE 2883 standard for techniques.
-- **Destroy:** the media is made unusable, by disintegrating, incinerating, melting, pulverising or shredding. As storage gets denser, NIST advises against relying on shredding or pulverising except for low-sensitivity data. Bending or drilling a drive may damage only part of it.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Tier, What it is, Use when">
 
-**Degaussing** erases magnetic media with a strong field. It does nothing to flash storage, many degaussers are too weak for modern disks, and Rev. 2 does not count it as a way to Destroy.
+| Tier    | What it is                                                                                                                                                                                                  | Use when                                                                                                                                                                                        |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Clear   | Logical techniques applied to all user-addressable storage, such as an overwrite.                                                                                                                           | A drive stays under your control. It protects against simple, non-invasive recovery.                                                                                                            |
+| Purge   | Makes recovery infeasible even with advanced laboratory techniques, while the device may still be reusable. Examples: the device's own sanitise commands for overwrite, block erase or cryptographic erase. | The data is sensitive or the device is leaving your control. NIST prefers Purge over Clear where it is possible, and points to the IEEE 2883 standard for techniques.                           |
+| Destroy | The media is made unusable, by disintegrating, incinerating, melting, pulverising or shredding.                                                                                                             | Nothing else will do. As storage gets denser, NIST advises against relying on shredding or pulverising except for low-sensitivity data. Bending or drilling a drive may damage only part of it. |
+
+</div>
+
+<div class="callout security">
+<p><b>Degaussing.</b> It erases magnetic media with a strong field. It does nothing to flash storage, many degaussers are too weak for modern disks, and Rev. 2 does not count it as a way to Destroy.</p>
+</div>
 
 Whatever you do, keep a record of the device, the method and the date. NIST's guideline includes a sample certificate of sanitisation.
 
 ## Encryption makes erasure clean
 
-If a drive has been encrypted for its whole life, destroying every copy of the key leaves only unreadable ciphertext, including in cells you cannot reach. This is **cryptographic erase**. NIST sets conditions for it, including at least 128 bits of cryptographic strength.
+<div class="def">
+<b>Cryptographic erase</b>
+<p>If a drive has been encrypted for its whole life, destroying every copy of the key leaves only unreadable ciphertext, including in cells you cannot reach. This is <b>cryptographic erase</b>. NIST sets conditions for it, including at least 128 bits of cryptographic strength.</p>
+</div>
 
-Encrypt drives from the first day: BitLocker on Windows, FileVault on macOS, LUKS on Linux. It protects against theft, and it makes disposal much simpler.
+<div class="callout good">
+<p><b>Encrypt from the first day.</b> BitLocker on Windows, FileVault on macOS, LUKS on Linux. It protects against theft, and it makes disposal much simpler.</p>
+</div>
 
 - **Software encryption** runs on the main processor, with the key protected by a passphrase, a security chip or a key file.
 - **Self-encrypting drives** encrypt in hardware with an internal key. Their cryptographic erase replaces that key, which is why it can finish in seconds.
@@ -149,11 +185,37 @@ Modern encryption such as AES-256 is not realistically broken by guessing the ke
 
 Image the device first, hash the image, work only on copies, and check the hash again at the end. Two matching SHA-256 values, written in your notes, show the evidence did not change. On real evidence, connect the original through a hardware write blocker, because an operating system may write to a disk as soon as it is mounted.
 
+<figure>
+<div class="flow">
+<div><b>1. Image</b><span>Copy the device, through a hardware write blocker on real evidence.</span></div>
+<div><b>2. Hash</b><span>Record a SHA-256 of the image in your notes.</span></div>
+<div><b>3. Work on a copy</b><span>Never on the original image.</span></div>
+<div><b>4. Check again</b><span>The hash must still match at the end.</span></div>
+</div>
+<figcaption>The working routine: the original is touched once.</figcaption>
+</figure>
+
 Collect the most short-lived evidence first. RFC 3227 calls this the order of volatility: memory and live state disappear long before data on disk. NIST SP 800-86 describes how forensic work fits into incident response.
 
 ## The toolset
 
 Most of these are free. Check each licence, especially for paid work.
+
+<div class="tw" tabindex="0" role="region" aria-label="Table: If you need to, Reach for">
+
+| If you need to                                           | Reach for                                  |
+| -------------------------------------------------------- | ------------------------------------------ |
+| Copy a device                                            | `dd`, `dc3dd`, Guymager or FTK Imager      |
+| Rebuild a lost partition table                           | TestDisk                                   |
+| Recover files with no file system                        | PhotoRec, foremost or scalpel              |
+| Scan an image for emails, web addresses and card numbers | Bulk_extractor                             |
+| Analyse a whole case                                     | The Sleuth Kit or Autopsy                  |
+| Parse Windows artefacts                                  | Eric Zimmerman's tools or KAPE             |
+| Analyse a memory image                                   | Volatility 3                               |
+| Search many machines for a trace                         | Velociraptor                               |
+| Read bytes or metadata yourself                          | A hex editor, `xxd`, `hexdump` or ExifTool |
+
+</div>
 
 ### Imaging
 
@@ -186,10 +248,12 @@ A hex editor confirms what a tool told you. HxD on Windows and ImHex on several 
 
 ## Glossary
 
-- **Carving:** recovering files from raw storage by their content, without the file system.
-- **Chain of custody:** the record of who held the evidence, when, and what was done to it.
-- **Hash:** a short fingerprint of data that changes if the data changes.
-- **Image:** a bit-for-bit copy of a device.
-- **Inode:** the record a Unix-style file system keeps about a file.
-- **Slack space:** unused room at the end of a file's last block, which can hold older data.
-- **Write blocker:** hardware that lets you read a drive while preventing writes.
+<div class="terms">
+<div><b>Carving</b><span>Recovering files from raw storage by their content, without the file system.</span></div>
+<div><b>Chain of custody</b><span>The record of who held the evidence, when, and what was done to it.</span></div>
+<div><b>Hash</b><span>A short fingerprint of data that changes if the data changes.</span></div>
+<div><b>Image</b><span>A bit-for-bit copy of a device.</span></div>
+<div><b>Inode</b><span>The record a Unix-style file system keeps about a file.</span></div>
+<div><b>Slack space</b><span>Unused room at the end of a file's last block, which can hold older data.</span></div>
+<div><b>Write blocker</b><span>Hardware that lets you read a drive while preventing writes.</span></div>
+</div>

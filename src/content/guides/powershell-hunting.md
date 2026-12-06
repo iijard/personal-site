@@ -85,20 +85,33 @@ connections and signed-in users disappear at shutdown, so only live response can
 Examining a disk afterwards can find things live response cannot, such as deleted files. That
 side is the Forensics Field Guide.
 
-Most commands need PowerShell opened as administrator. Run them only on computers you own or are
-authorised to examine. Practise anything that imitates an attack in a Windows virtual machine
-that you can roll back with a snapshot.
+<div class="callout security">
+<p><b>Authorisation and a safe place.</b> Most commands need PowerShell opened as administrator. Run them only on computers you own or are authorised to examine. Practise anything that imitates an attack in a Windows virtual machine that you can roll back with a snapshot.</p>
+</div>
 
 You should already be comfortable with `Get-Member`, `Where-Object`, `Select-Object` and
 `Export-Csv`. Every hunt below applies those four to a new source of data.
 
 ## Three rules
 
-- **Collect first, analyse second.** Investigating changes the computer.
-- **Save everything to one folder and record file hashes** (digital fingerprints), so you can
-  later show that nothing was altered.
-- **A compromised computer can lie.** A rootkit can hide processes and files from the commands
-  you run. If live results and later disk examination disagree, trust the disk.
+<div class="terms">
+<div><b>Collect first, analyse second</b><span>Investigating changes the computer.</span></div>
+<div><b>Save everything to one folder and record file hashes</b><span>(digital fingerprints), so you can later show that nothing was altered.</span></div>
+<div><b>A compromised computer can lie</b><span>A rootkit can hide processes and files from the commands you run. If live results and later disk examination disagree, trust the disk.</span></div>
+</div>
+
+<figure>
+<div class="flow">
+<div><b>1. Logging</b><span>Switch on the logs you will need.</span></div>
+<div><b>2. Volatile facts</b><span>Save what disappears at shutdown.</span></div>
+<div><b>3. Processes</b><span>What is running, and from where.</span></div>
+<div><b>4. Persistence</b><span>How something survives a restart.</span></div>
+<div><b>5. Event logs</b><span>What the logs recorded.</span></div>
+<div><b>6. Files</b><span>What was left behind.</span></div>
+<div><b>7. Network</b><span>Who is talking to whom.</span></div>
+</div>
+<figcaption>The order of a hunt. Later parts cover baselines, many computers and Active Directory.</figcaption>
+</figure>
 
 ## 1. Turn on logging
 
@@ -303,18 +316,22 @@ Logs hold the history. Filter inside the log engine, then pull named fields out 
 
 ### Event numbers worth knowing
 
-- **Security 4624 and 4625:** sign-in succeeded or failed. The logon type matters: 2 is at the
-  keyboard, 3 over the network, 10 by Remote Desktop.
-- **Security 4672:** a sign-in received administrator-level rights.
-- **Security 4688:** a process was created.
-- **Security 4698:** a scheduled task was created (needs "Other Object Access" auditing).
-- **Security 4720 and 4732:** a user was created, or added to a local group.
-- **Security 1102 and System 104:** a log was cleared. Rarely innocent.
-- **System 7045:** a new service was installed.
-- **PowerShell/Operational 4104:** a script block was logged.
-- **Sysmon 1, 3, 11, 13 and 22:** process start, network connection, file created, registry value
-  set and DNS lookup.
-- **Defender 1116, 1117 and 5007:** malware detected, action taken and settings changed.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Log, ID, Means">
+
+| Log                    | ID                  | Means                                                                                                                |
+| ---------------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Security               | 4624 and 4625       | Sign-in succeeded or failed. The logon type matters: 2 is at the keyboard, 3 over the network, 10 by Remote Desktop. |
+| Security               | 4672                | A sign-in received administrator-level rights.                                                                       |
+| Security               | 4688                | A process was created.                                                                                               |
+| Security               | 4698                | A scheduled task was created (needs "Other Object Access" auditing).                                                 |
+| Security               | 4720 and 4732       | A user was created, or added to a local group.                                                                       |
+| Security and System    | 1102 and 104        | A log was cleared. Rarely innocent.                                                                                  |
+| System                 | 7045                | A new service was installed.                                                                                         |
+| PowerShell/Operational | 4104                | A script block was logged.                                                                                           |
+| Sysmon                 | 1, 3, 11, 13 and 22 | Process start, network connection, file created, registry value set and DNS lookup.                                  |
+| Defender               | 1116, 1117 and 5007 | Malware detected, action taken and settings changed.                                                                 |
+
+</div>
 
 ### Queries
 

@@ -55,79 +55,129 @@ sources:
 
 ---
 
-Vendor descriptions in this guide come from each vendor's own pages. Treat them as claims until you have tested them. Products and dates change quickly, so confirm details before you rely on them.
+<div class="callout tip">
+<p><b>Vendor claims.</b> Vendor descriptions in this guide come from each vendor's own pages. Treat them as claims until you have tested them. Products and dates change quickly, so confirm details before you rely on them.</p>
+</div>
 
 ## What a SIEM does
 
-A SIEM (security information and event management) system collects logs from the things you run, turns them into one common format, looks for patterns that mean trouble, and keeps the history so you can investigate afterwards. It is where an analyst sits to answer one question: what is happening on our systems, and is any of it an attack?
+<div class="def">
+<b>SIEM</b>
+<p>A SIEM (security information and event management) system collects logs from the things you run, turns them into one common format, looks for patterns that mean trouble, and keeps the history so you can investigate afterwards. It is where an analyst sits to answer one question: what is happening on our systems, and is any of it an attack?</p>
+</div>
 
-1. **Collect.** Agents, syslog and cloud connectors pull logs from endpoints, firewalls, identity systems and cloud services.
-2. **Normalise.** Parsers rename fields so every source says "user", "source address" and "time" the same way.
-3. **Detect.** Rules and models connect events. Ten failed sign-ins followed by a success is one story, not eleven lines.
-4. **Investigate.** An analyst searches the stored logs, builds a timeline and decides what is real.
-5. **Respond.** Block, isolate, reset a password or close the alert, often with an automated playbook.
+<figure>
+<div class="flow">
+<div><b>1. Collect</b><span>Agents, syslog and cloud connectors pull logs from endpoints, firewalls, identity systems and cloud services.</span></div>
+<div><b>2. Normalise</b><span>Parsers rename fields so every source says &ldquo;user&rdquo;, &ldquo;source address&rdquo; and &ldquo;time&rdquo; the same way.</span></div>
+<div><b>3. Detect</b><span>Rules and models connect events. Ten failed sign-ins followed by a success is one story, not eleven lines.</span></div>
+<div><b>4. Investigate</b><span>An analyst searches the stored logs, builds a timeline and decides what is real.</span></div>
+<div><b>5. Respond</b><span>Block, isolate, reset a password or close the alert, often with an automated playbook.</span></div>
+</div>
+<figcaption>The life of a log line in a SIEM, from the source to a decision.</figcaption>
+</figure>
 
 ## Terms you will meet
 
-- **Log or event:** one recorded fact, such as a sign-in, a blocked connection or a process start.
-- **Parser:** the rule that splits a raw log line into named fields.
-- **Detection rule:** a saved search or piece of logic that raises an alert when it matches.
-- **Use case:** a threat you want to catch, such as password spraying, with the rule and data for it.
-- **UEBA:** user and entity behaviour analytics, which flags activity that is odd for that account or device.
-- **SOAR:** security orchestration, automation and response, meaning playbooks that act on alerts.
-- **EDR and XDR:** endpoint detection and response, and its wider cousin that adds email, identity and cloud.
-- **Data lake:** large, cheaper storage for raw logs, searched when needed.
-- **Retention:** how long logs are kept, often set by compliance rules.
-- **MITRE ATT&CK:** a public catalogue of attacker techniques that detections are mapped to.
+<div class="terms">
+<div><b>Log or event</b><span>One recorded fact, such as a sign-in, a blocked connection or a process start.</span></div>
+<div><b>Parser</b><span>The rule that splits a raw log line into named fields.</span></div>
+<div><b>Detection rule</b><span>A saved search or piece of logic that raises an alert when it matches.</span></div>
+<div><b>Use case</b><span>A threat you want to catch, such as password spraying, with the rule and data for it.</span></div>
+<div><b>UEBA</b><span>User and entity behaviour analytics, which flags activity that is odd for that account or device.</span></div>
+<div><b>SOAR</b><span>Security orchestration, automation and response, meaning playbooks that act on alerts.</span></div>
+<div><b>EDR and XDR</b><span>Endpoint detection and response, and its wider cousin that adds email, identity and cloud.</span></div>
+<div><b>Data lake</b><span>Large, cheaper storage for raw logs, searched when needed.</span></div>
+<div><b>Retention</b><span>How long logs are kept, often set by compliance rules.</span></div>
+<div><b>MITRE ATT&CK</b><span>A public catalogue of attacker techniques that detections are mapped to.</span></div>
+</div>
 
-SIEM, XDR and SOAR overlap, and vendors often sell them as one platform. Underneath, the job is the same: collect, detect, investigate, respond.
+<div class="callout tip">
+<p><b>SIEM, XDR and SOAR overlap.</b> Vendors often sell them as one platform. Underneath, the job is the same: collect, detect, investigate, respond.</p>
+</div>
 
 ## Four capabilities to compare
 
 Brand names change every few years. These four are what to compare, and what to ask about in any demo.
 
-- **Collection and normalisation.** One search should work across every source. Check how many ready-made connectors exist and how hard it is to write a parser for an unusual one.
-- **Real-time monitoring and correlation.** Related events are connected quickly to spot attacks with several stages. Check whether a rule can span several sources and a time window, and how late an alert can be.
-- **Prioritisation and automation.** High-risk alerts rise to the top and feed response workflows. Check whether it groups alerts into cases, scores risk and automates the dull steps.
-- **Compliance reporting and forensics.** Reports for audits, and historical search to trace a root cause months later. Check retention length, the cost of keeping old logs and how fast an old search returns.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Capability, What it means, What to check">
+
+| Capability                           | What it means                                                                 | What to check                                                                                     |
+| ------------------------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Collection and normalisation         | One search works across every source.                                         | How many ready-made connectors exist, and how hard it is to write a parser for an unusual source. |
+| Real-time monitoring and correlation | Related events are connected quickly to spot attacks with several stages.     | Whether a rule can span several sources and a time window, and how late an alert can be.          |
+| Prioritisation and automation        | High-risk alerts rise to the top and feed response workflows.                 | Whether it groups alerts into cases, scores risk and automates the dull steps.                    |
+| Compliance reporting and forensics   | Reports for audits, and historical search to trace a root cause months later. | Retention length, the cost of keeping old logs and how fast an old search returns.                |
+
+</div>
 
 ## Older and newer designs
 
-Older SIEMs tend to be standalone log collectors with manual rule tuning, fixed playbooks and pricing driven by how much you send them. Newer products are often built on a data lake that stores raw logs more cheaply, combine SIEM with SOAR, UEBA and XDR, and advertise AI agents that triage alerts.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Feature, Older SIEM, Newer SIEM">
 
-Read "agentic AI" as a claim to test. Figures such as "99% less noise" are the vendor's own. In a trial, measure it on your own data: how many alerts there were, how many were false and how long the first look took.
+| Feature  | Older SIEM                              | Newer SIEM                                                    |
+| -------- | --------------------------------------- | ------------------------------------------------------------- |
+| Shape    | A standalone log collector.             | Often combines SIEM with SOAR, UEBA and XDR.                  |
+| Storage  | Pricing driven by how much you send.    | Often built on a data lake that stores raw logs more cheaply. |
+| Response | Manual rule tuning and fixed playbooks. | Advertises AI agents that triage alerts.                      |
+
+</div>
+
+<div class="callout security">
+<p><b>Read &ldquo;agentic AI&rdquo; as a claim to test.</b> Figures such as &ldquo;99% less noise&rdquo; are the vendor's own. In a trial, measure it on your own data: how many alerts there were, how many were false and how long the first look took.</p>
+</div>
 
 ## Widely used platforms
 
 These names come up often in job adverts and large organisations. Which is "most used" is a judgement, so look at current postings where you are.
 
-- **Splunk.** Scales well and is deeply customisable, with its own query language, SPL. Cisco completed its purchase of Splunk in 2024. Expect cost and a learning curve.
-- **Microsoft Sentinel.** A cloud SIEM that suits organisations already using Microsoft and Azure. Its query language is KQL. After 31 March 2027 it is no longer supported in the Azure portal and is available only in the Microsoft Defender portal.
-- **Elastic Security.** Search and detection built on the Elastic Stack. Self-hosting means you run and tune it yourself.
-- **IBM QRadar.** A long-standing enterprise SIEM. Palo Alto Networks agreed to buy the QRadar SaaS assets. Forrester expects QRadar SaaS to be wound down, with customers moving to Cortex XSIAM or another product, and on-premises customers having more time.
-- **Sumo Logic.** Cloud-based log analytics and security.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Platform, What it is, Detail worth knowing">
+
+| Platform           | What it is                                                                                          | Detail worth knowing                                                                                                                                                                                           |
+| ------------------ | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Splunk             | Scales well and is deeply customisable, with its own query language, SPL.                           | Cisco completed its purchase of Splunk in 2024. Expect cost and a learning curve.                                                                                                                              |
+| Microsoft Sentinel | A cloud SIEM that suits organisations already using Microsoft and Azure. Its query language is KQL. | After 31 March 2027 it is no longer supported in the Azure portal and is available only in the Microsoft Defender portal.                                                                                      |
+| Elastic Security   | Search and detection built on the Elastic Stack.                                                    | Self-hosting means you run and tune it yourself.                                                                                                                                                               |
+| IBM QRadar         | A long-standing enterprise SIEM.                                                                    | Palo Alto Networks agreed to buy the QRadar SaaS assets. Forrester expects QRadar SaaS to be wound down, with customers moving to Cortex XSIAM or another product, and on-premises customers having more time. |
+| Sumo Logic         | Cloud-based log analytics and security.                                                             | Confirm current licensing and free-tier limits on its own site.                                                                                                                                                |
+
+</div>
 
 ## Newer platforms
 
-- **Google Security Operations.** Google Cloud's detection and response platform, with AI agents for triage, threat hunting and detection work. Google's documentation described the threat hunting agent as a public preview for Enterprise Plus customers when checked.
-- **CrowdStrike Falcon Next-Gen SIEM.** Combines CrowdStrike's own endpoint, cloud and identity data with third-party data. CrowdStrike says its native data comes in at no added ingest cost, and that storage costs can fall by up to 50%, a projection from its own analysis.
-- **Palo Alto Networks Cortex XSIAM.** Designed to replace a separate SIEM by combining SIEM, SOAR, endpoint, network and cloud detection. The response time and noise reductions it advertises are its own figures.
-- **Microsoft's integrated SOC.** Offered from 17 November 2026 as an opt-in for existing Sentinel customers with Microsoft 365 E5, E7 or Defender Suite licences, with a built-in data lake.
-- **Sophos Next-Gen SIEM.** An add-on to Sophos XDR and MDR that takes in third-party data. Sophos lists 13 months of retention as standard, with longer options up to 10 years.
-- **Exabeam New-Scale.** A cloud SIEM that Exabeam combines with behaviour analytics and risk scoring in its New-Scale Fusion platform.
-- **RunReveal.** A SIEM built around a security data lake with SQL-powered dashboards, positioned as simpler and cheaper than older products. Confirm how it is hosted before planning around it.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Platform, What it is, Detail worth knowing">
 
-The industry keeps consolidating. Learn the ideas (normalisation, correlation, querying and detection logic) so they carry over when a product is renamed or sold.
+| Platform                         | What it is                                                                                                                       | Detail worth knowing                                                                                                                                 |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Google Security Operations       | Google Cloud's detection and response platform, with AI agents for triage, threat hunting and detection work.                    | Google's documentation described the threat hunting agent as a public preview for Enterprise Plus customers when checked.                            |
+| CrowdStrike Falcon Next-Gen SIEM | Combines CrowdStrike's own endpoint, cloud and identity data with third-party data.                                              | CrowdStrike says its native data comes in at no added ingest cost, and that storage costs can fall by up to 50%, a projection from its own analysis. |
+| Palo Alto Networks Cortex XSIAM  | Designed to replace a separate SIEM by combining SIEM, SOAR, endpoint, network and cloud detection.                              | The response time and noise reductions it advertises are its own figures.                                                                            |
+| Microsoft's integrated SOC       | Offered from 17 November 2026 as an opt-in for existing Sentinel customers with Microsoft 365 E5, E7 or Defender Suite licences. | Comes with a built-in data lake.                                                                                                                     |
+| Sophos Next-Gen SIEM             | An add-on to Sophos XDR and MDR that takes in third-party data.                                                                  | Sophos lists 13 months of retention as standard, with longer options up to 10 years.                                                                 |
+| Exabeam New-Scale                | A cloud SIEM that Exabeam combines with behaviour analytics and risk scoring in its New-Scale Fusion platform.                   | Check which parts need the wider platform.                                                                                                           |
+| RunReveal                        | A SIEM built around a security data lake with SQL-powered dashboards, positioned as simpler and cheaper than older products.     | Confirm how it is hosted before planning around it.                                                                                                  |
+
+</div>
+
+<div class="callout good">
+<p><b>The industry keeps consolidating.</b> Learn the ideas (normalisation, correlation, querying and detection logic) so they carry over when a product is renamed or sold.</p>
+</div>
 
 ## What to learn, and what to run at home
 
 This order balances what employers tend to list with what you can try without buying anything. It is a judgement, not a vendor ranking.
 
-1. **Microsoft Sentinel.** KQL is used across Microsoft's security tools. It is a cloud service, so practise with a trial or Microsoft's training and check the current terms.
-2. **Splunk.** SPL is a skill employers often name. Free and trial editions have limits, so check the current daily ingest cap.
-3. **Elastic Security.** Free to self-host at its basic tier, and a good way to learn how a SIEM is put together.
-4. **Wazuh.** Free and open source, with agents for common operating systems. A quick way to stand up a SIEM with endpoint monitoring.
-5. **Commercial platforms** such as CrowdStrike, Google SecOps and XSIAM. You cannot self-host them, so learn from vendor training and demos.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Rank, Platform, Why, At home?">
+
+| Rank | Platform                                                          | Why                                                      | At home?                                                                                    |
+| ---- | ----------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| 1    | Microsoft Sentinel                                                | KQL is used across Microsoft's security tools.           | A cloud service: practise with a trial or Microsoft's training and check the current terms. |
+| 2    | Splunk                                                            | SPL is a skill employers often name.                     | Free and trial editions have limits, so check the current daily ingest cap.                 |
+| 3    | Elastic Security                                                  | A good way to learn how a SIEM is put together.          | Free to self-host at its basic tier.                                                        |
+| 4    | Wazuh                                                             | A quick way to stand up a SIEM with endpoint monitoring. | Free and open source, with agents for common operating systems.                             |
+| 5    | Commercial platforms such as CrowdStrike, Google SecOps and XSIAM | The ideas carry over from the tools above.               | You cannot self-host them, so learn from vendor training and demos.                         |
+
+</div>
 
 Check each project's licence and which features need a paid tier before you build on it.
 
@@ -175,13 +225,19 @@ FROM logs-*
 
 ## Skills to practise
 
-- **Queries:** learn KQL, SPL or ES|QL from each vendor's documentation and training.
-- **Detection engineering:** write a rule, trigger it with a safe test, then tune out false positives.
-- **Sigma:** a vendor-neutral rule format. Convert one rule to two query languages and compare the results.
-- **ATT&CK mapping:** tag each rule with a technique and note the gaps.
-- **Log parsing:** pick a source with no connector, write a parser and check the fields.
-- **Triage and timelines:** work through a sample incident and write a short report.
-- **Threat hunting:** form a hypothesis, search for it and record the result either way.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Skill, Free way to practise">
+
+| Skill                 | Free way to practise                                                                           |
+| --------------------- | ---------------------------------------------------------------------------------------------- |
+| Queries               | Learn KQL, SPL or ES\|QL from each vendor's documentation and training.                        |
+| Detection engineering | Write a rule, trigger it with a safe test, then tune out false positives.                      |
+| Sigma                 | A vendor-neutral rule format. Convert one rule to two query languages and compare the results. |
+| ATT&CK mapping        | Tag each rule with a technique and note the gaps.                                              |
+| Log parsing           | Pick a source with no connector, write a parser and check the fields.                          |
+| Triage and timelines  | Work through a sample incident and write a short report.                                       |
+| Threat hunting        | Form a hypothesis, search for it and record the result either way.                             |
+
+</div>
 
 ## Choosing a SIEM
 
@@ -196,8 +252,14 @@ FROM logs-*
 
 ## When it does not work
 
-- **No logs arrive:** the agent is not running, a firewall is blocking it or the address is wrong. Check the agent status, then send a test event.
-- **Logs arrive but searches find nothing:** wrong index or time range, or fields not parsed. Search the raw text over a wider range.
-- **Hundreds of alerts a day:** the rules are too broad. Tune one noisy rule at a time and record why.
-- **A rule never fires:** field names differ or the data is not normalised. Compare the rule with a real event.
-- **Disk or memory fills up:** more data than planned, or retention too long. Check the volume from each source and drop the low-value logs.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Symptom, Likely cause and first check">
+
+| Symptom                               | Likely cause and first check                                                                                                 |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| No logs arrive                        | The agent is not running, a firewall is blocking it or the address is wrong. Check the agent status, then send a test event. |
+| Logs arrive but searches find nothing | Wrong index or time range, or fields not parsed. Search the raw text over a wider range.                                     |
+| Hundreds of alerts a day              | The rules are too broad. Tune one noisy rule at a time and record why.                                                       |
+| A rule never fires                    | Field names differ or the data is not normalised. Compare the rule with a real event.                                        |
+| Disk or memory fills up               | More data than planned, or retention too long. Check the volume from each source and drop the low-value logs.                |
+
+</div>

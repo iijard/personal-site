@@ -69,9 +69,9 @@ release. Every project passes the same checks. Only the extra track changes.
 5. **Save the run record** in the project, for example as `RELEASE-CHECK.md`. It is your proof,
    and the starting point for the next release.
 
-**Only test what you own.** ZAP, Nuclei, Burp Suite, sqlmap and online scanners are for your own
-systems, or ones you have written permission to test. Services that take an upload, such as
-VirusTotal, can share your file with others, so never upload private builds.
+<div class="callout security">
+<p><b>Only test what you own.</b> ZAP, Nuclei, Burp Suite, sqlmap and online scanners are for your own systems, or ones you have written permission to test. Services that take an upload, such as VirusTotal, can share your file with others, so never upload private builds.</p>
+</div>
 
 ## Every project: fifteen checks
 
@@ -224,12 +224,16 @@ For anything with accounts, a database or a programming interface.
 
 ## Go or no-go
 
-- **Critical or high finding still open:** no-go. Fix it, then run the same tool again. Keep both
-  results.
-- **Medium finding:** fix it, or write a dated acceptance that says why and when you will look
-  again.
-- **Low or informational:** log it and fix it when convenient.
-- **A tool could not run:** say so. A gap you wrote down is better than a pass you did not earn.
+<div class="tw" tabindex="0" role="region" aria-label="Table: Finding, Rule, Evidence to keep">
+
+| Finding                      | Rule                                                                            | Evidence to keep           |
+| ---------------------------- | ------------------------------------------------------------------------------- | -------------------------- |
+| Critical or high, still open | No-go. Fix it, then run the tool that found it again.                           | The scan before and after  |
+| Medium                       | Fix it, or write a dated acceptance that says why and when you will look again. | The note in the run record |
+| Low or informational         | Log it. Fix it when convenient.                                                 | One line                   |
+| A tool could not run         | Say so. A gap you wrote down is better than a pass you did not earn.            | "Not run: reason"          |
+
+</div>
 
 ### Reviewing the reviewers
 
@@ -244,41 +248,64 @@ For anything with accounts, a database or a programming interface.
 
 ## After launch
 
-Within a day of going live, run the online scanners again on the real address, load every main
-page, use the main feature and confirm that monitoring sees it. Tag the release and save the run
-record.
+Within a day of going live, run the online scanners again on the real address, load every main page, use the main feature and confirm that monitoring sees it. Tag the release and save the run record. Then keep to a rhythm:
 
-- **Weekly:** review dependency updates.
-- **Monthly:** repeat the header and encryption checks and look at uptime history.
-- **Quarterly:** repeat the whole routine and restore a backup.
-- **Before they expire:** access tokens, `security.txt`, certificates, domain registration and
-  signing certificates.
-- **After any incident:** replace what was exposed, write down what happened and add the missing
-  check.
+<div class="tw" tabindex="0" role="region" aria-label="Table: When, What">
+
+| When               | What                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------ |
+| Weekly             | Review or merge dependency update pull requests.                                           |
+| Monthly            | Repeat the header and encryption checks and look at uptime history.                        |
+| Quarterly          | Run the whole routine again, including the AI reviews, and restore a backup.               |
+| Before they expire | Access tokens, `security.txt`, certificates, domain registration and signing certificates. |
+| After any incident | Replace what was exposed, write down what happened and add the missing check.              |
+
+</div>
 
 ## The tools
 
 Costs and licences were noted in late 2026. Check them again before relying on one.
 
-- **Speed and quality:** Lighthouse (free, open source) and PageSpeed Insights (free).
-- **Headers and encryption:** securityheaders.com, MDN HTTP Observatory (which replaced Mozilla
-  Observatory in 2024) and SSL Labs. All free.
-- **Accessibility:** axe, Pa11y and WAVE. Free, with a paid WAVE programming interface.
-- **Web scanning:** ZAP by Checkmarx (free, open source; it left OWASP in 2023), Nuclei (free,
-  open source), Burp Suite Community (free, manual testing) and Pentest-Tools.com (a free edition
-  with an account, covering up to 5 assets per monthly cycle).
-- **Dependencies and secrets:** npm audit, pip-audit, OSV-Scanner, Gitleaks, Betterleaks (from
-  the team behind Gitleaks) and TruffleHog.
-- **Code analysis:** CodeQL (free for public repositories) and Semgrep. Read Semgrep's licence
-  terms, which differ between the engine and its rules.
-- **AI review:** the Claude Security plugin (needs a paid plan or API access and counts toward
-  usage), OpenAI's Codex Security (formerly Aardvark, in research preview) and Cloudflare's
-  security-audit skill (free to use under the MIT licence; you pay for the model).
-- **Supply chain:** OpenSSF Scorecard, Syft and Grype, Sigstore cosign and SLSA provenance.
-- **Mobile:** MobSF, Frida and objection, for your own apps only.
-- **Desktop and games:** your platform's signing tools (Apple's developer program costs $99 a
-  year), the fuzzers above, the Unity or Unreal profilers, RenderDoc and the Steamworks release
-  checklist (Steam charges a $100 fee per game).
+<div class="tw" tabindex="0" role="region" aria-label="Table: Tool, Tests, Track, Cost and licence">
+
+| Tool                                       | Tests                                                       | Track         | Cost and licence                                                                             |
+| ------------------------------------------ | ----------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------- |
+| Lighthouse                                 | Speed, accessibility, SEO, best practices                   | Website       | Free, open source                                                                            |
+| PageSpeed Insights                         | Lighthouse plus real-visitor data                           | Website       | Free, closed service                                                                         |
+| Security Headers (securityheaders.com)     | HTTP header grade                                           | Website       | Free, closed service                                                                         |
+| MDN HTTP Observatory                       | Header checks only. It replaced Mozilla Observatory in 2024 | Website       | Free                                                                                         |
+| SSL Labs Server Test                       | Encryption setup and certificate                            | Website       | Free, closed service                                                                         |
+| axe, Pa11y, WAVE                           | Accessibility                                               | Website, app  | Free (the WAVE programming interface is paid)                                                |
+| ZAP by Checkmarx                           | Dynamic scan: proxy and scanner                             | Website, app  | Free, open source (left OWASP in 2023)                                                       |
+| Nuclei                                     | Template-based exposure and vulnerability checks            | Website, app  | Free, open source; your own targets only                                                     |
+| Pentest-Tools.com                          | Cloud website scanner                                       | Website, app  | Free plan: 5 assets a month, account needed; commercial, closed; your own targets only       |
+| Burp Suite Community                       | Manual web testing proxy                                    | App           | Free, closed; no automated scanner                                                           |
+| Schemathesis                               | API fuzzing from an OpenAPI file                            | App           | Free, open source                                                                            |
+| OWASP ASVS, Top 10 and API Top 10          | Checklists to test against                                  | App           | Free                                                                                         |
+| k6                                         | Load testing                                                | App           | Free, open source (AGPL)                                                                     |
+| npm audit, pip-audit, OSV-Scanner          | Known-vulnerable dependencies                               | All           | Free, open source                                                                            |
+| Gitleaks, Betterleaks, TruffleHog          | Secrets in code and history                                 | All           | Free. Betterleaks comes from the author of Gitleaks. TruffleHog is AGPL                      |
+| CodeQL                                     | Static code analysis                                        | All           | Free for public repositories; paid for private                                               |
+| Semgrep CE                                 | Static code analysis                                        | All           | Engine open source (LGPL); the bundled rules are for internal use only                       |
+| OpenSSF Scorecard                          | Repository security habits                                  | All           | Free, open source                                                                            |
+| Syft and Grype                             | An SBOM, and vulnerabilities found from it                  | All           | Free, open source                                                                            |
+| Sigstore cosign and SLSA provenance        | Signed builds you can verify                                | All           | Free, open                                                                                   |
+| Trivy, Checkov                             | Containers and infrastructure files                         | App, desktop  | Free, open source. Trivy's build action was compromised in March 2026, so pin a safe version |
+| Claude Security (plugin)                   | AI scan of a repository or diff, drafts patches             | All           | Needs a paid plan or API access; closed; counts toward usage                                 |
+| Codex Security (formerly Aardvark)         | AI code scan from OpenAI                                    | All           | Closed; research preview on paid plans                                                       |
+| Cloudflare security-audit skill            | Six-phase AI audit run in your coding agent                 | All           | Free skill (MIT); you pay for model use                                                      |
+| Hardenize                                  | Encryption, DNS and email monitoring                        | Website       | Paid plans only; closed                                                                      |
+| MobSF                                      | Static and dynamic mobile scan                              | Mobile        | Free, open source (GPL); your own apps                                                       |
+| OWASP MASVS and MASTG                      | Mobile standard and test guide                              | Mobile        | Free                                                                                         |
+| Frida, objection                           | Runtime testing of mobile apps                              | Mobile        | Free, open source; your own apps only                                                        |
+| VirusTotal                                 | Many antivirus engines at once                              | Desktop       | Free; uploads are shared, so never upload private builds                                     |
+| signtool, Apple notarization               | Code signing                                                | Desktop       | Tool free; certificate paid; Apple Developer Program $99 a year                              |
+| AFL++, libFuzzer, ASan, Valgrind           | Fuzzing and memory errors                                   | Desktop, game | Free, open source                                                                            |
+| Unity Profiler, Unreal Insights, RenderDoc | Game performance                                            | Game          | Free tiers                                                                                   |
+| Steamworks pre-release checklist           | Store and build requirements                                | Game          | Free; $100 fee per game                                                                      |
+| Lynis, CIS Benchmarks                      | Server hardening audit                                      | App           | Lynis free (GPL); CIS documents free with registration                                       |
+
+</div>
 
 ## The run record
 

@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import Page from "../../layouts/Page.astro";
 import { isoDate } from "../../lib/format";
 import { sortGuides, steps } from "../../lib/guides.ts";
+import "../../styles/guides.css";
 
 export async function getStaticPaths() {
   const guides = sortGuides(await getCollection("guides"));
@@ -14,7 +15,14 @@ export async function getStaticPaths() {
 
 const { entry, previous, next } = Astro.props;
 const { title, summary, audience, step, updated, sources } = entry.data;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+
+// The contents list: each part (h2) with the sections (h3) under it.
+const parts: { slug: string; text: string; subs: { slug: string; text: string }[] }[] = [];
+for (const heading of headings) {
+  if (heading.depth === 2) parts.push({ slug: heading.slug, text: heading.text, subs: [] });
+  else if (heading.depth === 3) parts.at(-1)?.subs.push({ slug: heading.slug, text: heading.text });
+}
 ---
 
 <Page title={title} description={summary}>
@@ -25,18 +33,46 @@ const { Content } = await render(entry);
   <h1>{title}</h1>
   <p>{summary}</p>
   <p><strong>Who it is for:</strong> {audience}</p>
-  <div class="prose">
-    <Content />
-    <h2 id="sources">Sources</h2>
-    <ul>
-      {
-        sources.map((source) => (
-          <li>
-            <a href={source.url}>{source.title}</a>
-          </li>
-        ))
-      }
-    </ul>
+  <div class="guide guide-layout">
+    <nav class="guide-toc" aria-label="Contents">
+      <p>Contents</p>
+      <ol>
+        {
+          parts.map((part) => (
+            <li>
+              <a href={`#${part.slug}`}>{part.text}</a>
+              {part.subs.length > 0 && (
+                <ul>
+                  {part.subs.map((sub) => (
+                    <li>
+                      <a href={`#${sub.slug}`}>{sub.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+        <li><a href="#sources">Sources</a></li>
+      </ol>
+    </nav>
+    <div>
+      <div class="prose guide-body">
+        <Content />
+      </div>
+      <section class="prose guide-sources" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ul>
+          {
+            sources.map((source) => (
+              <li>
+                <a href={source.url}>{source.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
   </div>
   <nav class="prose" aria-label="Previous and next guide">
     <ul>
