@@ -137,9 +137,8 @@ test("on a phone the nav is tightened only by its gap: the type stays 15px or la
   assert.ok(gap >= 0.5 && gap <= 1, `the phone nav gap is ${gap}rem`);
 });
 
-test("the nav link to the notes site is labelled Notes, and nothing still calls it Knowledge Base", () => {
-  assert.match(header, /<a href="https:\/\/notes\.jarrettd\.com\/">Field Notes<\/a>/);
-  assert.ok(!/Knowledge Base/.test(header));
+test("the nav has no link to the notes site", () => {
+  assert.ok(!/notes\.jarrettd\.com|Field Notes|Knowledge Base/.test(header));
 });
 
 // ---------- Contrast, in both themes ----------
