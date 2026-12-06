@@ -496,6 +496,117 @@ html[data-theme="light"] .guide {
   color: var(--muted);
 }
 
+/* ---------- Diagrams ---------- */
+.figscroll {
+  overflow-x: auto;
+}
+
+.figscroll:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.diagram {
+  display: block;
+  min-width: 36rem;
+  margin: 0 auto;
+  color: var(--text);
+}
+
+.diagram text {
+  fill: currentcolor;
+  font-family: var(--font-body);
+}
+
+.diagram .mn {
+  font-family: var(--font-mono);
+}
+
+.diagram .faint,
+.diagram .soft {
+  fill: var(--muted);
+}
+
+.diagram .accent,
+.diagram .accfill {
+  fill: var(--accent-text);
+}
+
+.diagram .good {
+  fill: var(--c-green);
+}
+
+.diagram .warn {
+  fill: var(--c-red);
+}
+
+.diagram .fillsurf {
+  fill: var(--surface);
+}
+
+.diagram .fillacc {
+  fill: color-mix(in srgb, var(--accent) 16%, var(--bg));
+}
+
+.diagram .fillgood {
+  fill: color-mix(in srgb, var(--c-green) 14%, var(--bg));
+}
+
+.diagram .fillwarn {
+  fill: color-mix(in srgb, var(--c-red) 14%, var(--bg));
+}
+
+.diagram .box,
+.diagram .boxa,
+.diagram .boxg,
+.diagram .boxw {
+  stroke: var(--border);
+  stroke-width: 1.2;
+}
+
+.diagram .boxa {
+  stroke: var(--accent);
+}
+
+.diagram .boxg {
+  stroke: var(--c-green);
+}
+
+.diagram .boxw {
+  stroke: var(--c-red);
+}
+
+.diagram .ln,
+.diagram .grid {
+  fill: none;
+  stroke-width: 1.6;
+}
+
+.diagram .grid,
+.diagram .sfaint {
+  stroke: var(--muted);
+}
+
+.diagram .thin {
+  stroke-width: 1;
+}
+
+.diagram .dash {
+  stroke-dasharray: 5 4;
+}
+
+.diagram .sacc {
+  stroke: var(--accent);
+}
+
+.diagram .sgood {
+  stroke: var(--c-green);
+}
+
+.diagram .swarn {
+  stroke: var(--c-red);
+}
+
 /* ---------- Tables ---------- */
 .tw {
   margin: var(--space-4) 0;
