@@ -3,6 +3,7 @@
 title: PowerShell Hunting Guide
 summary: Use PowerShell to check a Windows computer for anything that should not be there, from logging through to a practice lab.
 audience: People learning to investigate Windows who can already run basic PowerShell.
+color: cyan
 step: 2
 order: 2
 updated: 2026-12-06

@@ -1,18 +1,198 @@
 /* The guide pages (src/pages/guides/[slug].astro). Loaded on those pages only. */
+/* Each sheet has its own accent from the Tokyo Night palette; the rest of the palette colours the
+   parts, cards and callouts in turn. The Day values are darker so text on them stays readable. */
 .guide {
-  --warn: #e0af68;
-  --good: #9ece6a;
+  --c-blue: #7aa2f7;
+  --c-purple: #bb9af7;
+  --c-cyan: #7dcfff;
+  --c-green: #9ece6a;
+  --c-orange: #ff9e64;
+  --c-yellow: #e0af68;
+  --c-red: #f7768e;
+  --c-teal: #73daca;
+  --c-pink: #ff5fa0;
   --code-bg: #1a1b26;
   --code-ink: #c0caf5;
   --card: color-mix(in srgb, var(--text) 5%, var(--bg));
   --shadow: 0 1px 2px rgb(0 0 0 / 25%), 0 6px 18px rgb(0 0 0 / 18%);
+  --accent: var(--c-blue);
+  --accent-text: var(--accent);
+  --ring: var(--accent);
 }
 
 html[data-theme="light"] .guide {
-  --warn: #7a5200;
-  --good: #2f5d1a;
+  --c-blue: #2a58ab;
+  --c-purple: #7433d0;
+  --c-cyan: #00657f;
+  --c-green: #4a6b1e;
+  --c-orange: #8f4a00;
+  --c-yellow: #7a5200;
+  --c-red: #b81d4a;
+  --c-teal: #0b6b57;
+  --c-pink: #b8005e;
   --card: color-mix(in srgb, var(--surface) 60%, var(--bg));
   --shadow: 0 1px 2px rgb(52 59 88 / 10%), 0 6px 18px rgb(52 59 88 / 10%);
+}
+
+.g-purple {
+  --accent: var(--c-purple);
+}
+
+.g-cyan {
+  --accent: var(--c-cyan);
+}
+
+.g-green {
+  --accent: var(--c-green);
+}
+
+.g-orange {
+  --accent: var(--c-orange);
+}
+
+.g-teal {
+  --accent: var(--c-teal);
+}
+
+/* The colours in turn: part badges, step numbers, key terms and flow cards. */
+.guide-body h2:nth-of-type(9n + 1),
+.terms > div:nth-child(9n + 1),
+.flow > div:nth-child(9n + 1) {
+  --cy: var(--c-blue);
+}
+
+.guide-body h2:nth-of-type(9n + 2),
+.terms > div:nth-child(9n + 2),
+.flow > div:nth-child(9n + 2) {
+  --cy: var(--c-purple);
+}
+
+.guide-body h2:nth-of-type(9n + 3),
+.terms > div:nth-child(9n + 3),
+.flow > div:nth-child(9n + 3) {
+  --cy: var(--c-cyan);
+}
+
+.guide-body h2:nth-of-type(9n + 4),
+.terms > div:nth-child(9n + 4),
+.flow > div:nth-child(9n + 4) {
+  --cy: var(--c-green);
+}
+
+.guide-body h2:nth-of-type(9n + 5),
+.terms > div:nth-child(9n + 5),
+.flow > div:nth-child(9n + 5) {
+  --cy: var(--c-orange);
+}
+
+.guide-body h2:nth-of-type(9n + 6),
+.terms > div:nth-child(9n + 6),
+.flow > div:nth-child(9n + 6) {
+  --cy: var(--c-yellow);
+}
+
+.guide-body h2:nth-of-type(9n + 7),
+.terms > div:nth-child(9n + 7),
+.flow > div:nth-child(9n + 7) {
+  --cy: var(--c-red);
+}
+
+.guide-body h2:nth-of-type(9n + 8),
+.terms > div:nth-child(9n + 8),
+.flow > div:nth-child(9n + 8) {
+  --cy: var(--c-teal);
+}
+
+.guide-body h2:nth-of-type(9n),
+.terms > div:nth-child(9n),
+.flow > div:nth-child(9n) {
+  --cy: var(--c-pink);
+}
+
+/* ---------- Heading block ---------- */
+.guide-head {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.guide-head h1 {
+  margin-block: var(--space-2);
+}
+
+.guide-head .label {
+  margin: 0;
+  color: var(--accent-text);
+}
+
+.guide-head .lead {
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.how {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  max-width: none;
+  margin-bottom: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.how span::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.4rem;
+  border-radius: 0.2rem;
+  background: var(--k);
+}
+
+.k-tip {
+  --k: var(--c-cyan);
+}
+
+.k-note {
+  --k: var(--c-yellow);
+}
+
+.k-good {
+  --k: var(--c-green);
+}
+
+.k-security {
+  --k: var(--c-red);
+}
+
+/* Parts as chips, for screens too narrow for the contents list. */
+.guide-chips {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-bottom: var(--space-2);
+  overflow-x: auto;
+}
+
+.guide-chips a {
+  flex: none;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (min-width: 60rem) {
+  .guide-chips {
+    display: none;
+  }
 }
 
 /* ---------- Layout and contents ---------- */
@@ -43,7 +223,6 @@ html[data-theme="light"] .guide {
   margin: var(--space-5) 0 var(--space-2);
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -71,7 +250,6 @@ html[data-theme="light"] .guide {
 
 .guide-toc ul a {
   padding-left: 1.6rem;
-  font-size: 0.8rem;
 }
 
 .guide-toc a:hover {
@@ -91,7 +269,7 @@ html[data-theme="light"] .guide {
   gap: var(--space-3);
   margin-block: var(--space-6) var(--space-3);
   padding-bottom: var(--space-2);
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 2px solid var(--cy, var(--accent));
 }
 
 .guide-body h2::before {
@@ -100,7 +278,7 @@ html[data-theme="light"] .guide {
   flex: none;
   padding: 0.3rem 0.5rem;
   border-radius: 0.4rem;
-  background: var(--accent-text);
+  background: var(--cy, var(--accent-text));
   color: var(--on-accent);
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -168,14 +346,17 @@ html[data-theme="light"] .guide {
 
 .def {
   border-left: 4px solid var(--accent);
-  box-shadow: var(--shadow);
 }
 
-.def b,
+.def b {
+  display: block;
+  color: var(--accent-text);
+}
+
 .terms b,
 .flow b {
   display: block;
-  color: var(--accent-text);
+  color: var(--cy, var(--accent-text));
 }
 
 .def p,
@@ -184,14 +365,16 @@ html[data-theme="light"] .guide {
 }
 
 .callout {
-  border-left: 4px solid var(--accent);
+  --k: var(--c-cyan);
+  border-left: 4px solid var(--k);
+  background: color-mix(in srgb, var(--k) 8%, var(--bg));
 }
 
 .callout::before {
   content: "Tip";
   display: block;
   margin-bottom: var(--space-1);
-  color: var(--accent-text);
+  color: var(--k);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.1em;
@@ -199,23 +382,23 @@ html[data-theme="light"] .guide {
 }
 
 .callout.security {
-  border-color: var(--warn);
-  background: color-mix(in srgb, var(--warn) 10%, var(--bg));
+  --k: var(--c-red);
 }
 
 .callout.security::before {
   content: "Security";
-  color: var(--warn);
 }
 
 .callout.good {
-  border-color: var(--good);
-  background: color-mix(in srgb, var(--good) 10%, var(--bg));
+  --k: var(--c-green);
 }
 
 .callout.good::before {
   content: "Good practice";
-  color: var(--good);
+}
+
+.callout.note {
+  --k: var(--c-yellow);
 }
 
 .callout.note::before {
@@ -235,6 +418,7 @@ html[data-theme="light"] .guide {
 
 .terms > div {
   padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--cy, var(--accent));
 }
 
 .terms span {
@@ -255,7 +439,7 @@ html[data-theme="light"] .guide {
   position: relative;
   flex: 1 1 11rem;
   padding: var(--space-2) var(--space-3);
-  border-top: 3px solid var(--accent);
+  border-top: 3px solid var(--cy, var(--accent));
 }
 
 .flow > div:not(:last-child)::after {
@@ -270,18 +454,11 @@ html[data-theme="light"] .guide {
   line-height: 1;
 }
 
-.flow span,
-.flow i {
+.flow span {
   display: block;
   font-size: 0.9rem;
   color: var(--muted);
   font-style: normal;
-}
-
-.flow i {
-  margin-top: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
 }
 
 @media (max-width: 40rem) {
@@ -370,7 +547,6 @@ html[data-theme="light"] .guide {
   color: var(--code-ink);
   border: 1px solid #3b4261;
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
   font-size: 0.85rem;
   line-height: 1.6;
 }

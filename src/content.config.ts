@@ -34,6 +34,8 @@ const guides = defineCollection({
     title: z.string(),
     summary: z.string(),
     audience: z.string(),
+    // The sheet's own colour, from the Tokyo Night palette.
+    color: z.enum(["blue", "purple", "cyan", "green", "orange", "teal"]),
     step: z.number().int().min(1).max(4),
     order: z.number().int(),
     updated: z.coerce.date(),

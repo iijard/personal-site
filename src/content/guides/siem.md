@@ -3,6 +3,7 @@
 title: SIEM Guide
 summary: What a SIEM does, how to compare platforms, which ones to learn, and a small way to practise at home.
 audience: New analysts and home lab builders who want to understand and try a SIEM.
+color: purple
 step: 2
 order: 3
 updated: 2026-12-06

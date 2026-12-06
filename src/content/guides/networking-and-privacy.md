@@ -3,6 +3,7 @@
 title: Networking and Network Privacy
 summary: How data crosses a network, how it is attacked and defended, and what VPNs, Tor, proxies, CDNs and SSH tunnels change about who can see what.
 audience: Beginners who want solid networking basics, and anyone choosing a privacy tool.
+color: blue
 step: 1
 order: 1
 updated: 2026-12-06

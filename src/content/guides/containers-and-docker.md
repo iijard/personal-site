@@ -3,6 +3,7 @@
 title: Containers and Docker Field Guide
 summary: What a container is, how Docker runs one, and how to build, store, update and secure a small stack of them.
 audience: Anyone comfortable in a terminal who wants to run self-hosted software or practise with containers.
+color: teal
 step: 3
 order: 5
 updated: 2026-12-06

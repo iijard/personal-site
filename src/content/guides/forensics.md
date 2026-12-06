@@ -3,6 +3,7 @@
 title: Forensics Field Guide
 summary: What deleting really does, how data is recovered, the traces a system leaves, what it takes to sanitise a drive, and the tools examiners use.
 audience: Students and new defenders learning disk and memory forensics, and anyone about to pass on a drive.
+color: orange
 step: 2
 order: 4
 updated: 2026-12-06

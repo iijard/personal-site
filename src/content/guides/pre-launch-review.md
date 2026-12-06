@@ -3,6 +3,7 @@
 title: Pre-Launch Review
 summary: One release routine for anything you ship, with fifteen checks every project passes and a track for each kind of software.
 audience: Anyone about to release a website, app, command-line tool or game.
+color: green
 step: 4
 order: 6
 updated: 2026-12-06

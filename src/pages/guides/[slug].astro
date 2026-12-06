@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 }
 
 const { entry, previous, next } = Astro.props;
-const { title, summary, audience, step, updated, sources } = entry.data;
+const { title, summary, audience, color, step, updated, sources } = entry.data;
 const { Content, headings } = await render(entry);
 
 // The contents list: each part (h2) with the sections (h3) under it.
@@ -26,14 +26,28 @@ for (const heading of headings) {
 ---
 
 <Page title={title} description={summary}>
-  <p class="label">
-    Step {step}: {steps[step - 1]} · Updated{" "}
-    <time datetime={isoDate(updated)}>{isoDate(updated)}</time>
-  </p>
-  <h1>{title}</h1>
-  <p>{summary}</p>
-  <p><strong>Who it is for:</strong> {audience}</p>
-  <div class="guide guide-layout">
+  <div class={`guide g-${color}`}>
+    <div class="guide-head">
+      <p class="label">
+        Step {step}: {steps[step - 1]} · Updated{" "}
+        <time datetime={isoDate(updated)}>{isoDate(updated)}</time>
+      </p>
+      <h1>{title}</h1>
+      <p class="lead">{summary}</p>
+      <p><strong>Who it is for:</strong> {audience}</p>
+      <p class="how">
+        <b>How to read it</b>
+        <span class="k-tip">Tip</span>
+        <span class="k-note">Note</span>
+        <span class="k-good">Good practice</span>
+        <span class="k-security">Security</span>
+      </p>
+    </div>
+    <nav class="guide-chips" aria-label="Parts">
+      {parts.map((part) => <a href={`#${part.slug}`}>{part.text}</a>)}
+      <a href="#sources">Sources</a>
+    </nav>
+    <div class="guide-layout">
     <nav class="guide-toc" aria-label="Contents">
       <p>Contents</p>
       <ol>
@@ -72,6 +86,7 @@ for (const heading of headings) {
           }
         </ul>
       </section>
+    </div>
     </div>
   </div>
   <nav class="prose" aria-label="Previous and next guide">
