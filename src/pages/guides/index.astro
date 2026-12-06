@@ -1,0 +1,41 @@
+---
+import { getCollection } from "astro:content";
+import Card from "../../components/Card.astro";
+import Page from "../../layouts/Page.astro";
+import { sortGuides, steps } from "../../lib/guides.ts";
+
+const guides = sortGuides(await getCollection("guides"));
+---
+
+<Page
+  title="Guides"
+  description="Plain-language security guides in four steps: networking, hunting and detection, containers, and shipping safely."
+>
+  <h1>Guides</h1>
+  <p>
+    Plain-language reference guides in four steps. Run anything that probes, scans or tests only on
+    systems you own or have written permission to test.
+  </p>
+  {
+    steps.map((step, i) => (
+      <section aria-labelledby={`step-${i + 1}`}>
+        <h2 id={`step-${i + 1}`}>
+          {i + 1}. {step}
+        </h2>
+        <div class="bento">
+          {guides
+            .filter((guide) => guide.data.step === i + 1)
+            .map((guide) => (
+              <Card
+                href={`/guides/${guide.id}/`}
+                kind={`Guide ${guide.data.order}`}
+                title={guide.data.title}
+                summary={guide.data.summary}
+                audience={guide.data.audience}
+              />
+            ))}
+        </div>
+      </section>
+    ))
+  }
+</Page>
