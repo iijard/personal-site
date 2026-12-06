@@ -621,24 +621,24 @@ test("all JavaScript together is capped at 35,000 bytes", () => {
   assert.match(split.output, /JavaScript totals 36,000 bytes/);
 });
 
-test("all CSS together is capped at 33,000 bytes", () => {
-  const atLimit = run({ "_astro/a.css": cssOf(33_000) });
+test("all CSS together is capped at 35,000 bytes", () => {
+  const atLimit = run({ "_astro/a.css": cssOf(35_000) });
   assert.equal(atLimit.status, 0, atLimit.output);
-  assert.match(atLimit.output, /CSS total: +33,000 bytes \(limit 33,000\)/);
+  assert.match(atLimit.output, /CSS total: +35,000 bytes \(limit 35,000\)/);
 
-  const over = run({ "_astro/a.css": cssOf(33_001) });
+  const over = run({ "_astro/a.css": cssOf(35_001) });
   assert.equal(over.status, 1, over.output);
-  assert.match(over.output, /CSS totals 33,001 bytes, over the 33,000 byte limit/);
+  assert.match(over.output, /CSS totals 35,001 bytes, over the 35,000 byte limit/);
 
-  const split = run({ "_astro/a.css": cssOf(16_750), "_astro/b.css": cssOf(16_750) });
+  const split = run({ "_astro/a.css": cssOf(17_750), "_astro/b.css": cssOf(17_750) });
   assert.equal(split.status, 1, split.output);
-  assert.match(split.output, /CSS totals 33,500 bytes/);
+  assert.match(split.output, /CSS totals 35,500 bytes/);
 });
 
 test("a clean build reports both totals", () => {
   const { output } = run();
   assert.match(output, /JS total: .*limit 35,000/);
-  assert.match(output, /CSS total: .*limit 33,000/);
+  assert.match(output, /CSS total: .*limit 35,000/);
 });
 
 test("fails when the home page HTML is over 14 KB", () => {
