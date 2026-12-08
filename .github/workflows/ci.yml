@@ -70,7 +70,8 @@ jobs:
         # three times and the median run is judged, because a shared runner is noisy.
         run: |
           mkdir -p lighthouse
-          for page in "" about/ projects/ writeups/ security/; do
+          for page in "" about/ projects/ writeups/ security/ guides/ \
+            guides/networking-and-privacy/ guides/containers-and-docker/ guides/forensics/; do
             name=$(printf '%s' "${page:-home}" | tr -d '/')
             for run in 1 2 3; do
               for attempt in 1 2; do

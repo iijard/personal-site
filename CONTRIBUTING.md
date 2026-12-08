@@ -70,12 +70,12 @@ Nothing here runs until the repo is on GitHub. Every workflow is in `.github/wor
 
 What runs:
 
-| Workflow        | When                   | What it does                                                                                                                                                                           |
-| --------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ci.yml`        | push to main, every PR | `npm run verify`, then Lighthouse on five pages (three runs each, the median judged) held to the budgets in `check_lighthouse.py`.                                                     |
-| `codeql.yml`    | push, PR, weekly       | CodeQL for the workflows, JavaScript/TypeScript and Python.                                                                                                                            |
-| `scorecard.yml` | push, weekly           | OpenSSF Scorecard, published for the badge in the README.                                                                                                                              |
-| `release.yml`   | push to main           | Builds and verifies, writes an SBOM (CycloneDX), signs the site tarball (build provenance and SBOM attestations), then deploys that tarball to Cloudflare and checks the live headers. |
+| Workflow        | When                   | What it does                                                                                                                                                                              |
+| --------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`        | push to main, every PR | `npm run verify`, then Lighthouse on nine pages (the five main pages, the Guides hub and three guides) (three runs each, the median judged) held to the budgets in `check_lighthouse.py`. |
+| `codeql.yml`    | push, PR, weekly       | CodeQL for the workflows, JavaScript/TypeScript and Python.                                                                                                                               |
+| `scorecard.yml` | push, weekly           | OpenSSF Scorecard, published for the badge in the README.                                                                                                                                 |
+| `release.yml`   | push to main           | Builds and verifies, writes an SBOM (CycloneDX), signs the site tarball (build provenance and SBOM attestations), then deploys that tarball to Cloudflare and checks the live headers.    |
 
 Check the deployed site with `python scripts/check_headers.py --url https://jarrettd.com`. It requests the live pages and holds the headers it really sends to the same rules as `dist/_headers`. With only `--url` it does not need a build. Plain http is refused except for localhost.
 
