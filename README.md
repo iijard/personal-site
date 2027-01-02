@@ -4,6 +4,8 @@
 
 Source for [jarrettd.com](https://jarrettd.com): a static, hardened personal portfolio built with Astro and hosted at the edge. No server code, no third-party requests at runtime, and a strict Content Security Policy.
 
+Releases are versioned `1.N.0`, where N is the number of commits on `main`; each one is on the [Releases page](https://github.com/iijard/personal-site/releases) with its signed build and SBOM.
+
 Rules, commands and build checks are in [CONTRIBUTING.md](CONTRIBUTING.md). The short version:
 
 ```
