@@ -59,6 +59,7 @@ h3 {
   line-height: 1.2;
   font-weight: 600;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 h1 {
@@ -214,7 +215,7 @@ html.js:not(.bar-on, .bar-off) .bar {
 /* A focused element is never left under the header (WCAG 2.4.11). The values are the tallest the
    header measures plus 0.5rem of margin, because the height depends on the system UI font and
    only headless Chrome on Windows was measured (tests/fixtures/header-heights.json): 3.83rem
-   in the one-row layout, and 9.47rem on a phone at 200% text, where the nav takes three rows. */
+   in the one-row layout, and 11.46rem on a 320px phone at 200% text, where the nav takes four rows. */
 .js {
   scroll-padding-top: 4.4rem;
 }
@@ -234,7 +235,7 @@ html.js:not(.bar-on, .bar-off) .bar {
 .site-nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
+  gap: var(--space-1) 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -998,6 +999,14 @@ html:not(.no-fx) :is(.arcade, .waterfall) canvas {
   margin-top: var(--space-1);
 }
 
+.prose {
+  overflow-wrap: anywhere;
+}
+
+.prose pre {
+  overflow: auto;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 60rem) {
   .bento {
@@ -1030,7 +1039,7 @@ html:not(.no-fx) :is(.arcade, .waterfall) canvas {
   }
 
   .site-nav ul {
-    column-gap: 0.75rem;
+    column-gap: 0.5rem;
   }
 
   .settings {
@@ -1039,7 +1048,7 @@ html:not(.no-fx) :is(.arcade, .waterfall) canvas {
   }
 
   .js {
-    scroll-padding-top: 10rem;
+    scroll-padding-top: 12rem;
   }
 }
 

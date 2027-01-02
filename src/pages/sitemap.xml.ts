@@ -5,6 +5,7 @@ const staticPaths = [
   "/",
   "/projects/",
   "/writeups/",
+  "/guides/",
   "/about/",
   "/security/",
   "/projects/osint-field-guide/exposure-checklist/",
@@ -16,10 +17,12 @@ export const GET: APIRoute = async ({ site }) => {
   }
   const projects = await getCollection("projects");
   const writeups = await getCollection("writeups", ({ data }) => !data.draft);
+  const guides = await getCollection("guides");
   const paths = [
     ...staticPaths,
     ...projects.map((entry) => `/projects/${entry.id}/`),
     ...writeups.map((entry) => `/writeups/${entry.id}/`),
+    ...guides.map((entry) => `/guides/${entry.id}/`),
   ];
   const urls = paths.map((path) => `  <url><loc>${new URL(path, site).href}</loc></url>`);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;

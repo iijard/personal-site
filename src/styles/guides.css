@@ -1,0 +1,682 @@
+/* The guide pages (src/pages/guides/[slug].astro). Loaded on those pages only. */
+/* Each sheet has its own accent from the Tokyo Night palette; the rest of the palette colours the
+   parts, cards and callouts in turn. The Day values are darker so text on them stays readable. */
+.guide {
+  --c-blue: #7aa2f7;
+  --c-purple: #bb9af7;
+  --c-cyan: #7dcfff;
+  --c-green: #9ece6a;
+  --c-orange: #ff9e64;
+  --c-yellow: #e0af68;
+  --c-red: #f7768e;
+  --c-teal: #73daca;
+  --c-pink: #ff5fa0;
+  --code-bg: #1a1b26;
+  --code-ink: #c0caf5;
+  --card: color-mix(in srgb, var(--text) 5%, var(--bg));
+  --shadow: 0 1px 2px rgb(0 0 0 / 25%), 0 6px 18px rgb(0 0 0 / 18%);
+  --accent: var(--c-blue);
+  --accent-text: var(--accent);
+  --ring: var(--accent);
+}
+
+html[data-theme="light"] .guide {
+  --c-blue: #2a58ab;
+  --c-purple: #7433d0;
+  --c-cyan: #00657f;
+  --c-green: #4a6b1e;
+  --c-orange: #8f4a00;
+  --c-yellow: #7a5200;
+  --c-red: #b81d4a;
+  --c-teal: #0b6b57;
+  --c-pink: #b8005e;
+  --card: color-mix(in srgb, var(--surface) 60%, var(--bg));
+  --shadow: 0 1px 2px rgb(52 59 88 / 10%), 0 6px 18px rgb(52 59 88 / 10%);
+}
+
+.g-purple {
+  --accent: var(--c-purple);
+}
+
+.g-cyan {
+  --accent: var(--c-cyan);
+}
+
+.g-green {
+  --accent: var(--c-green);
+}
+
+.g-orange {
+  --accent: var(--c-orange);
+}
+
+.g-teal {
+  --accent: var(--c-teal);
+}
+
+/* The colours in turn: part badges, step numbers, key terms and flow cards. */
+.guide-body h2:nth-of-type(9n + 1),
+.terms > div:nth-child(9n + 1),
+.flow > div:nth-child(9n + 1) {
+  --cy: var(--c-blue);
+}
+
+.guide-body h2:nth-of-type(9n + 2),
+.terms > div:nth-child(9n + 2),
+.flow > div:nth-child(9n + 2) {
+  --cy: var(--c-purple);
+}
+
+.guide-body h2:nth-of-type(9n + 3),
+.terms > div:nth-child(9n + 3),
+.flow > div:nth-child(9n + 3) {
+  --cy: var(--c-cyan);
+}
+
+.guide-body h2:nth-of-type(9n + 4),
+.terms > div:nth-child(9n + 4),
+.flow > div:nth-child(9n + 4) {
+  --cy: var(--c-green);
+}
+
+.guide-body h2:nth-of-type(9n + 5),
+.terms > div:nth-child(9n + 5),
+.flow > div:nth-child(9n + 5) {
+  --cy: var(--c-orange);
+}
+
+.guide-body h2:nth-of-type(9n + 6),
+.terms > div:nth-child(9n + 6),
+.flow > div:nth-child(9n + 6) {
+  --cy: var(--c-yellow);
+}
+
+.guide-body h2:nth-of-type(9n + 7),
+.terms > div:nth-child(9n + 7),
+.flow > div:nth-child(9n + 7) {
+  --cy: var(--c-red);
+}
+
+.guide-body h2:nth-of-type(9n + 8),
+.terms > div:nth-child(9n + 8),
+.flow > div:nth-child(9n + 8) {
+  --cy: var(--c-teal);
+}
+
+.guide-body h2:nth-of-type(9n),
+.terms > div:nth-child(9n),
+.flow > div:nth-child(9n) {
+  --cy: var(--c-pink);
+}
+
+/* ---------- Heading block ---------- */
+.guide-head {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.guide-head h1 {
+  margin-block: var(--space-2);
+}
+
+.guide-head .label {
+  margin: 0;
+  color: var(--accent-text);
+}
+
+.guide-head .lead {
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+
+.how {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  max-width: none;
+  margin-bottom: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.how span::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.4rem;
+  border-radius: 0.2rem;
+  background: var(--k);
+}
+
+.k-tip {
+  --k: var(--c-cyan);
+}
+
+.k-note {
+  --k: var(--c-yellow);
+}
+
+.k-good {
+  --k: var(--c-green);
+}
+
+.k-security {
+  --k: var(--c-red);
+}
+
+/* Parts as chips, for screens too narrow for the contents list. */
+.guide-chips {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-bottom: var(--space-2);
+  overflow-x: auto;
+}
+
+.guide-chips a {
+  flex: none;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@media (min-width: 60rem) {
+  .guide-chips {
+    display: none;
+  }
+}
+
+/* ---------- Layout and contents ---------- */
+.guide-toc {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .guide-layout {
+    display: grid;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .guide-toc {
+    display: block;
+    position: sticky;
+    top: 6rem;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+}
+
+.guide-toc p {
+  margin: var(--space-5) 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.guide-toc ol,
+.guide-toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid var(--border);
+}
+
+.guide-toc ul {
+  margin-bottom: var(--space-2);
+}
+
+.guide-toc a {
+  display: block;
+  margin-left: -2px;
+  padding: 0.3rem 0.8rem;
+  border-left: 2px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.guide-toc ul a {
+  padding-left: 1.6rem;
+}
+
+.guide-toc a:hover {
+  color: var(--accent-text);
+  border-left-color: var(--accent);
+}
+
+/* ---------- Part headings ---------- */
+.guide-body {
+  counter-reset: part;
+}
+
+.guide-body h2,
+.guide-sources h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block: var(--space-6) var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--cy, var(--accent));
+}
+
+.guide-body h2::before {
+  counter-increment: part;
+  content: counter(part, decimal-leading-zero);
+  flex: none;
+  padding: 0.3rem 0.5rem;
+  border-radius: 0.4rem;
+  background: var(--cy, var(--accent-text));
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.guide-body h3 {
+  margin-block: var(--space-5) var(--space-2);
+  font-size: 1.15rem;
+}
+
+/* ---------- Ordered lists as step cards ---------- */
+.guide-body ol {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+}
+
+.guide-body ol > li {
+  counter-increment: step;
+  position: relative;
+  padding: var(--space-2) var(--space-3) var(--space-2) 3.2rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.guide-body ol > li::before {
+  content: counter(step);
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--accent-text);
+  color: var(--on-accent);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.guide-body ol > li + li {
+  margin-top: var(--space-2);
+}
+
+/* ---------- Cards and callouts ---------- */
+.def,
+.callout,
+.terms > div,
+.flow > div,
+.guide-body figure {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.def,
+.callout {
+  margin: var(--space-4) 0;
+  padding: var(--space-3);
+  max-width: var(--measure);
+}
+
+.def {
+  border-left: 4px solid var(--accent);
+}
+
+.def b {
+  display: block;
+  color: var(--accent-text);
+}
+
+.terms b,
+.flow b {
+  display: block;
+  color: var(--cy, var(--accent-text));
+}
+
+.def p,
+.callout p {
+  margin: var(--space-1) 0 0;
+}
+
+.callout {
+  --k: var(--c-cyan);
+  border-left: 4px solid var(--k);
+  background: color-mix(in srgb, var(--k) 8%, var(--bg));
+}
+
+.callout::before {
+  content: "Tip";
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--k);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.callout.security {
+  --k: var(--c-red);
+}
+
+.callout.security::before {
+  content: "Security";
+}
+
+.callout.good {
+  --k: var(--c-green);
+}
+
+.callout.good::before {
+  content: "Good practice";
+}
+
+.callout.note {
+  --k: var(--c-yellow);
+}
+
+.callout.note::before {
+  content: "Note";
+}
+
+.callout ul {
+  margin: var(--space-1) 0 0;
+}
+
+.terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+.terms > div {
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--cy, var(--accent));
+}
+
+.terms span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- Flow, step and before-after cards ---------- */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+}
+
+.flow > div {
+  position: relative;
+  flex: 1 1 11rem;
+  padding: var(--space-2) var(--space-3);
+  border-top: 3px solid var(--cy, var(--accent));
+}
+
+.flow > div:not(:last-child)::after {
+  content: "\2192";
+  position: absolute;
+  top: 50%;
+  right: calc(var(--space-4) / -2 - 0.4rem);
+  translate: 0 -50%;
+  width: 0.8rem;
+  text-align: center;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.flow span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-style: normal;
+}
+
+@media (max-width: 40rem) {
+  .flow > div {
+    flex-basis: 100%;
+  }
+
+  .flow > div:not(:last-child)::after {
+    content: "\2193";
+    top: auto;
+    right: auto;
+    bottom: calc(var(--space-4) / -2 - 0.6rem);
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+
+/* ---------- Figures ---------- */
+.guide-body figure {
+  margin: var(--space-4) 0;
+  padding: var(--space-3);
+  box-shadow: var(--shadow);
+}
+
+.guide-body figure .flow {
+  margin: 0;
+}
+
+.guide-body figcaption {
+  margin: var(--space-3) auto 0;
+  max-width: 60ch;
+  text-align: center;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* ---------- Diagrams ---------- */
+.figscroll {
+  overflow-x: auto;
+}
+
+.figscroll:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.diagram {
+  display: block;
+  min-width: 36rem;
+  margin: 0 auto;
+  color: var(--text);
+}
+
+.diagram text {
+  fill: currentcolor;
+  font-family: var(--font-body);
+}
+
+.diagram .mn {
+  font-family: var(--font-mono);
+}
+
+.diagram .faint,
+.diagram .soft {
+  fill: var(--muted);
+}
+
+.diagram .accent,
+.diagram .accfill {
+  fill: var(--accent-text);
+}
+
+.diagram .good {
+  fill: var(--c-green);
+}
+
+.diagram .warn {
+  fill: var(--c-red);
+}
+
+.diagram .fillsurf {
+  fill: var(--surface);
+}
+
+.diagram .fillacc {
+  fill: color-mix(in srgb, var(--accent) 16%, var(--bg));
+}
+
+.diagram .fillgood {
+  fill: color-mix(in srgb, var(--c-green) 14%, var(--bg));
+}
+
+.diagram .fillwarn {
+  fill: color-mix(in srgb, var(--c-red) 14%, var(--bg));
+}
+
+.diagram .box,
+.diagram .boxa,
+.diagram .boxg,
+.diagram .boxw {
+  stroke: var(--border);
+  stroke-width: 1.2;
+}
+
+.diagram .boxa {
+  stroke: var(--accent);
+}
+
+.diagram .boxg {
+  stroke: var(--c-green);
+}
+
+.diagram .boxw {
+  stroke: var(--c-red);
+}
+
+.diagram .ln,
+.diagram .grid {
+  fill: none;
+  stroke-width: 1.6;
+}
+
+.diagram .grid,
+.diagram .sfaint {
+  stroke: var(--muted);
+}
+
+.diagram .thin {
+  stroke-width: 1;
+}
+
+.diagram .dash {
+  stroke-dasharray: 5 4;
+}
+
+.diagram .sacc {
+  stroke: var(--accent);
+}
+
+.diagram .sgood {
+  stroke: var(--c-green);
+}
+
+.diagram .swarn {
+  stroke: var(--c-red);
+}
+
+/* ---------- Tables ---------- */
+.tw {
+  margin: var(--space-4) 0;
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.tw table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  overflow-wrap: normal;
+}
+
+.tw th,
+.tw td {
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+
+.tw thead th {
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tw tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tw td:first-child {
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+/* ---------- Code ---------- */
+.guide-body pre {
+  margin: var(--space-4) 0;
+  padding: var(--space-3);
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border: 1px solid #3b4261;
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.guide-body pre code {
+  font-size: inherit;
+}
+
+.guide-body :not(pre) > code {
+  padding: 0.05rem 0.35rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+}
+
+.guide-sources {
+  margin-top: var(--space-5);
+}
+
+.flow.plain > div::after {
+  display: none;
+}
