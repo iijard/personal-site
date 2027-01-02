@@ -102,6 +102,10 @@ The site is versioned `1.N.0`, where N is the number of commits on `main`. Every
 
 The look of a guide page is in `src/styles/guides.css`. The contents sidebar is built from the guide's `##` and `###` headings, with static links and no script. Plain Markdown covers headings, lists, code and tables; an ordered list shows as numbered step cards. The rest is a few hand-written HTML blocks, each starting at the left edge with a blank line around it: `<div class="tw" tabindex="0" role="region" aria-label="Table: ...">` around a pipe table so a wide table scrolls and can be reached by keyboard, `<div class="def">` for a definition, `<div class="callout security|good|note">` (no class for a tip), `<div class="terms">` for a grid of short terms, and `<div class="flow">` (add `plain` to drop the arrows) inside a `<figure>` with a `<figcaption>`. Raw HTML in a block is not read as Markdown, so write `<b>` and `<code>` there. No `style` attributes and no images from other hosts.
 
+## Dependency overrides
+
+`package.json` pins `css-select`, `css-what` and `domutils` to versions without known security issues, because `svgo` (used by Astro) still asks for older ones. Remove the `overrides` block once a newer `svgo` or Astro no longer needs it, and check `npm audit` after.
+
 ## OSINT pivot map data
 
 The pivot map on `/projects/osint-field-guide/` is built from `src/data/osint-pivot-map.json`, a vendored copy of `docs/pivot-map.json` in the public OSINT Field Guide repository (github.com/iijard/osint-field-guide). The site never fetches it at runtime, so the Content Security Policy stays closed, and the counts on the page are read from the file.
