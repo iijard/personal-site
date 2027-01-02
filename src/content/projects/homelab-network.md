@@ -26,6 +26,10 @@ design came first and every change is recorded with the reason for it.
 - The cyber lab has no route to the trusted or server segments. It reaches the internet only
   when a task needs it.
 
+## Monitoring
+
+- **Elastic Security** is the SIEM for the lab.
+
 ## Hardening
 
 - Default-deny firewall rules, opened one port at a time.
