@@ -28,7 +28,8 @@ design came first and every change is recorded with the reason for it.
 
 ## Monitoring
 
-- **Elastic Security** is the SIEM for the lab.
+- **Wazuh** is the SIEM I chose for the lab.
+- Also studying: Elastic Security, Security Onion and OpenSearch Security Analytics.
 
 ## Hardening
 
